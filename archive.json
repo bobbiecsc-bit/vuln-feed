@@ -1,7 +1,693 @@
 {
-  "updated": "2026-12-04T16:40:13.886407+00:00",
+  "updated": "2026-12-05T02:16:26.595064+00:00",
   "total": 250,
   "articles": [
+    {
+      "id": "d980a64645a8b0faab2b817d4551b43bd349b029571874c8a292377bbbfa1805",
+      "url": "https://github.com/advisories/GHSA-jjv7-h974-mjch",
+      "title": "GHSA: Istio: Workload identity impersonation via a mis-encoded SAN when using an external certificate signer",
+      "summary": "### Summary\n\nA URI SAN is a context-specific, primitive GeneralName with tag number 6 (identifier octet `0x86`). `ExtractIDsFromSAN` ([san.go](https://github.com/istio/istio/blob/1.32.0/security/pkg/pki/util/san.go#L149-L194)) matched on the tag number alone, ignoring the ASN.1 class and the constructed bit, and an unmapped tag fell through to a DNS identity. So an entry in another class with tag ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T23:01:14Z",
+      "cve_ids": [
+        "CVE-2026-145366"
+      ],
+      "cvss": 8.2,
+      "related_links": []
+    },
+    {
+      "id": "f1c8c7c9646d23cab8b26ae2970df43415966b44b7773ed5a0528b66c1d0c001",
+      "url": "https://github.com/advisories/GHSA-2crx-44xc-8wq7",
+      "title": "GHSA: Istio: ztunnel does not enforce AuthorizationPolicy trust domain restrictions",
+      "summary": "### Summary\n\nIn ambient mode, `istiod` does not correctly convert the `trustDomains` and `notTrustDomains` source fields, or the `source.trustDomain` condition, of an `AuthorizationPolicy` into the policy that ztunnel enforces. As a result, a `DENY` rule that relies on them can have no effect, and an `ALLOW` rule that combines them with other source fields can admit callers that it is meant to exc",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T23:00:04Z",
+      "cve_ids": [
+        "CVE-2026-145367"
+      ],
+      "cvss": 6.8,
+      "related_links": []
+    },
+    {
+      "id": "182642b869dce94126d64d5c1597296ca27218c6b0b7bcfaf774b8fd665714a0",
+      "url": "https://github.com/advisories/GHSA-g435-phf9-7g5m",
+      "title": "GHSA: Istio: istiod crash (DoS) via an endpointless DNS ServiceEntry attached to a waypoint",
+      "summary": "### Summary\n\nIn ambient mode, a DNS or DNS_ROUND_ROBIN ServiceEntry that is enrolled in a waypoint but resolves to no endpoints makes istiod panic with a nil pointer dereference while generating the waypoint's inbound clusters. Any user who can create a ServiceEntry in a namespace that uses a waypoint can trigger it with namespace-scoped permissions alone, and istiod crash-loops until the ServiceE",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:59:18Z",
+      "cve_ids": [
+        "CVE-2026-145371"
+      ],
+      "cvss": 7.7,
+      "related_links": []
+    },
+    {
+      "id": "d18315c787830a439885f71de77caf533a7dc531cd861422946d4530a27f1552",
+      "url": "https://github.com/advisories/GHSA-r567-vfff-9c27",
+      "title": "GHSA: Istio: istiod crash (DoS) on an xDS NACK for an unsubscribed resource type",
+      "summary": "### Summary\n\nA discovery request with error_detail set (an xDS NACK) for a resource type the stream never subscribed to makes istiod dereference a nil pointer and exit. Both the state-of-the-world and delta ADS paths are affected. The plaintext xDS port 15010 requires no authentication, so any workload that can reach istiod can crash the control plane, and repeating the request keeps it down.\n\n###",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:57:53Z",
+      "cve_ids": [
+        "CVE-2026-145368"
+      ],
+      "cvss": 8.6,
+      "related_links": []
+    },
+    {
+      "id": "f79239d25880fcff93645d3411a2e6e993259ab324f7c757c0bf84848c1f9e24",
+      "url": "https://github.com/advisories/GHSA-vwc3-94w5-r373",
+      "title": "GHSA: istiod crash-loop (DoS) via the gateway-name pod label when Gateway API is disabled",
+      "summary": "### Summary\n\nWhen Kubernetes Gateway API support is disabled (`PILOT_ENABLE_GATEWAY_API=false`), istiod can be made to panic with a nil pointer dereference through either of two paths:\n\n1. adding the `gateway.networking.k8s.io/gateway-name` label to an injected workload pod (panic while generating the pod's inbound listeners), or\n2. creating an Istio `Gateway` (`networking.istio.io`) whose TLS `cr",
+      "source": "GitHub Advisory",
+      "category": "cloud",
+      "date": "2026-12-04T22:54:05Z",
+      "cve_ids": [
+        "CVE-2026-145372"
+      ],
+      "cvss": 7.7,
+      "related_links": []
+    },
+    {
+      "id": "f07b60281a8b1e9dd18bc3340d7e0b4ebcd91f76b69d23b8480d1b9322ed5957",
+      "url": "https://github.com/advisories/GHSA-94hp-7c48-x2x3",
+      "title": "GHSA: Istio Gateway can bypass strict gateway merging via internal annotations",
+      "summary": "### Summary\n\nIstio validation rejects the internal annotations `internal.istio.io/parent-namespace` and `internal.istio.io/parents` when users set them, but it does not reject `internal.istio.io/gateway-semantics` and `internal.istio.io/service-account-name`. A user who can create an Istio `Gateway` in one namespace can set these two annotations to make the `Gateway` look like one generated by the",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:53:30Z",
+      "cve_ids": [
+        "CVE-2026-145369"
+      ],
+      "cvss": 6.4,
+      "related_links": []
+    },
+    {
+      "id": "ef312f673591ee0d02a4a86f91dd9e333644d7ed87e39c80c71068941b7e418d",
+      "url": "https://github.com/advisories/GHSA-7vw6-2xxx-fch6",
+      "title": "GHSA: Istio: Control-plane DoS via unbounded JWKS fetch in `RequestAuthentication`",
+      "summary": "### Summary\n\nistiod's JWKS resolver reads remote JWKS and OpenID discovery HTTP responses with no size limit. A principal able to create or update a `RequestAuthentication` can point `jwksUri` (or `issuer`, for OpenID discovery) at an endpoint that returns an arbitrarily large response, causing istiod to buffer the entire body in memory and be `OOMKilled`. Because this runs in istiod's default JWK",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:52:55Z",
+      "cve_ids": [
+        "CVE-2026-145370"
+      ],
+      "cvss": 7.7,
+      "related_links": []
+    },
+    {
+      "id": "2bd4191820f9b5a64f79b76e053880beae57da7ecee51da5e07a1ae19ab4a6ee",
+      "url": "https://github.com/advisories/GHSA-jcqr-c9r9-vgjh",
+      "title": "GHSA: filelock: Read-only local account can stall strict lock acquisition on Windows",
+      "summary": "## Impact\n\nOn Windows, a local account with read access to a shared strict-lock claims directory can delay a later `StrictSoftFileLock` acquisition beyond its timeout. This requires an aged private record left by an interrupted acquisition. The observed effect was a delayed acquisition.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nWindows acquisitions ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:52:20Z",
+      "cve_ids": [
+        "CVE-2026-144342"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "164fc52fa158c08830114e20ecc762781a1742aac51f00d6ff0696d48aaafe01",
+      "url": "https://github.com/advisories/GHSA-5qxg-3g64-7g62",
+      "title": "GHSA: filelock: Shared-directory entries delay read-write locks beyond timeout",
+      "summary": "## Impact\n\nOn POSIX, another account with write access to the parent directory of a SQLite lock database can make `ReadWriteLock` initialization and acquisition run past their requested timeout, even when the lock is free. `AsyncReadWriteLock` constructs the same backend on the event-loop thread, so a slow initialization can also delay other tasks.\n\n## Affected versions and mitigation\n\nConfirmed a",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:51:58Z",
+      "cve_ids": [
+        "CVE-2026-144338"
+      ],
+      "cvss": 3.3,
+      "related_links": []
+    },
+    {
+      "id": "08e582343a6d149abb403c5098230cf0e427d2fd568c844612e70f508288151f",
+      "url": "https://github.com/advisories/GHSA-fmp2-7mgr-gp5h",
+      "title": "GHSA: filelock: Planted Windows path prevents private soft-lock recovery",
+      "summary": "## Impact\n\nOn Windows, a local account allowed to create drive-root directories can influence the owner identity recorded by `SoftFileLock` and `MarkerSoftFileLock`, including for locks in a private directory. If the holder dies, later processes can mistake the dead owner's marker for a remote hold and leave the lock unavailable.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:51:31Z",
+      "cve_ids": [
+        "CVE-2026-144334"
+      ],
+      "cvss": 4.7,
+      "related_links": []
+    },
+    {
+      "id": "3a7628faad6f795a67b693114a53bbf22b5b5cd86e9c6dcebf1c24fa818ca8fc",
+      "url": "https://github.com/advisories/GHSA-x9cq-qqfm-8972",
+      "title": "GHSA: filelock: Readable database oplock delays async cancellation on Windows",
+      "summary": "## Impact\n\nOn Windows, another local account with read access to a SQLite lock database can delay cancellation of an `AsyncReadWriteLock` acquisition. The task and application shutdown can wait past the task deadline, up to the lock's own timeout. Older databases and deliberately shared databases may grant the necessary access.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:51:01Z",
+      "cve_ids": [
+        "CVE-2026-144341"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "5f2e83042bb5a83b8f45ae96b312392318d81458ac1a642f66585460a42f0d88",
+      "url": "https://github.com/advisories/GHSA-7mx6-8qvh-pvc4",
+      "title": "GHSA: filelock: Linux overflow UID can admit attacker-owned lock trees",
+      "summary": "## Impact\n\nA Linux user namespace can report the same overflow UID for unrelated host accounts. When the namespace shares a sticky lock directory with the host, `SoftReadWriteLock` can accept another account's protocol tree as trusted and admit a reader while a writer holds the lock.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:50:36Z",
+      "cve_ids": [
+        "CVE-2026-144382"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "1d6fa962ee21e97a269480cb2ed639134daadf791f01fcd1fa31645d549d3e2a",
+      "url": "https://github.com/advisories/GHSA-gqj6-5294-r46r",
+      "title": "GHSA: filelock: Strict soft lock can chmod unrelated directory",
+      "summary": "## Impact\n\nIn a group-writable directory without the sticky bit, `StrictSoftFileLock` can mistake an unrelated directory owned by the locking account for its coordination directory. It can change that directory's permissions and create a claims directory inside it, disrupting access for other users.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:50:04Z",
+      "cve_ids": [
+        "CVE-2026-144381"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "dc250bf394847b3ffecbff567351f6d8d49c6723a1db7a7b7b1a23b4d94e3fe8",
+      "url": "https://github.com/advisories/GHSA-hjx8-83j4-9x3q",
+      "title": "GHSA: filelock: ReadWriteLock can delete a private file from a leftover SQLite journal",
+      "summary": "## Impact\n\nA `ReadWriteLock` database can retain an untrusted SQLite journal after its directory changes from shared to private. Opening the database can delete an unrelated file that the locking account has permission to read and remove. Changing directory permissions does not remove existing journals.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:44:03Z",
+      "cve_ids": [
+        "CVE-2026-144353"
+      ],
+      "cvss": 3.3,
+      "related_links": []
+    },
+    {
+      "id": "2d3cdd2afd1f31e1c7bb060d114d9f15b184625697b90f93830453ad52c657c5",
+      "url": "https://github.com/advisories/GHSA-x3f4-g3q6-f985",
+      "title": "GHSA: filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse",
+      "summary": "## Impact\n\nA `SoftReadWriteLock` heartbeat can overwrite the beginning of an unrelated file with holder-record data. This requires a shared directory where another account can rename entries and a filesystem that reuses inode numbers. The overwrite was confirmed on ext4.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The heartbeat ver",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:43:14Z",
+      "cve_ids": [
+        "CVE-2026-144386"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "97ad96a424dab72c1f08ef1839ed740e5336e3a9348698f0b63bb925c429e6a8",
+      "url": "https://github.com/advisories/GHSA-69rv-9gxw-r2jh",
+      "title": "GHSA: filelock: SoftFileLock recovery can admit two holders through a foreign-owned record",
+      "summary": "## Impact\n\nDuring stale-marker recovery, `SoftFileLock` can admit two holders if another account can create entries in a shared sticky lock directory. This requires a POSIX filesystem that supports atomic name exchange. An affected caller can enter a critical section while its peer still holds the lock.\n\n## Affected versions and fix\n\nVersions 4.2.1 through 4.2.12 are affected. Upgrade to filelock ",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:42:51Z",
+      "cve_ids": [
+        "CVE-2026-144351"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "f5b7977cdda4fade52739402717289fbf6aa4b7d0a518b6c36c09de3a24cf2b8",
+      "url": "https://github.com/advisories/GHSA-gvhc-qmqx-22pq",
+      "title": "GHSA: filelock: SoftFileLock recovery can admit two holders through a live break name",
+      "summary": "## Impact\n\nOn POSIX filesystems with atomic name exchange, `SoftFileLock` can misidentify an active recovery record as abandoned. If another local account can create markers in the shared sticky lock directory, racing recoveries can let two holders enter the same critical section.\n\n## Affected versions and fix\n\nVersions 4.2.1 through 4.2.12 are affected. Upgrade to filelock `4.3.0` or later. Recov",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:42:12Z",
+      "cve_ids": [
+        "CVE-2026-144350"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "8fc6f782beb2545f29f8a5d1443ff07cd11577434867d0b8aae6ce728f1c5157",
+      "url": "https://github.com/advisories/GHSA-vggp-mrgc-7g8j",
+      "title": "GHSA: filelock: ReadWriteLock write holds overlap after WAL header race",
+      "summary": "## Impact\n\nTwo `ReadWriteLock` callers can both enter write critical sections if another account can modify their shared SQLite lock database. The overlap can occur when the database changes to write-ahead logging (WAL) while acquisition is waiting.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. After beginning the transaction, the lo",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:41:08Z",
+      "cve_ids": [
+        "CVE-2026-144385"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "898a465d151227cfb5f81bda953cc4b99b5f3f55e2aa3cd0213cb5f53d88dfc5",
+      "url": "https://github.com/advisories/GHSA-j77v-qg7h-37qr",
+      "title": "GHSA: filelock: SoftReadWriteLock timeout overrun on growing generation log",
+      "summary": "## Impact\n\nAn account with write access to a `SoftReadWriteLock` generation directory can keep an acquisition scanning beyond its timeout and consume CPU. The overrun was confirmed during write acquisition.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. Each generation scan now has a work limit so acquisition can check its deadline be",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:40:47Z",
+      "cve_ids": [
+        "CVE-2026-144387"
+      ],
+      "cvss": 3.3,
+      "related_links": []
+    },
+    {
+      "id": "02732f0dfacb7d849cbd7b8b0b62a155251c8718a354f7d583dc4505f8a95d39",
+      "url": "https://github.com/advisories/GHSA-v72p-9mx4-gh3c",
+      "title": "GHSA: filelock: ReadWriteLock write holds overlap on read-only SQLite header",
+      "summary": "## Impact\n\nTwo `ReadWriteLock` callers can both acquire a write lock if the shared SQLite database advertises a write format that SQLite treats as read-only. Another account needs write access to the lock database.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The lock rejects an unsupported SQLite write format before granting a hold",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:40:23Z",
+      "cve_ids": [
+        "CVE-2026-144352"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "e7043a46880e22ebc76fe12c9ecfaea881884cf1060534791196fc28ddfca667",
+      "url": "https://github.com/advisories/GHSA-h4mc-mqxc-5vrm",
+      "title": "GHSA: filelock: Soft locks admit overlapping holders with a foreign procfs mount",
+      "summary": "## Impact\n\nOn Linux, a soft lock can mistake a live holder for a stale one when the locking processes see a `/proc` mount from a different PID namespace. If the same numeric PID identifies an unrelated process in that namespace, changes to that process can allow two holders into the protected section at the same time.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:39:17Z",
+      "cve_ids": [
+        "CVE-2026-144384"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "fe38c8e0a8a9604bcd0f2b5ce9629caf9ec4e3ea8413745fab43cca388685916",
+      "url": "https://github.com/advisories/GHSA-6hxh-7x44-pwfg",
+      "title": "GHSA: filelock: Windows read-handle oplock holds stale soft-lock recovery past timeout",
+      "summary": "## Impact\n\nOn Windows, a local account with read access to a stale soft-lock marker can delay recovery beyond the caller’s acquisition timeout. This affects `SoftFileLock`, `MarkerSoftFileLock` and `SoftFileLease` when another process holds a read-handle opportunistic lock on the stale marker.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:38:32Z",
+      "cve_ids": [
+        "CVE-2026-144389"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "2d44b93b43562b22047283265710a2d53744c983fc067ebb30f2b430d6359e84",
+      "url": "https://github.com/advisories/GHSA-8f2v-28m2-26xx",
+      "title": "GHSA: filelock: Temporary-directory exhaustion can expose files through strict lock publication",
+      "summary": "## Impact\n\nOn Unix, temporary-directory exhaustion during filelock import can disable a safeguard in `StrictSoftFileLock` publication. A local account with rename access to entries in a shared, non-sticky lock directory can gain read access to a file on the same filesystem. The confirmed case involved a world-readable file whose enclosing directory prevented access.\n\n## Affected version and mitiga",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:22:32Z",
+      "cve_ids": [
+        "CVE-2026-144388"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "f8753608fb859f5833d98ef89d85f14cfcfb0b10fead0d473a2fd01d0311ba1f",
+      "url": "https://github.com/advisories/GHSA-f37p-fqrx-f498",
+      "title": "GHSA: filelock: Read-only oplock can hold strict lock acquisition past its timeout",
+      "summary": "## Impact\n\nOn Windows, a local account with read access to an idle `StrictSoftFileLock` sentinel can delay acquisition beyond the requested timeout. A Windows opportunistic lock (oplock) on the sentinel can keep the caller’s thread waiting inside the operating system, including during a nonblocking acquisition.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12.",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:22:02Z",
+      "cve_ids": [
+        "CVE-2026-144392"
+      ],
+      "cvss": 3.3,
+      "related_links": []
+    },
+    {
+      "id": "55817e7c2f9f500f3dd91e81198a3e542218e186e78c17f06c1f76c116d35309",
+      "url": "https://github.com/advisories/GHSA-q5j8-xrw5-8mhf",
+      "title": "GHSA: filelock: Writable strict sentinel can admit a soft lock beside its holder",
+      "summary": "## Impact\n\nOn POSIX, a new `StrictSoftFileLock` sentinel can inherit group or other write permission. An account with that access can change the sentinel so that a `SoftFileLock` client enters the protected section while the strict lock remains held. This affects applications sharing a path between strict and legacy soft locks.\n\n## Affected version and mitigation\n\nThe confirmed affected release is",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:21:35Z",
+      "cve_ids": [
+        "CVE-2026-144391"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "a6d0e115b2ee3f93cb6361374efc685f76fd3ede7507ba7974e3993bfb0e1d72",
+      "url": "https://github.com/advisories/GHSA-8gxc-gmm5-cjc4",
+      "title": "GHSA: filelock: Failed async release can unlock under a later holder",
+      "summary": "## Impact\n\nAn async lock can lose mutual exclusion after executor submission raises during release. A thread pool may already have queued the release. If the application reuses the same lock instance, that release can run during a later hold and allow another process to enter. On Linux, a local account sharing the application’s process and thread quota could trigger the submission failure.\n\n## Aff",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:21:11Z",
+      "cve_ids": [
+        "CVE-2026-144383"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "a73af99ca32a160da085545e673f2293623bcba71e3406a98208ae789afecdfc",
+      "url": "https://github.com/advisories/GHSA-jw9g-h6rh-jp8v",
+      "title": "GHSA: filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree",
+      "summary": "## Impact\n\nOn POSIX, `SoftReadWriteLock` can accept a protocol directory whose owner it trusts but whose permissions allow another account to write. In a shared sticky lock location, an account with control over such a directory can cause two processes to hold write locks concurrently without a compromise notification.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:20:30Z",
+      "cve_ids": [
+        "CVE-2026-144393"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "34ed282ab34156fe5e68a28964a496882ff5faa6356f8ad5870c7f2c5e5e225a",
+      "url": "https://github.com/advisories/GHSA-6w8w-m5rc-xhvp",
+      "title": "GHSA: filelock: Mixed strict and soft locks can overlap after foreign sentinel removal",
+      "summary": "## Impact\n\nOn POSIX, a `StrictSoftFileLock` holder and a soft-lock client using the same path could both enter their critical sections if another account owned the sentinel in a shared sticky directory. This compromises mutual exclusion during a mixed-client migration. The report established overlapping holds.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:20:00Z",
+      "cve_ids": [
+        "CVE-2026-144403"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "fcc11f50f3a74af30bb305c3ef9944826d01cfae1a0bba7f1952251beb50826d",
+      "url": "https://github.com/advisories/GHSA-fff3-xpx8-wvvv",
+      "title": "GHSA: filelock: SoftReadWriteLock admits overlapping writers after directory inode reuse",
+      "summary": "## Impact\n\nOn Linux, two processes can both hold a `SoftReadWriteLock` write lock after its protocol directory is removed while a lock instance remains alive. This requires another account able to replace directories in the shared location and filesystem reuse of a previously trusted inode number. The overlap was confirmed on ext4, without a compromise notification.\n\n## Affected version and mitiga",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:19:41Z",
+      "cve_ids": [
+        "CVE-2026-144394"
+      ],
+      "cvss": 2.2,
+      "related_links": []
+    },
+    {
+      "id": "09f0d38e13853c009164d2609b9f7474aa500eefcd4817e042b340cbe4c0b26b",
+      "url": "https://github.com/advisories/GHSA-22wc-j8c9-7gxg",
+      "title": "GHSA: filelock: ReadWriteLock can overwrite victim-owned files through a directory swap",
+      "summary": "## Impact\n\nOn POSIX, another account with rename access in a shared, non-sticky lock directory can redirect a SQLite-backed `ReadWriteLock` operation to a file writable by the locking process. A cross-account overwrite was confirmed on Linux. The affected setup also required a victim-owned directory that the other account could previously read.\n\n## Affected version and mitigation\n\nThe confirmed af",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:19:18Z",
+      "cve_ids": [
+        "CVE-2026-144395"
+      ],
+      "cvss": 4.4,
+      "related_links": []
+    },
+    {
+      "id": "caae215197d538fb8cdb822691805abcbfa9d467119ca229ede29b62228674c3",
+      "url": "https://github.com/advisories/GHSA-qhq2-c99f-cqjv",
+      "title": "GHSA: filelock: Read-only handles can strand strict lock claims on Windows",
+      "summary": "## Impact\n\nOn Windows, a process with read access to strict-lock claims can cause `StrictSoftFileLock.release()` to fail. A published claim can continue blocking later acquisitions after the reader closes its handle. The handle behavior was confirmed on Windows 11.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nThe lock now retai",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:18:54Z",
+      "cve_ids": [
+        "CVE-2026-144404"
+      ],
+      "cvss": 3.3,
+      "related_links": []
+    },
+    {
+      "id": "ab8d9fc10c484850ce0972a8bb699c669cebecdb8254dc814608c0c667a8498e",
+      "url": "https://github.com/advisories/GHSA-386w-3w6q-9c53",
+      "title": "GHSA: FileLock on Unix lets two processes hold one lock after another user removes the lock file",
+      "summary": "## Summary\n\nOn Unix, `FileLock` locks a regular file that already exists at the lock path, including one another local account created. Under a sticky directory such as `/tmp` that account owns the file and may remove it while a process holds the lock. The next process to acquire the lock creates and locks a new file at the same path, so two processes hold the same exclusive lock.\n\n[oss-security-s",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:16:18Z",
+      "cve_ids": [
+        "CVE-2026-144405"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "c189e4569baaa0a9fa6137f191e4875ed976dd7be245064e070391ef8de1707a",
+      "url": "https://github.com/advisories/GHSA-786j-gfwp-vhm5",
+      "title": "GHSA: Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "summary": "### Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n sanitizes the translated HTML with `sanitizeTranslatedHtml()`. The sanitizer reads tags in the same way as the HTML tokenizer, but it does not follow how elements open and close. An element that a translation leaves open, or an end tag that closes an element outside the translation, stays in the resu",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:15:28Z",
+      "cve_ids": [
+        "CVE-2026-144406"
+      ],
+      "cvss": 5.4,
+      "related_links": []
+    },
+    {
+      "id": "b577169b57e353ad2f9dd7274a4dde8f8f68b2ab8fc5a8a9ff15267700cd6add",
+      "url": "https://github.com/advisories/GHSA-9qc3-h48f-7h96",
+      "title": "GHSA: Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "summary": "## Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer disables `javascript:` URLs by rewriting them to `about:blank` — but only for attributes it can recognize. Both recognition passes require a well-formed attribute: the quoted pass needs the closing quote inside the message,",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:14:08Z",
+      "cve_ids": [
+        "CVE-2026-144408"
+      ],
+      "cvss": 7.2,
+      "related_links": []
+    },
+    {
+      "id": "a1a0d10fd75f9cff32fdd1d768fcd8787cb9451e263f1f86101c98fae219ffed",
+      "url": "https://github.com/advisories/GHSA-9gqj-583v-mpqp",
+      "title": "GHSA: Istio: AuthorizationPolicy ipBlocks, notIpBlocks and source.ip not enforced on waypoints and sidecar HBONE inbound",
+      "summary": "### Summary\n\n`AuthorizationPolicy` `source.ipBlocks`, `source.notIpBlocks` and the `source.ip` condition on ambient waypoints, and on sidecars receiving HBONE traffic, match the Envoy internal listener address, not the client IP. `DENY` rules on `ipBlocks` fail open, `notIpBlocks` rules match every request. `CUSTOM` rules on `ipBlocks` skip the external authorizer.\n\n### Details\n\n`ipBlocks`, `notIp",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:11:59Z",
+      "cve_ids": [
+        "CVE-2026-145239"
+      ],
+      "cvss": 5.6,
+      "related_links": []
+    },
+    {
+      "id": "523eddf4d63dea7e97ea1785014c638adf010e90880b632cec8ad1899cb66677",
+      "url": "https://github.com/advisories/GHSA-7m6f-j3gp-2r53",
+      "title": "GHSA: Istio: AuthorizationPolicy conditions on request.headers[:authority] are bypassed by changing the host case",
+      "summary": "### Summary\n\nAn AuthorizationPolicy `when` condition on `request.headers[:authority]` (or `request.headers[host]`) is matched case-sensitively, so a request with a differently-cased host bypasses it.\n\n### Details\n\n`to.operation.hosts` has been matched case-insensitively since CVE-2021-39155, and GHSA-w44g-8m76-8gc5 did the same for methods. A `when` condition with `key: request.headers[:authority]",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:11:32Z",
+      "cve_ids": [
+        "CVE-2026-145236"
+      ],
+      "cvss": 6.5,
+      "related_links": []
+    },
+    {
+      "id": "eefbda4975adfc6768f2b56495b5a272e28d6f7c7e1d246e193390c2cc7a9479",
+      "url": "https://github.com/advisories/GHSA-cxwg-46mx-q8hf",
+      "title": "GHSA: Istio: Sidecar TPROXY mode: mTLS/AuthorizationPolicy bypass via stale conntrack entry",
+      "summary": "### Summary\n\nIstio TPROXY mode: mTLS/AuthorizationPolicy bypass via conntrack ESTABLISHED fast path on ephemeral port reuse\n\n### Details\n\nIn Istio sidecars using TPROXY interception mode, the inbound iptables chain  ISTIO_INBOUND  contains the rule  -p tcp -m conntrack --ctstate RELATED,ESTABLISHED -j ISTIO_DIVERT , which marks and accepts the packet without redirecting it to Envoy on port 15006. ",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:10:42Z",
+      "cve_ids": [
+        "CVE-2026-145240"
+      ],
+      "cvss": 7.4,
+      "related_links": []
+    },
+    {
+      "id": "d58c67e02e6245e9a1bc852235b04f588a81183b057e2c75063dba0060566cdf",
+      "url": "https://github.com/advisories/GHSA-635j-qv98-9275",
+      "title": "GHSA: Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed resource name",
+      "summary": "### Summary\n\nAny workload with a mesh identity can crash istiod with a single `istio.io/debug` XDS request whose resource name fails URL parsing, and istiod crash-loops while the request is repeated.\n\n### Details\n\nistiod serves debug information over XDS on port 15012 (type `istio.io/debug`, used by `istioctl x internal-debug`). In `parseAndValidateDebugRequest` (pilot/pkg/xds/debuggen.go) the res",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:09:53Z",
+      "cve_ids": [
+        "CVE-2026-145238"
+      ],
+      "cvss": 7.7,
+      "related_links": []
+    },
+    {
+      "id": "9edee51907b59af2902a40e22df11561229a620b4279f752d6b3208fc7ccf832",
+      "url": "https://github.com/advisories/GHSA-fc57-wfhg-7c2w",
+      "title": "GHSA: GotaTun: Oversized UDP datagram can stop default Windows Device reception",
+      "summary": "### Summary\n\nAn unauthenticated sender able to deliver a UDP datagram larger than 4096 bytes to a Windows Device using the built-in transport without `windows-gro` can stop inbound processing for all peers on that Device. Source inspection indicates that the outage lasts until the application rebuilds the connection. A native Windows loopback test reproduced the receive error.\n\n### Details\n\nIn Got",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:09:24Z",
+      "cve_ids": [
+        "CVE-2026-144412"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "dd5f9696b125322f9db9644fcaad69d630200f93d9672453d6ca9639edf970a2",
+      "url": "https://github.com/advisories/GHSA-rr2c-p22p-6r9r",
+      "title": "GHSA: Istio: Ambient mode mTLS bypass via PeerAuthentication bug",
+      "summary": "### Summary\n\nA boolean operator-precedence bug in `convertPeerAuthentication()` (`pilot/pkg/serviceregistry/ambient/authorization.go`) makes Istio ambient mode silently drop per-port STRICT mTLS enforcement. The mesh-level check is missing the \"workload-level policy is unset\" guard, so the port is wrongly treated as already covered by the mesh-wide STRICT policy.\n\n\n### Details\n\nA boolean operator-",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:07:09Z",
+      "cve_ids": [
+        "CVE-2026-145364"
+      ],
+      "cvss": 8.2,
+      "related_links": []
+    },
+    {
+      "id": "1fff524cf27ed3383b257f655e1858b74a5c2225f66111e53d051128a91cf5a3",
+      "url": "https://github.com/advisories/GHSA-q3c8-h5pg-2836",
+      "title": "GHSA: websocket-driver: Excessive memory use caused by draft-75/76 buffering",
+      "summary": "### Summary\n\nA server running `websocket-driver` can be made to buffer data in excess of `max_length` and potentially run out of memory by a client sending a non-terminated stream of message data.\n\n### Details\n\nWhen configured using `allow_drafts: true`, the `websocket-driver` library continues to support legacy draft versions of the WebSocket protocol. These use delimited rather than length-prefi",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:05:42Z",
+      "cve_ids": [
+        "CVE-2026-144293"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "1e7ea0100292b36e33925f0372af314bd6f04b5f29fd2b1cefb286946d0a94a1",
+      "url": "https://github.com/advisories/GHSA-xr87-hm5c-qpwp",
+      "title": "GHSA: websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "summary": "### Summary\n\nA WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `max_length`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket.\n\n### Details\n\nWhen a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other p",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:05:10Z",
+      "cve_ids": [
+        "CVE-2026-144294"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "a9135802519c88ca7458a73f3f7d0fbe9b336dc1fa16f7317689836ecb2d2432",
+      "url": "https://github.com/advisories/GHSA-mxfr-rg9v-vp3c",
+      "title": "GHSA: websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
+      "summary": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to crash by a remote client sending WebSocket message data in the TCP chunk as its handshake request headers.\n\n### Details\n\nThe `websocket.http()` driver constructor is designed to be used with the Node HTTP `upgrade` event, which yields an HTTP request, the bare TCP socket, and a buffer containing the request body to",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T21:54:48Z",
+      "cve_ids": [
+        "CVE-2026-144303"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "ab4f33eb6d9c11630023321241ce53a24aecfe00ca01d53f13d9e9261013c0bb",
+      "url": "https://github.com/advisories/GHSA-pgmr-8h6h-x8vv",
+      "title": "GHSA: websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "summary": "### Summary\n\nA WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `maxLength`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket.\n\n### Details\n\nWhen a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other pe",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T21:54:20Z",
+      "cve_ids": [
+        "CVE-2026-144302"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "e5d3de96b5a7ca3fe3fa69ccfe1500e4875e4ba42e70134e5444e847a1f992ed",
+      "url": "https://github.com/advisories/GHSA-c8pq-854x-25q2",
+      "title": "GHSA: Socket.IO: Engine.IO DoS via memory exhaustion",
+      "summary": "### Summary\n\nA Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unbounded chunk buffering** when processing polling POST requests.\n\n**This vulnerability primarily affects direct connections to the Engine.IO server** (without a reverse proxy), as most reverse proxies (Nginx, HAProxy, Apache) will concatenate chunks before forwarding them to the backend. An attacker with dir",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T21:53:24Z",
+      "cve_ids": [
+        "CVE-2026-144306"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "0676ed7abb34b7bd25ad795b95fc12b4c94e827b5cb22a7fc48e7b5a0f706cae",
+      "url": "https://github.com/advisories/GHSA-3924-r96c-gp9w",
+      "title": "GHSA: minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
+      "summary": "### Summary\n\nminimatch's module-global matcher cache can be poisoned by a `__proto__` key in the `options` object passed to `minimatch()`. `optionsKey()` scores that key the same as no options at all, while `copyOptions()`'s bare `for...in` loop re-parents its copy onto the attacker's prototype instead of copying it as an own property — one caller doing this is enough to flip the cached matcher's ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T21:52:16Z",
+      "cve_ids": [
+        "CVE-2026-141514"
+      ],
+      "cvss": 3.7,
+      "related_links": []
+    },
+    {
+      "id": "9a3111566afaeab19186bf4005cffe0e27e4293d96794ced8a5dc45714b13d0f",
+      "url": "https://github.com/advisories/GHSA-q7gf-2v9f-xq2p",
+      "title": "GHSA: pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks >= 2**22 (work area size wraps)",
+      "summary": "## Summary\n\nOn builds where `size_t` is 32 bits, `argon2i_32()` computes the size of the Argon2 work area as `nb_blocks * 1024` in `size_t`, and the product wraps for `nb_blocks >= 2**22`. `malloc` is then asked for a much smaller buffer (8 KiB for `nb_blocks = 2**22 + 8`), while `crypto_argon2()` still fills about `nb_blocks` blocks of 1 KiB (it rounds the count down to a multiple of 4). Whenever",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T21:51:37Z",
+      "cve_ids": [
+        "CVE-2026-141548"
+      ],
+      "cvss": 3.3,
+      "related_links": []
+    },
+    {
+      "id": "0fa90d0869b9dadb17e051417ddaaf73788a3d8b91c7d69fc741da99c27a5727",
+      "url": "https://github.com/advisories/GHSA-hh7f-fmp2-c679",
+      "title": "GHSA: Potato: SSRF protection in /api/web_agent/proxy can be bypassed with a redirect or a backslash in the URL",
+      "summary": "### Summary\n\nWhen a task config uses the `web_agent_trace` or `web_agent_recorder` display type, Potato registers a web proxy at `/api/web_agent/proxy/<url>` for logged-in annotators. The proxy is meant to refuse private and loopback addresses, and it does return 403 for `http://127.0.0.1:8080/`. Two kinds of input get past that check, and the proxy returns the internal response to the caller:\n\n1.",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T21:51:09Z",
+      "cve_ids": [
+        "CVE-2026-141557"
+      ],
+      "cvss": 4.3,
+      "related_links": []
+    },
+    {
+      "id": "759baee8b3a13bdf6832231750fe8363e1316a7597077d061dd8eea7ae81a66c",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+      "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+      "summary": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents. [...]",
+      "source": "Bleeping Computer",
+      "category": "emergency",
+      "date": "2026-12-04T19:18:19+00:00",
+      "cve_ids": [
+        "CVE-2026-136858"
+      ],
+      "cvss": null,
+      "related_links": []
+    },
     {
       "id": "7a0e181a647a3cbd10a442415aba011a371d7d4628f73fd7abfba9b95db71359",
       "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/",
@@ -78,6 +764,48 @@
         "CVE-2026-142596"
       ],
       "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "8a348a87b6222f3a7a204eb2ea0a891841f49c13d5ef872c32e92019e09b3dc0",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-139934",
+      "title": "CVE-2026-139934: Microsoft Azure API Management Incorrect Authorization Vulnerability",
+      "summary": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations. Affected product: Azure API Management (APIM) by Microsoft. Required action: Apply mitigations in accordance ",
+      "source": "CISA KEV",
+      "category": "emergency",
+      "date": "2026-12-04T00:00:00+00:00",
+      "cve_ids": [
+        "CVE-2026-139934"
+      ],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "31a2e674cdc62c1df7d8a729288359b59e43ced92819dbbeaccf5457632b6586",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-80325",
+      "title": "CVE-2026-80325: Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+      "summary": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. Affected product: PingIDM by Ping Identity. Required action: Apply mitigations in accordance with vendor inst",
+      "source": "CISA KEV",
+      "category": "emergency",
+      "date": "2026-12-04T00:00:00+00:00",
+      "cve_ids": [
+        "CVE-2026-80325"
+      ],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "a203cd6d0f8f74ea83cd2b886dc26a21a29e55ceca85322da970e3bd13b1c538",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-80326",
+      "title": "CVE-2026-80326: Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+      "summary": "Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application. Affected product: PingIDM by Ping Identity. Required action: Apply mitigations in accordance with vendor",
+      "source": "CISA KEV",
+      "category": "emergency",
+      "date": "2026-12-04T00:00:00+00:00",
+      "cve_ids": [
+        "CVE-2026-80326"
+      ],
+      "cvss": null,
       "related_links": []
     },
     {
@@ -2565,967 +3293,239 @@
       "related_links": []
     },
     {
-      "id": "a176942652928b0045b81b85f097d0e651ad93d2cd3134fc6fb46e37ff133483",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126988",
-      "title": "CVE-2026-126988 — CVSS 6.1",
-      "summary": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'post_id' parameter in all versions up to, and including, 1.5.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an inje",
+      "id": "0b1a6e66a90d906bafe055e2e1b32d72062fc31dd5ea57d8b1df67dd08316d7d",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138208",
+      "title": "CVE-2026-138208 — CVSS 6.3",
+      "summary": "A vulnerability has been found in MediaArea MediaInfoLib up to 26.10. Impacted is the function File_Mpeg4::moov_trak_mdia_minf_stbl_stts of the file Source/MediaInfo/Multiple/File_Mpeg4_Elements.cpp of the component MPEG-4 Parser. Such manipulation of the argument track-id leads to out-of-bounds write. The attack can be executed remotely. The exploit has been disclosed to the public and may be use",
       "source": "NVD/NIST",
       "category": "emergency",
-      "date": "2026-11-28T20:17:49.997",
+      "date": "2026-11-29T09:16:56.293",
       "cve_ids": [
-        "CVE-2026-126988"
-      ],
-      "cvss": 6.1,
-      "related_links": []
-    },
-    {
-      "id": "63066bf8b2f5ae697455cbbf3515bab2ffb1eec5c7c513b9014278a3991724c8",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138077",
-      "title": "CVE-2026-138077 — CVSS 7.3",
-      "summary": "A security flaw has been discovered in uvwt agentdock up to 1.1.1. This impacts the function runtimeAPIHandler of the file internal/httpx/runtime_api.go of the component Runtime Management API. Performing a manipulation results in missing authentication. The attack can be initiated remotely. The patch is named 69cc02fabbd35f980d471d67306a035f9a5c9a9e. Applying a patch is the recommended action to ",
-      "source": "NVD/NIST",
-      "category": "infrastructure",
-      "date": "2026-11-28T18:17:27.610",
-      "cve_ids": [
-        "CVE-2026-138077"
-      ],
-      "cvss": 7.3,
-      "related_links": []
-    },
-    {
-      "id": "4c88bf8339b1c98e3eb978129b823ceef8f83cd085f9c0cddabd68fb952155c5",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138294",
-      "title": "CVE-2026-138294 — CVSS 7.5",
-      "summary": "GPAC before 26.07.0 contains a path traversal vulnerability in the httpout filter that allows unauthenticated remote attackers to read files outside the rdirs root by sending unnormalized request paths. Attackers can send GET or HEAD requests containing ../ or %2e%2e%2f sequences to read configuration files, TLS private keys, or credentials readable by the gpac process.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-28T17:16:44.200",
-      "cve_ids": [
-        "CVE-2026-138294"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "3a95f9c3ba218e2e4acd021bbad79a120eda2fd5a38bd54743c596a98de5dc4b",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138075",
-      "title": "CVE-2026-138075 — CVSS 7.3",
-      "summary": "A vulnerability was determined in shopizer-ecommerce shopizer up to 3.2.5. The impacted element is an unknown function of the file sm-core/src/main/resources/authentication.properties. This manipulation causes use of hard-coded cryptographic key\r . It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized. The pull request to fix this issue awaits ",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-28T17:16:43.857",
-      "cve_ids": [
-        "CVE-2026-138075"
-      ],
-      "cvss": 7.3,
-      "related_links": []
-    },
-    {
-      "id": "5014093858e620acee5c06fd6903f211389da7d61a429f6d8283ac51b009ab33",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138074",
-      "title": "CVE-2026-138074 — CVSS 7.3",
-      "summary": "A vulnerability was found in go-dev-frame sponge up to 1.16.1. The affected element is an unknown function of the file pkg/jwt/option.go of the component JWT. The manipulation results in use of hard-coded cryptographic key\r . The attack may be performed from remote. The exploit has been made public and could be used. The project maintainer announces, that a separate auth certification center will ",
-      "source": "NVD/NIST",
-      "category": "infrastructure",
-      "date": "2026-11-28T17:16:43.657",
-      "cve_ids": [
-        "CVE-2026-138074"
-      ],
-      "cvss": 7.3,
-      "related_links": []
-    },
-    {
-      "id": "a63e620e60d8b8eac3dc5592c82771d8d42b3b2b968c952ce247ddb59f82eff1",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138261",
-      "title": "CVE-2026-138261 — CVSS 3.7",
-      "summary": "Listmonk 2.3.0 through 7.0.0-beta.2 contains an information disclosure vulnerability that allows unauthenticated visitors to view draft, scheduled or cancelled campaigns marked for archiving via the public archive page. Attackers who know or guess the campaign UUID or predictable subject-derived archive slug can request the archive page and read unpublished campaign content before it is sent.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-28T16:16:48.100",
-      "cve_ids": [
-        "CVE-2026-138261"
-      ],
-      "cvss": 3.7,
-      "related_links": []
-    },
-    {
-      "id": "13c050bfda7cc089d24ab2a5024f3ad496c67bcd7f408d0a1dbf48b740425fa0",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138056",
-      "title": "CVE-2026-138056 — CVSS 7.3",
-      "summary": "A vulnerability was determined in SonicJs-Org SonicJS up to 3.0.1. This impacts the function AuthManager.verifyToken of the file packages/core/src/middleware/auth.ts. Executing a manipulation can lead to use of hard-coded cryptographic key\r . It is possible to launch the attack remotely. The exploit has been publicly disclosed and may be utilized. A patch should be applied to remediate this issue.",
-      "source": "NVD/NIST",
-      "category": "cloud",
-      "date": "2026-11-28T16:16:47.910",
-      "cve_ids": [
-        "CVE-2026-138056"
-      ],
-      "cvss": 7.3,
-      "related_links": []
-    },
-    {
-      "id": "870031235eef92d04c679fff69b2f9f85e7bc8c7fabdabb9edd9e647bcfb62c5",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138055",
-      "title": "CVE-2026-138055 — CVSS 7.3",
-      "summary": "A vulnerability was found in Cloud-CV EvalAI up to 30128ca50ab24a0c65e556d78199309e8ecc3eae. This affects an unknown function of the file settings/common.py of the component JWT Authentication. Performing a manipulation of the argument SECRET_KEY results in use of hard-coded cryptographic key\r . It is possible to initiate the attack remotely. The exploit has been made public and could be used. The",
-      "source": "NVD/NIST",
-      "category": "cloud",
-      "date": "2026-11-28T16:16:47.713",
-      "cve_ids": [
-        "CVE-2026-138055"
-      ],
-      "cvss": 7.3,
-      "related_links": []
-    },
-    {
-      "id": "1ce68710b3480208b53eb7fb11fba853ad0433d856ae2beeca5c7abf90a6c7cb",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138054",
-      "title": "CVE-2026-138054 — CVSS 6.3",
-      "summary": "A vulnerability has been found in itsourcecode Insurance Management System 1.0. The impacted element is an unknown function of the file search.php. Such manipulation of the argument key leads to sql injection. The attack may be performed from remote. The exploit has been disclosed to the public and may be used.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-28T16:16:47.520",
-      "cve_ids": [
-        "CVE-2026-138054"
+        "CVE-2026-138208"
       ],
       "cvss": 6.3,
       "related_links": []
     },
     {
-      "id": "1de3206c4cdc980eb9d67f56dfd97e7559abede17fafbb99f0171c8d096d4591",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138053",
-      "title": "CVE-2026-138053 — CVSS 6.3",
-      "summary": "A flaw has been found in itsourcecode Event Management System 1.0. The affected element is an unknown function of the file /admin/manage_venue.php. This manipulation of the argument ID causes sql injection. The attack is possible to be carried out remotely. The exploit has been published and may be used.",
+      "id": "d3de4d912689ecad902115d3d27d732340407ef9bff93502238a51ab80b582b8",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138203",
+      "title": "CVE-2026-138203 — CVSS 4.3",
+      "summary": "A weakness has been identified in itsourcecode Event Management System 1.0. Affected by this issue is some unknown functionality of the file registration.php of the component Registration Endpoint. Executing a manipulation of the argument event_id can lead to cross site scripting. The attack can be launched remotely. The exploit has been made available to the public and could be used for attacks.",
       "source": "NVD/NIST",
       "category": "emergency",
-      "date": "2026-11-28T15:16:32.827",
+      "date": "2026-11-29T08:17:00.550",
       "cve_ids": [
-        "CVE-2026-138053"
-      ],
-      "cvss": 6.3,
-      "related_links": []
-    },
-    {
-      "id": "dc1bc6df0c5439e123938781cab8f4c7a1c79b65676b7cfc2c0060344737ac71",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138256",
-      "title": "CVE-2026-138256 — CVSS 6.5",
-      "summary": "Apprise before 1.12.0 contains an improper certificate validation vulnerability in NotifyEmail.send that ignores verify_certificate for SMTPS and STARTTLS connections. Network-positioned attackers can present self-signed or mismatched certificates to intercept SMTP AUTH credentials and notification contents, or modify and suppress notifications.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-28T14:17:51.017",
-      "cve_ids": [
-        "CVE-2026-138256"
-      ],
-      "cvss": 6.5,
-      "related_links": []
-    },
-    {
-      "id": "0baf7c70689e2e126908b31a9e2a3d9fd92683795836cebc4fc2d076cd544cf8",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138050",
-      "title": "CVE-2026-138050 — CVSS 7.3",
-      "summary": "A weakness has been identified in OpenAirInterface oai-cn5g-udr up to 2.2.2. This vulnerability affects unknown code of the file src/udr_app/database/mysql_db.cpp of the component Nudr_DR. Executing a manipulation of the argument ueId can lead to sql injection. The attack may be launched remotely. The exploit has been made available to the public and could be used for attacks. The vendor was conta",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-28T14:17:49.773",
-      "cve_ids": [
-        "CVE-2026-138050"
-      ],
-      "cvss": 7.3,
-      "related_links": []
-    },
-    {
-      "id": "e8d456ec6aa2d77340d4c3fd40914e533f6ba551e40efa888d6a1ee73f0a2e14",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138047",
-      "title": "CVE-2026-138047 — CVSS 4.7",
-      "summary": "A vulnerability was identified in dcatadmin Dcat-Admin 2.2.2-beta. Affected by this issue is the function getDatabaseColumns of the file src/Http/Controllers/ScaffoldController.php. Such manipulation of the argument tb leads to sql injection. The attack can be launched remotely. The exploit is publicly available and might be used.",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-28T13:17:03.517",
-      "cve_ids": [
-        "CVE-2026-138047"
-      ],
-      "cvss": 4.7,
-      "related_links": []
-    },
-    {
-      "id": "46e8a9f86f5ced1fc0dcd73ad0cbfdad015e6df2af16889b1757894eece25d79",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-5771",
-      "title": "CVE-2026-5771 — CVSS 4.3",
-      "summary": "The Loco Translate plugin for WordPress is vulnerable to Arbitrary File Write/Overwrite via Path Traversal in all versions up to, and including, 2.8.4. This is due to the normalize() function processing '..' segments in user-supplied paths without verifying that the resolved absolute path remains within the base directory. This makes it possible for authenticated attackers, with Custom+ level acce",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-28T12:17:42.027",
-      "cve_ids": [
-        "CVE-2026-5771"
+        "CVE-2026-138203"
       ],
       "cvss": 4.3,
       "related_links": []
     },
     {
-      "id": "87f450fea039db3162c0983be859e32419f7dc0aea5a1a0d3686435e0b4e3785",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138005",
-      "title": "CVE-2026-138005 — CVSS 10.0",
-      "summary": "A vulnerability was detected in TRENDnet TEW-751DR 1.03B01. Affected by this vulnerability is the function gena.php::GENA_notify_init of the file htdocs/upnpinc/gena.php of the component UPnP Event Handler. Performing a manipulation of the argument uri results in os command injection. It is possible to initiate the attack remotely. The exploit is now public and may be used.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-28T10:17:00.010",
-      "cve_ids": [
-        "CVE-2026-138005"
-      ],
-      "cvss": 10.0,
-      "related_links": []
-    },
-    {
-      "id": "b46b386b95926d686e400ec4833dabf4dd83bc528934ff28a5d5525d680d327b",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123654",
-      "title": "CVE-2026-123654 — CVSS 7.5",
-      "summary": "Themify Base WordPress theme through 1.2.4 does not perform capability checks on its option save and read AJAX actions, which are protected only by a generic nonce that other  commonly expose on the front end, allowing users with a role as low as Subscriber to update arbitrary blog options such as the default role and open registration, and gain administrator access when such a  is active.",
+      "id": "3b67284447cc51f94a75f3a7ea61d18b88a45b43d00222d4f67afcbbdf7bffc8",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138346",
+      "title": "CVE-2026-138346 — CVSS 8.7",
+      "summary": "In Y Soft SAFEQ Cloud PC Client for Windows and macOS before 2026.09.03.4, under specific conditions, an attacker who already has access to a workstation running the PC Client, and who has specific knowledge of the customer's environment and the targeted workstation, could access files on another workstation running the PC Client within the same organization, including locally stored print jobs (l",
       "source": "NVD/NIST",
       "category": "infrastructure",
-      "date": "2026-11-28T06:16:42.433",
+      "date": "2026-11-29T07:18:00.653",
       "cve_ids": [
-        "CVE-2026-123654"
+        "CVE-2026-138346"
       ],
-      "cvss": 7.5,
+      "cvss": 8.7,
       "related_links": []
     },
     {
-      "id": "2cfb30ccb1c6468d993035ca24f1f7c45b9e1ea98109e7e763999e553007bcba",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112235",
-      "title": "CVE-2026-112235 — CVSS 3.3",
-      "summary": "The Popup Builder  WordPress plugin through 4.4.6 does not properly check authorization before allowing a user to store popup preview data against arbitrary posts, nor restrict who can read that content back on public requests, allowing users granted access to the Popup Builder  WordPress plugin through 4.4.6 to disclose the private and draft content of posts they do not own to unauthenticated vis",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-28T06:16:42.327",
-      "cve_ids": [
-        "CVE-2026-112235"
-      ],
-      "cvss": 3.3,
-      "related_links": []
-    },
-    {
-      "id": "a30640656a6f71131fc378f035069da959935ab6a31285abb87dab71a4eb40fe",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112234",
-      "title": "CVE-2026-112234 — CVSS 4.1",
-      "summary": "The Popup Builder  WordPress plugin through 4.4.6 does not validate a user-supplied URL before requesting it server-side and storing the fetched response so that it can be read back, allowing users with Administrator privileges to perform Server-Side Request Forgery (SSRF) attacks and read the responses of internal services.",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-28T06:16:42.223",
-      "cve_ids": [
-        "CVE-2026-112234"
-      ],
-      "cvss": 4.1,
-      "related_links": []
-    },
-    {
-      "id": "fdabfd89253182a19f3fa32d661bde8e9e86962f30368a5b951f4f0325f42a89",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112233",
-      "title": "CVE-2026-112233 — CVSS 5.3",
-      "summary": "The Popup Builder  WordPress plugin through 4.4.6 does not check the publish status or the visitor's capabilities before rendering a popup requested by its ID in the URL, allowing unauthenticated users to read the content and configuration of popups that are still drafts or are marked private.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-28T06:16:42.110",
-      "cve_ids": [
-        "CVE-2026-112233"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "1d5e384ba3cae79461620faf75eb78ad37d17a0a37f2767f15768abc3e75b923",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138163",
-      "title": "CVE-2026-138163 — CVSS 7.8",
-      "summary": "Gammu before 1.45.2 contains a heap-based buffer overflow in ReadWAPSettingsEntry() that allows attackers to corrupt heap memory via crafted backup files with excess WAP or MMS settings entries. Attackers can supply a backup with more than four TitleNN keys in a [WAPSettings] or [MMSSettings] section, loaded via convertbackup, restore, or GSM_ReadBackupFile, causing crashes or potential code execu",
+      "id": "aad0b17a7f9946a3bd2f739f37ad614a668c1faa33fe6aa4eba93898a24cbc84",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138202",
+      "title": "CVE-2026-138202 — CVSS 7.3",
+      "summary": "A security flaw has been discovered in Marmotedu iam up to 1.6.3. Affected by this vulnerability is the function newJWTAuth of the file configs/iam-apiserver.yaml of the component iam-apiserver. Performing a manipulation of the argument jwt.key results in use of hard-coded cryptographic key\r . The attack can be initiated remotely. The exploit has been released to the public and may be used for att",
       "source": "NVD/NIST",
       "category": "infrastructure",
-      "date": "2026-11-28T03:17:08.383",
+      "date": "2026-11-29T07:17:59.993",
       "cve_ids": [
-        "CVE-2026-138163"
+        "CVE-2026-138202"
       ],
-      "cvss": 7.8,
+      "cvss": 7.3,
       "related_links": []
     },
     {
-      "id": "76ca6c7ceca0dfd82d83bb6edfbb4187d2511daa06edab75624e1530bb049bd3",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138162",
-      "title": "CVE-2026-138162 — CVSS 7.0",
-      "summary": "Gammu before 1.45.2 contains a stack-based buffer overflow vulnerability in ALCATEL_EncodeString() that allows attackers to overwrite stack memory via oversized encoded phonebook text. Attackers can supply a crafted backup restored with gammu restore or addnew to an attached Alcatel phone, using GSM extension characters to crash Gammu or potentially execute code.",
+      "id": "7ed6b8b435aee8c8b2c62cff9e3404eb99df6dc375dd5ee349883065fc833515",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138201",
+      "title": "CVE-2026-138201 — CVSS 9.9",
+      "summary": "A vulnerability was identified in D-Link DIR-629 1.03.B01_CN. Affected is an unknown function of the file /etc/services/DEVICE.TIME.php of the component NTP Time Service. Such manipulation of the argument server leads to os command injection. It is possible to launch the attack remotely. The exploit is publicly available and might be used.",
+      "source": "NVD/NIST",
+      "category": "emergency",
+      "date": "2026-11-29T07:17:59.133",
+      "cve_ids": [
+        "CVE-2026-138201"
+      ],
+      "cvss": 9.9,
+      "related_links": []
+    },
+    {
+      "id": "7465461f471f0835656f46577941fca6c3f92f1588fb3e128eea934913bf52a3",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138200",
+      "title": "CVE-2026-138200 — CVSS 7.3",
+      "summary": "A vulnerability was determined in D-Link DIR-629 1.03.B01. This impacts the function hedwigcgi_main of the file hedwig.cgi of the component Router Firmware. This manipulation causes code injection. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized.",
       "source": "NVD/NIST",
       "category": "infrastructure",
-      "date": "2026-11-28T03:17:08.223",
+      "date": "2026-11-29T07:17:52.177",
       "cve_ids": [
-        "CVE-2026-138162"
+        "CVE-2026-138200"
       ],
-      "cvss": 7.0,
+      "cvss": 7.3,
       "related_links": []
     },
     {
-      "id": "9d039cda43e11441cec84b2e7bc7b5244663736b4cebd91b473f2fcbf09df1fd",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138161",
-      "title": "CVE-2026-138161 — CVSS 7.8",
-      "summary": "Gammu before 1.45.2 contains a buffer overflow vulnerability in LoadBackup() that allows attackers to corrupt memory by supplying an overlong MD5 value in a crafted backup file. Attackers can overwrite adjacent phonebook and calendar entry pointers via strcpy() into MD5Original when files are loaded with convertbackup or restore, causing crashes or potential code execution.",
+      "id": "edee5cefbffb6e8059be2bbd00cfa93665d7da8226af0418f93ca536246811e1",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138345",
+      "title": "CVE-2026-138345 — CVSS 7.1",
+      "summary": "Y Soft SAFEQ Cloud PC Client for Windows before 2026.09.03.4, when installed or reinstalled with the /USESERVICEACCOUNT or /RESETCONFIG option, assigns overly permissive permissions to its local data folder under C:\\ProgramData, granting all local users read and write access. On multi-user systems such as Remote Desktop Session Host servers or shared workstations, a local low-privileged user can r",
       "source": "NVD/NIST",
       "category": "infrastructure",
-      "date": "2026-11-28T03:17:08.073",
+      "date": "2026-11-29T06:17:52.567",
       "cve_ids": [
-        "CVE-2026-138161"
+        "CVE-2026-138345"
       ],
-      "cvss": 7.8,
+      "cvss": 7.1,
       "related_links": []
     },
     {
-      "id": "aa2d2cef58bb7e1d8bfa82572db1b29d61f410cd8706214382c6d61254b8174d",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138160",
-      "title": "CVE-2026-138160 — CVSS 7.8",
-      "summary": "Gammu before 1.45.2 contains a stack-based buffer overflow vulnerability in ReadBackupTextLen() that allows attackers to overwrite stack memory via crafted backup files. Attackers can supply overlong quoted text values decoded into a 10,000-byte stack array during convertbackup, restore, or GSM_ReadBackupFile calls, causing crashes or potential code execution.",
-      "source": "NVD/NIST",
-      "category": "infrastructure",
-      "date": "2026-11-28T03:17:07.910",
-      "cve_ids": [
-        "CVE-2026-138160"
-      ],
-      "cvss": 7.8,
-      "related_links": []
-    },
-    {
-      "id": "f00946585f55f55936307447830f94c5896a32b24315fbbba4bc44cf2b7c44c0",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138159",
-      "title": "CVE-2026-138159 — CVSS 7.5",
-      "summary": "edbrowse through 3.8.19 contains an integer overflow in stringAndBytes() that allows malicious servers to write past a heap buffer by sending response bodies larger than 2 GB. When a user browses to an attacker-controlled HTTP, FTP, or gopher server, the oversized body skips reallocation and corrupts the heap, causing crashes or potentially code execution.",
-      "source": "NVD/NIST",
-      "category": "infrastructure",
-      "date": "2026-11-28T03:17:07.753",
-      "cve_ids": [
-        "CVE-2026-138159"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "44a9544f5534a5c3231efa326133ffcf8ceb8b822b53297775c425ac59c8917e",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138154",
-      "title": "CVE-2026-138154 — CVSS 8.6",
-      "summary": "POSTAL 2 before build 26810491 contains a sandbox escape vulnerability that allows malicious Steam Workshop mods to execute code by calling ConsoleCommand with a start file URI. Attackers can ship a batch file in a mod at the predictable workshop install path and launch it via ShellExecuteW, executing commands as the player on Windows.",
-      "source": "NVD/NIST",
-      "category": "infrastructure",
-      "date": "2026-11-28T03:17:06.863",
-      "cve_ids": [
-        "CVE-2026-138154"
-      ],
-      "cvss": 8.6,
-      "related_links": []
-    },
-    {
-      "id": "e2f547b19ad9e79d6c9068ebda67d04a8a0e35663b1e75233a85cc07650690b6",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138152",
-      "title": "CVE-2026-138152 — CVSS 5.0",
-      "summary": "Otter – Page Builder Blocks & Extensions for Gutenberg before 3.2.12 contains a server-side request forgery vulnerability that allows Contributor-level attackers to make the server contact arbitrary hosts via crafted Mailchimp API keys. Attackers can POST to the otter/v1/form/editor REST route with an apiKey whose data-center segment embeds a host, following redirects to internal services and read",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-28T02:17:34.930",
-      "cve_ids": [
-        "CVE-2026-138152"
-      ],
-      "cvss": 5.0,
-      "related_links": []
-    },
-    {
-      "id": "fed28c40c1f5c40426f60da6bec3a919f3dfb00794fd46d07629b57a79f314fc",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138148",
-      "title": "CVE-2026-138148 — CVSS 5.3",
-      "summary": "picomatch through 4.0.7 contains a glob filter bypass vulnerability because globstar (**) patterns are compiled without the dotAll flag and fail to match line terminators. Attackers who control file, object key or archive entry names containing newline characters can evade ** deny patterns, causing excluded resources to be included and exposed.",
+      "id": "e2cd017b4c48f142aec6618fb89a4de4ea9bce4d45e0780b8b6447cfffe29065",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138199",
+      "title": "CVE-2026-138199 — CVSS 9.9",
+      "summary": "A vulnerability was found in D-Link DIR-629 1.03.B01 CN. This affects the function dhcps4start of the file /etc/services/DHCPS/dhcpserver.php of the component DHCP Server. The manipulation of the argument domain results in os command injection. The attack may be performed from remote. The exploit has been made public and could be used.",
       "source": "NVD/NIST",
       "category": "emergency",
-      "date": "2026-11-28T02:17:34.257",
+      "date": "2026-11-29T06:17:52.367",
       "cve_ids": [
-        "CVE-2026-138148"
+        "CVE-2026-138199"
       ],
-      "cvss": 5.3,
+      "cvss": 9.9,
       "related_links": []
     },
     {
-      "id": "96b2b375fb52221775989632b4f224d2cb2651edf1bbff61d5038309594f1c8b",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138120",
-      "title": "CVE-2026-138120 — CVSS 5.3",
-      "summary": "Kestra 1.3.24 before 2.0.0 contains a timing side-channel vulnerability in BasicAuthService.isAuthenticated() that allows unauthenticated attackers to enumerate the administrator username. Attackers can send Basic-auth requests with candidate usernames to protected API endpoints and detect slower bcrypt checks to identify the valid account for password guessing.",
+      "id": "0bc2715758ea017b396c8edc3574c05b88ade80486cc576be44376a0d04bf4f4",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138170",
+      "title": "CVE-2026-138170 — CVSS 6.3",
+      "summary": "A security flaw has been discovered in itsourcecode Event Management System 1.0. This issue affects some unknown processing of the file /admin/view_event.php. Performing a manipulation of the argument ID results in sql injection. The attack may be initiated remotely. The exploit has been released to the public and may be used for attacks.",
       "source": "NVD/NIST",
       "category": "emergency",
-      "date": "2026-11-28T02:17:33.690",
+      "date": "2026-11-29T06:17:52.170",
       "cve_ids": [
-        "CVE-2026-138120"
+        "CVE-2026-138170"
       ],
-      "cvss": 5.3,
+      "cvss": 6.3,
       "related_links": []
     },
     {
-      "id": "9bc8166396eebfe8b52d44777c014d3f70b02de4130633b6fa861c3c51eb79a6",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138119",
-      "title": "CVE-2026-138119 — CVSS 8.8",
-      "summary": "Kestra before 1.3.36 contains a reflected cross-site scripting vulnerability that allows unauthenticated attackers to execute JavaScript by injecting HTML into the executions page sort parameter. Attackers can lure logged-in users to a crafted link whose invalid sort value is rendered unsanitized in an error toast, stealing the non-HttpOnly BASIC_AUTH credential cookie to take over the instance.",
+      "id": "acc8d56b7e40378c291c722955fd0f37df5906a383d41a95624e560db17a4e4b",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138169",
+      "title": "CVE-2026-138169 — CVSS 4.7",
+      "summary": "A vulnerability was identified in itsourcecode Insurance Management System 1.0. This vulnerability affects unknown code of the file updateNominee.php. Such manipulation of the argument nominee_id leads to sql injection. The attack can be launched remotely. The exploit is publicly available and might be used.",
       "source": "NVD/NIST",
       "category": "emergency",
-      "date": "2026-11-28T02:17:33.497",
+      "date": "2026-11-29T06:17:51.967",
       "cve_ids": [
-        "CVE-2026-138119"
-      ],
-      "cvss": 8.8,
-      "related_links": []
-    },
-    {
-      "id": "0f17695283aea3b760824b04341adab53fee063725e6abf4dd15d0a6f0082aae",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138118",
-      "title": "CVE-2026-138118 — CVSS 7.8",
-      "summary": "HyperSpy from 1.4.0 before 2.6.0 contains an insecure deserialization vulnerability that allows attackers to execute arbitrary Python code by supplying crafted stored-model data in .hspy or .zspy files. Attackers can embed a malicious pickle payload in a component's _class_dump or a 'fn'-flagged _whitelist entry, which cloudpickle.loads() (dill in 1.x) runs when the victim restores the model.",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-28T02:17:33.327",
-      "cve_ids": [
-        "CVE-2026-138118"
-      ],
-      "cvss": 7.8,
-      "related_links": []
-    },
-    {
-      "id": "9875c1da3b037d5cbea7a9775256813ecb3ad92c870d17bceb5edb3b396b0aea",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138117",
-      "title": "CVE-2026-138117 — CVSS 7.8",
-      "summary": "HyperSpy from 1.2.0 before 2.6.0 contains a code execution vulnerability that allows attackers to run Python code by embedding malicious expression strings evaluated with sympy.sympify(). Attackers can craft .hspy or .zspy files with malicious axis, Expression component, or twin function expressions that execute when victims call hs.load() or restore models.",
-      "source": "NVD/NIST",
-      "category": "infrastructure",
-      "date": "2026-11-28T02:17:33.150",
-      "cve_ids": [
-        "CVE-2026-138117"
-      ],
-      "cvss": 7.8,
-      "related_links": []
-    },
-    {
-      "id": "a9dab80cca56bd219afae60a7a513a587a0a80b26efcba0b59df73bc7636d594",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107951",
-      "title": "CVE-2026-107951 — CVSS 3.1",
-      "summary": "Improper Content Security Policy (CSP) configuration in the BigFix MCM WebUI allowed the data: URI scheme as a source in the img-src directive of the CSP header. This potentially weakens the application's defense-in-depth security mechanism.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-28T01:16:40.240",
-      "cve_ids": [
-        "CVE-2026-107951"
-      ],
-      "cvss": 3.1,
-      "related_links": []
-    },
-    {
-      "id": "aa04cae6d5bb19dc84835a27c11e51ab5a13a61825e0d0a7e4b5d8aee152d11e",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138004",
-      "title": "CVE-2026-138004 — CVSS 10.0",
-      "summary": "A security vulnerability has been detected in TRENDnet TEW-751DR and TEW-733GR 1.03B01. Affected is the function soapcgi_main of the file /soap.cgi of the component UPnP Igd Control Endpoint. Such manipulation of the argument service leads to os command injection. The attack may be performed from remote. The exploit has been disclosed publicly and may be used.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-27T23:16:36.390",
-      "cve_ids": [
-        "CVE-2026-138004"
-      ],
-      "cvss": 10.0,
-      "related_links": []
-    },
-    {
-      "id": "1e666a6949d8198766ba9e010d0c7f31624ffbcb1c6d86371913bfcd02de593f",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107967",
-      "title": "CVE-2026-107967",
-      "summary": "HCL Verse for Android included a decryption code for compatibility with locally stored values and attachment files created by older application versions (no longer used for data stored by newer versions). HCL Verse for Android version 14.5.16 (November 2026) removed the legacy decryption code.",
-      "source": "NVD/NIST",
-      "category": "cloud",
-      "date": "2026-11-27T23:16:36.210",
-      "cve_ids": [
-        "CVE-2026-107967"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "395aa0bb905b009a314074acd42bdab5b44401c3dabc3b4307c43d79708f5ece",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138003",
-      "title": "CVE-2026-138003 — CVSS 9.0",
-      "summary": "A weakness has been identified in TRENDnet TEW-751DR 1.03B01. This impacts the function FUN_0040ed90 of the file wfadev.cgi of the component UPnP/WFA. This manipulation of the argument SOAPAction causes stack-based buffer overflow. The attack is possible to be carried out remotely. A high degree of complexity is needed for the attack. The exploitability is said to be difficult. The exploit has bee",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-27T22:17:54.837",
-      "cve_ids": [
-        "CVE-2026-138003"
-      ],
-      "cvss": 9.0,
-      "related_links": []
-    },
-    {
-      "id": "116f17abd261301dfbf3d67510482636eea065bd1f9381ba3f644cea175cade3",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137974",
-      "title": "CVE-2026-137974 — CVSS 7.0",
-      "summary": "A flaw was found in tuned. This vulnerability allows local privilege escalation because the spindown-disk profile script does not properly validate filesystem mount sources before executing remount operations with root privileges. A local user capable of creating user-space filesystems can craft a malicious mount entry to execute arbitrary commands as root.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-27T21:17:14.770",
-      "cve_ids": [
-        "CVE-2026-137974"
-      ],
-      "cvss": 7.0,
-      "related_links": []
-    },
-    {
-      "id": "26250fc7951e8bdd5bd12e30bbb549b7421505e750f4f66455a2e88d456d8915",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137941",
-      "title": "CVE-2026-137941 — CVSS 7.8",
-      "summary": "A flaw was found in GIMP. The Levels configuration setter does not validate the channel enum before using it to index fixed-size per-channel arrays. A crafted XCF file with a non-destructive Levels filter can set an out-of-range channel (LUMINANCE or RGB), causing a heap out-of-bounds read and write when the file is opened. This may lead to a crash or arbitrary code execution.",
-      "source": "NVD/NIST",
-      "category": "infrastructure",
-      "date": "2026-11-27T21:17:14.603",
-      "cve_ids": [
-        "CVE-2026-137941"
-      ],
-      "cvss": 7.8,
-      "related_links": []
-    },
-    {
-      "id": "ced46fb7b8a236d96cc32ede037047943628e0b95dcc4e70daf5f49939c8c192",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138048",
-      "title": "CVE-2026-138048 — CVSS 5.3",
-      "summary": "ntfy before v2.38.3 contains a server-side request forgery vulnerability that allows remote attackers to bypass the web push endpoint allow-list by crafting a URL containing '#' or '?' characters that satisfy the [^/]+ regex pattern used to validate mozaws.net and notify.windows.com hosts. Attackers can submit an endpoint .example#.mozaws.net/push, which passes validation while Go parses the actua",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-27T20:18:19.470",
-      "cve_ids": [
-        "CVE-2026-138048"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "95faccf046c1079ca3b338aeb9b1d9355ca5a6c3c75911fe3fa42a2256b9430d",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138034",
-      "title": "CVE-2026-138034 — CVSS 7.5",
-      "summary": "bigcommerce-api-mcp before 1.0.1 contains a missing authentication vulnerability that allows remote unauthenticated attackers to invoke MCP tools because the /sse and /messages routes skip the authenticateRequest middleware. Attackers can open /sse to obtain a session id and POST JSON-RPC tool calls to /messages to retrieve store product, order and customer records using the operator's BigCommerce",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-27T20:18:19.317",
-      "cve_ids": [
-        "CVE-2026-138034"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "9700d40100ae54971c9b1e431f4523e3a2ffd0af0976f03b3d43bc9b749a5ded",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138033",
-      "title": "CVE-2026-138033 — CVSS 6.1",
-      "summary": "mcp-video-analyzer 0.2.0 before 0.10.1 contains a server-side request forgery vulnerability that allows attackers to reach internal addresses by supplying any http(s) URL ending in a video extension. Attackers can use prompt injection to make tools like get_frames fetch loopback, private, or cloud metadata addresses directly or via redirects, writing responses to disk or returning rendered screens",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-27T20:18:19.153",
-      "cve_ids": [
-        "CVE-2026-138033"
-      ],
-      "cvss": 6.1,
-      "related_links": []
-    },
-    {
-      "id": "3fb94b6c861433315e1cdead6109ece11fdb1da485cc065a00425f1187375366",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138030",
-      "title": "CVE-2026-138030 — CVSS 3.4",
-      "summary": "SylphxAI pdf-reader-mcp 2.4.1 through 3.0.14, 3.0.16, and 3.1.2 through 3.1.4 contains a server-side request forgery vulnerability in its PDF URL loader, which validates the resolved address but does not pin it for fetch(). Attackers controlling DNS for a url passed to read_pdf can return a public address at check time and an internal address at connection time to reach internal services and cloud",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-27T20:18:18.647",
-      "cve_ids": [
-        "CVE-2026-138030"
-      ],
-      "cvss": 3.4,
-      "related_links": []
-    },
-    {
-      "id": "2924ca7db36b119d555261743ca56f7a41bfcd003d00897ab34d7cadc16d6f17",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138029",
-      "title": "CVE-2026-138029 — CVSS 4.7",
-      "summary": "Wazuh-MCP-Server before commit 2bbfe12 contains a server-side request forgery vulnerability in the blueteam_check_webshell tool because WebshellCheckInput.validate_url accepts DNS hostnames without resolving them. Attackers can supply URLs whose hostnames resolve or redirect to loopback, private, or link-local addresses, making curl reach internal services and cloud metadata endpoints and leak res",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-27T20:18:18.490",
-      "cve_ids": [
-        "CVE-2026-138029"
+        "CVE-2026-138169"
       ],
       "cvss": 4.7,
       "related_links": []
     },
     {
-      "id": "7e2ff74bf3360f3a01162d0641228a33cc2973a4245b8444cea1bb34f4b1e461",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138028",
-      "title": "CVE-2026-138028 — CVSS 7.5",
-      "summary": "Bagel (bagel-mcp) before 2.5.5 contains an argument injection vulnerability in RsyncFilesToLocalDirectory that allows attackers to inject rsync options because only --quiet and --log-format values are rejected. Attackers who influence the LLM through prompt-injected content can trigger run_pipeline with -e/--rsh or --rsync-path options to execute commands as the Bagel server process.",
-      "source": "NVD/NIST",
-      "category": "infrastructure",
-      "date": "2026-11-27T20:18:18.337",
-      "cve_ids": [
-        "CVE-2026-138028"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "5e8316e077a5e4101b57bb7c42d75a5a1643266c30a3231f64a568ad2099edb6",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138027",
-      "title": "CVE-2026-138027 — CVSS 7.5",
-      "summary": "Bagel (bagel-mcp) before 2.5.5 exposes unsandboxed DuckDB SQL execution through the read-only annotated query_messages MCP tool, allowing file access and network requests. Attackers who prompt-inject the driving LLM via recorded logs or topics can invoke read_csv_auto, COPY TO, or httpfs to read and write files and perform server-side request forgery.",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-27T20:18:18.177",
-      "cve_ids": [
-        "CVE-2026-138027"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "16fb865fac4ca14f765bc8d7994e5f09a967698726f9b82efe63527af4d0ba0e",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138026",
-      "title": "CVE-2026-138026 — CVSS 7.3",
-      "summary": "Crypto APIs MCP server packages (@cryptoapis-io/mcp-*) before 0.4.0, mcp-blockchain-events, mcp-blockchain-fees, mcp-broadcast and mcp-prepare-transactions before 0.5.0, and mcp-aml before 0.2.0 contain a missing authentication vulnerability that allows unauthenticated network attackers to invoke tools using the operator's API key. When started with Streamable HTTP transport and --api-key, the ser",
+      "id": "656f426e0a1f7ad86ca5b9a630575238264247590d95bb34e3c6f22273f5fc9c",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138168",
+      "title": "CVE-2026-138168 — CVSS 6.3",
+      "summary": "A vulnerability was determined in itsourcecode Insurance Management System 1.0. This affects an unknown part of the file updateClient.php. This manipulation of the argument client_id causes sql injection. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized.",
       "source": "NVD/NIST",
       "category": "emergency",
-      "date": "2026-11-27T20:18:17.927",
+      "date": "2026-11-29T06:17:50.807",
       "cve_ids": [
-        "CVE-2026-138026"
+        "CVE-2026-138168"
+      ],
+      "cvss": 6.3,
+      "related_links": []
+    },
+    {
+      "id": "aeeaa883761a270a71eec25cd7ced444e81dfa1ba4f2ec11cb362109a62f0d5b",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138341",
+      "title": "CVE-2026-138341 — CVSS 7.0",
+      "summary": "In KDE Smb4K before 4.0.7, the mount helper allows mounting shares with an SMB protocol version before 2.1 (e.g., version 1). NOTE: this issue exists because of an incomplete fix for CVE-2025-66003.",
+      "source": "NVD/NIST",
+      "category": "infrastructure",
+      "date": "2026-11-29T05:18:12.593",
+      "cve_ids": [
+        "CVE-2026-138341"
+      ],
+      "cvss": 7.0,
+      "related_links": []
+    },
+    {
+      "id": "a0fbcd2664b65ccb9e8e82f309bda799850096437da8970b2554cb03978e471c",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138166",
+      "title": "CVE-2026-138166 — CVSS 7.3",
+      "summary": "A vulnerability has been found in wxiaoqi Spring-Cloud-Platform up to 3.0. Affected by this vulnerability is the function RsaKeyHelper.generateKey of the file ace-modules/ace-admin/src/main/resources/application.yml of the component JWT Authentication. The manipulation of the argument rsa-secret leads to use of hard-coded cryptographic key\r . It is possible to initiate the attack remotely. The exp",
+      "source": "NVD/NIST",
+      "category": "emergency",
+      "date": "2026-11-29T05:18:09.797",
+      "cve_ids": [
+        "CVE-2026-138166"
       ],
       "cvss": 7.3,
       "related_links": []
     },
     {
-      "id": "448835f587dc1f953b29f5330bd5197321bdb35cbd271c74557494a0160ef76d",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137898",
-      "title": "CVE-2026-137898 — CVSS 7.3",
-      "summary": "A flaw was found in pam. When built with libeconf and an unconfigured vendor directory, the pam_econf configuration handler misinterprets the search path, causing it to look for configuration files in a relative directory within the current working directory. A local attacker can exploit this by placing crafted environment configuration files in a world-writable location. If an administrator execu",
+      "id": "4832ce50707fb42d4ccc633147c1b85fb3f33a6c351cd92c6dd5f36094aa3d27",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138165",
+      "title": "CVE-2026-138165 — CVSS 10.0",
+      "summary": "A flaw has been found in D-Link R15 up to 1.22. Affected is an unknown function of the file /flupl/nodered of the component Upload Handler. Executing a manipulation of the argument filename can lead to os command injection. The attack may be performed from remote. The exploit has been published and may be used.",
+      "source": "NVD/NIST",
+      "category": "emergency",
+      "date": "2026-11-29T05:18:07.430",
+      "cve_ids": [
+        "CVE-2026-138165"
+      ],
+      "cvss": 10.0,
+      "related_links": []
+    },
+    {
+      "id": "d542d9252ca463a91e32038edcd98cce047c3caa62bab4a8a873c72303658327",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138113",
+      "title": "CVE-2026-138113 — CVSS 7.3",
+      "summary": "A flaw has been found in metadist synaplan up to 5.6.6. This vulnerability affects the function getUserIdFromRequest of the file backend/src/Controller/LegacyApiController.php of the component Legacy Api PHP WordPress-compatibility Endpoint. Executing a manipulation of the argument user_id can lead to missing authentication. It is possible to launch the attack remotely. The exploit has been publis",
       "source": "NVD/NIST",
       "category": "infrastructure",
-      "date": "2026-11-27T20:18:17.753",
+      "date": "2026-11-29T05:18:02.397",
       "cve_ids": [
-        "CVE-2026-137898"
+        "CVE-2026-138113"
       ],
       "cvss": 7.3,
       "related_links": []
     },
     {
-      "id": "b6406a0be568c7e1125c347d1338ee5a931f52cff515dbc3455a3132cf6e20ec",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131776",
-      "title": "CVE-2026-131776 — CVSS 7.1",
-      "summary": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Hai Zheng / Lite Speed Cache LiteSpeed Cache litespeed-cache allows Stored XSS.This issue affects LiteSpeed Cache: from n/a through 7.9.3.",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-27T20:18:16.523",
-      "cve_ids": [
-        "CVE-2026-131776"
-      ],
-      "cvss": 7.1,
-      "related_links": []
-    },
-    {
-      "id": "8580c107d6c071bb829f562708f591ff8e397d977615735890f9779ca4f34c12",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136117",
-      "title": "CVE-2026-136117 — CVSS 7.1",
-      "summary": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Solid Plugins, LLC Solid Affiliate solid-affiliate allows Stored XSS.This issue affects Solid Affiliate: from n/a through 3.3.0.",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-27T19:17:00.060",
-      "cve_ids": [
-        "CVE-2026-136117"
-      ],
-      "cvss": 7.1,
-      "related_links": []
-    },
-    {
-      "id": "77e42e61efd5e597862dd5958532dcd5a950302359fe015b222df1a69658ff75",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136116",
-      "title": "CVE-2026-136116 — CVSS 7.1",
-      "summary": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Solid Plugins, LLC Solid Affiliate solid-affiliate allows Reflected XSS.This issue affects Solid Affiliate: from n/a through 3.3.0.",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-27T19:16:59.900",
-      "cve_ids": [
-        "CVE-2026-136116"
-      ],
-      "cvss": 7.1,
-      "related_links": []
-    },
-    {
-      "id": "271fbb7bf399856e677e847677b211e6920d40b1a3b2ed0995b9333ab7bcc273",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136115",
-      "title": "CVE-2026-136115 — CVSS 9.8",
-      "summary": "Incorrect Privilege Assignment vulnerability in expresstechsoftware MemberPress Discord Addon expresstechsoftwares-memberpress-discord-add-on allows Privilege Escalation.This issue affects MemberPress Discord Addon: from n/a through 1.1.5.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-27T19:16:59.730",
-      "cve_ids": [
-        "CVE-2026-136115"
-      ],
-      "cvss": 9.8,
-      "related_links": []
-    },
-    {
-      "id": "51fe60d75725901a6247f3729c957546c9bc5eeb8127e4a97756f37a568aad8e",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136114",
-      "title": "CVE-2026-136114 — CVSS 7.1",
-      "summary": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in e4jvikwp VikBooking Hotel Booking Engine & PMS vikbooking allows Stored XSS.This issue affects VikBooking Hotel Booking Engine & PMS: from n/a through 1.8.22.",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-27T19:16:59.490",
-      "cve_ids": [
-        "CVE-2026-136114"
-      ],
-      "cvss": 7.1,
-      "related_links": []
-    },
-    {
-      "id": "b519dd288611546688f0ba1bab02fd38858d36b3716a1fb2e31e0b8bd09005f2",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136113",
-      "title": "CVE-2026-136113 — CVSS 9.3",
-      "summary": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Hello Clever Pty Hello Clever Gateway for WooCommerce cleverpay-gateway allows SQL Injection.This issue affects Hello Clever Gateway for WooCommerce: from n/a through 1.8.4.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-27T19:16:59.340",
-      "cve_ids": [
-        "CVE-2026-136113"
-      ],
-      "cvss": 9.3,
-      "related_links": []
-    },
-    {
-      "id": "1861bdfc6dc47b016c47e323b3538f38e0363dc8f83319cccb3a5be35a0f6923",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136112",
-      "title": "CVE-2026-136112 — CVSS 7.1",
-      "summary": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Amit Mittal Shipment Tracker for Woocommerce shipment-tracker-for-woocommerce allows Stored XSS.This issue affects Shipment Tracker for Woocommerce: from n/a through 1.5.7.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-27T19:16:59.200",
-      "cve_ids": [
-        "CVE-2026-136112"
-      ],
-      "cvss": 7.1,
-      "related_links": []
-    },
-    {
-      "id": "04b2503f5027064f8e8554e9d384de1428720a30a6a459fcb654c5e177673aef",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134129",
-      "title": "CVE-2026-134129 — CVSS 7.5",
-      "summary": "smalot/pdfparser before 2.14.0 contains an inefficient algorithmic complexity vulnerability that allows remote attackers to cause a denial of service by submitting a crafted PDF with deeply nested unbalanced parentheses in a content-stream string. Attackers can exploit the regex-based string isolation loop in PDFObject::formatContent(), which rescans growing content on each pass to produce O(n^2) ",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-27T19:16:59.050",
-      "cve_ids": [
-        "CVE-2026-134129"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "2a99ab3db59ac42eae578c0617c33fbc44f2fe69325a82ab3c35a4180abcd437",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132876",
-      "title": "CVE-2026-132876 — CVSS 7.7",
-      "summary": "Dreamweaver Desktop is affected by a Dependency on Vulnerable Third-Party Component vulnerability that could result in arbitrary code execution in the context of the current user. An attacker could exploit this vulnerability to execute arbitrary code. Exploitation depends on conditions beyond the attacker's control and requires user interaction in that a victim must open a malicious file. Scope is",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-27T18:16:46.217",
-      "cve_ids": [
-        "CVE-2026-132876"
-      ],
-      "cvss": 7.7,
-      "related_links": []
-    },
-    {
-      "id": "b196abff6eac0828104a2e3067bafcce8644033146080076b5dfb7aa905e7f84",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81053",
-      "title": "CVE-2026-81053 — CVSS 6.7",
-      "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains a Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition') vulnerability. A low privileged remote attacker could potentially exploit this vulnerability, leading to Denial of service.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-27T17:18:02.527",
-      "cve_ids": [
-        "CVE-2026-81053"
-      ],
-      "cvss": 6.7,
-      "related_links": []
-    },
-    {
-      "id": "a0e2b70012f146c8a30c18dd51a805c888adf9d906a64a9a9ca89b87b353b8c1",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81050",
-      "title": "CVE-2026-81050 — CVSS 2.9",
-      "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Insufficient Logging vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Session theft.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-27T17:18:02.397",
-      "cve_ids": [
-        "CVE-2026-81050"
-      ],
-      "cvss": 2.9,
-      "related_links": []
-    },
-    {
-      "id": "a0029d892c481280975dc1581956550df8ae55d6110910d5e90e18aac2fe004e",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81047",
-      "title": "CVE-2026-81047 — CVSS 6.8",
-      "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Authentication vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Unauthorized access.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-27T17:18:02.263",
-      "cve_ids": [
-        "CVE-2026-81047"
-      ],
-      "cvss": 6.8,
-      "related_links": []
-    },
-    {
-      "id": "9bcd67e7d4dd87f337a55ba2ba04fb06bb4c7e2e279beccebf5d521e2c4fc534",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81045",
-      "title": "CVE-2026-81045 — CVSS 6.8",
-      "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Certificate Validation vulnerability. An unauthenticated local attacker could potentially exploit this vulnerability, leading to Denial of service and Information exposure.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-27T17:18:02.120",
-      "cve_ids": [
-        "CVE-2026-81045"
-      ],
-      "cvss": 6.8,
-      "related_links": []
-    },
-    {
-      "id": "897d50ccea19545c9cbec4723ba0acc595b718b4b27744ad8b928482d6bf1586",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81041",
-      "title": "CVE-2026-81041 — CVSS 7.1",
-      "summary": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Certificate Validation vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Denial of service and Information exposure.",
+      "id": "37b3d22f1b985c7b8b780452f6bc49cfb653c71ea9b7f2937e1fd0454df5fd91",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138112",
+      "title": "CVE-2026-138112 — CVSS 7.3",
+      "summary": "A vulnerability was detected in metadist synaplan up to 5.6.6. This affects the function createApiKey of the file backend/src/Controller/LegacyApiController.php of the component Legacy API Endpoint. Performing a manipulation results in missing authorization. It is possible to initiate the attack remotely. The exploit is now public and may be used. Upgrading to version 5.6.7 is able to mitigate thi",
       "source": "NVD/NIST",
       "category": "infrastructure",
-      "date": "2026-11-27T17:18:01.733",
+      "date": "2026-11-29T04:17:10.573",
       "cve_ids": [
-        "CVE-2026-81041"
+        "CVE-2026-138112"
       ],
-      "cvss": 7.1,
+      "cvss": 7.3,
       "related_links": []
     },
     {
-      "id": "ebbfdba036be01a5210d2b7511ee496900b735f49d3ba0b72712ee8e96d9aa10",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137999",
-      "title": "CVE-2026-137999 — CVSS 7.8",
-      "summary": "JSONSchema2PoPo2 through 3.0.3 contains a code injection vulnerability that allows attackers to inject Python code by supplying JSON Schema default or format values that are written unescaped. Attackers can place a single quote in a string property default to break out of the literal in the generated __init__ signature, executing injected code when the generated module is imported.",
+      "id": "7a53479aa85ec79bb8aaff5cf752ce3d70882bce28048f4c910441355601d077",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138111",
+      "title": "CVE-2026-138111 — CVSS 7.3",
+      "summary": "A security vulnerability has been detected in Armur-Ai Pentest-Swarm-AI up to 0.3.7. Affected by this issue is the function executeWithVars of the file internal/agent/exploit/executor.go of the component Exploit Executor. Such manipulation leads to improper authorization. The attack may be performed from remote. The exploit has been disclosed publicly and may be used. The name of the patch is d978",
       "source": "NVD/NIST",
       "category": "infrastructure",
-      "date": "2026-11-27T17:17:59.310",
+      "date": "2026-11-29T04:17:10.397",
       "cve_ids": [
-        "CVE-2026-137999"
-      ],
-      "cvss": 7.8,
-      "related_links": []
-    },
-    {
-      "id": "280c60026a73e7b10d8a1eb91966aefd9017df9145b21e98660c3f1d563eb80d",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137998",
-      "title": "CVE-2026-137998 — CVSS 7.8",
-      "summary": "Detoxify 0.5.3 through 0.5.4 contains an insecure deserialization vulnerability in load_checkpoint that allows attackers to execute code by supplying a crafted checkpoint file. Attackers can embed a pickle __reduce__ gadget in a .ckpt file loaded via torch.load with weights_only=False to run code with the user's privileges.",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-27T17:17:59.160",
-      "cve_ids": [
-        "CVE-2026-137998"
-      ],
-      "cvss": 7.8,
-      "related_links": []
-    },
-    {
-      "id": "0d8328b0aa5e4992a446c5612ca5130945fc8dbd853d24688b02fb24f9d32fe8",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137997",
-      "title": "CVE-2026-137997 — CVSS 7.8",
-      "summary": "HCIPy through 0.7.1 contains an insecure deserialization vulnerability that allows attackers to execute code by supplying crafted .pkl files to read_field, read_grid or read_mode_basis. Because hcipy/util/io.py selects pickle by file extension and calls pickle.load, a __reduce__ gadget in a pupil, apodizer, PSF or mode-basis file runs code with the user's privileges.",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-27T17:17:59.007",
-      "cve_ids": [
-        "CVE-2026-137997"
-      ],
-      "cvss": 7.8,
-      "related_links": []
-    },
-    {
-      "id": "423e18e39cff36090576175c655d0b3bc7fc548647160f47e48752ad8457b288",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137996",
-      "title": "CVE-2026-137996 — CVSS 5.5",
-      "summary": "Zettlr before 4.11.0 fails to validate URI schemes in Markdown link targets, allowing attackers to launch arbitrary registered protocol handlers via Electron shell.openExternal without confirmation. Attackers can craft documents whose Ctrl/Cmd-clicked links use smb:// to leak NTLM credential hashes on Windows or invoke custom protocol handlers with attacker-controlled parameters.",
-      "source": "NVD/NIST",
-      "category": "infrastructure",
-      "date": "2026-11-27T17:17:58.850",
-      "cve_ids": [
-        "CVE-2026-137996"
-      ],
-      "cvss": 5.5,
-      "related_links": []
-    },
-    {
-      "id": "ad787d628bb28f0a0cfa5ed619ac896466224746efe54bc15f13c4a8363e7e07",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137995",
-      "title": "CVE-2026-137995 — CVSS 6.1",
-      "summary": "FOG Project before 1.6.0.119 contains an information disclosure vulnerability that allows unauthenticated attackers to obtain host tokens from status/hostgetkey.php by supplying a host MAC address. Attackers can present the token to service/hostinfo.php to retrieve decrypted Active Directory join credentials and Windows product keys during deployment windows.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-27T17:17:58.680",
-      "cve_ids": [
-        "CVE-2026-137995"
-      ],
-      "cvss": 6.1,
-      "related_links": []
-    },
-    {
-      "id": "36e715082c87a7dfff1452d1236501e7aa43d9d3b989a6248987dea463354645",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137994",
-      "title": "CVE-2026-137994 — CVSS 7.8",
-      "summary": "Leo through 6.8.10 contains an insecure deserialization vulnerability that allows attackers to execute code by embedding pickled data in unknown XML attributes of .leo outlines. Attackers can place a pickle __reduce__ gadget in a <t> or <v> element attribute that resolveUa passes to pickle.loads, executing code with user privileges when the outline is opened.",
-      "source": "NVD/NIST",
-      "category": "web_app",
-      "date": "2026-11-27T17:17:58.530",
-      "cve_ids": [
-        "CVE-2026-137994"
-      ],
-      "cvss": 7.8,
-      "related_links": []
-    },
-    {
-      "id": "8630172dda60629a5d833d3034107a752fe2e67d5e06d2ffa906e224f8ca848d",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137993",
-      "title": "CVE-2026-137993 — CVSS 3.7",
-      "summary": "django-allauth 65.17.0 before 65.23.0 contains a denial of service vulnerability in truncate_ip() that collapses all IPv4-mapped IPv6 clients into one shared rate-limit key. Unauthenticated attackers on dual-stack deployments can exhaust per-IP limits for login, signup or password reset, blocking legitimate IPv4 users.",
-      "source": "NVD/NIST",
-      "category": "emergency",
-      "date": "2026-11-27T17:17:58.370",
-      "cve_ids": [
-        "CVE-2026-137993"
-      ],
-      "cvss": 3.7,
-      "related_links": []
-    },
-    {
-      "id": "8d69403ae41ff6f8c3170f70279d4fe574cfc8f4dc37c8f2966444bf80d80648",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137992",
-      "title": "CVE-2026-137992 — CVSS 7.5",
-      "summary": "libexpat through 2.11.0 contains a denial of service vulnerability in defineAttribute() of lib/xmlparse.c that fails to detect duplicate non-ID #IMPLIED or #REQUIRED attribute declarations. Attackers can supply a crafted XML document with repeated ATTLIST declarations in an internal DTD subset to cause quadratic CPU consumption in storeAtts() during parsing.",
-      "source": "NVD/NIST",
-      "category": "infrastructure",
-      "date": "2026-11-27T17:17:58.203",
-      "cve_ids": [
-        "CVE-2026-137992"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "c3d12e9d81ea0d6626eefa470d23473193c59ff3d06d62247afb95166021167b",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137684",
-      "title": "CVE-2026-137684 — CVSS 7.3",
-      "summary": "A security flaw has been discovered in eosphoros-ai DB-GPT up to 0.8.3. This affects the function editor_sql_run of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py of the component Editor SQL Run API. Performing a manipulation of the argument db_name results in authorization bypass. It is possible to initiate the attack remotely. The exploit has been released to th",
-      "source": "NVD/NIST",
-      "category": "infrastructure",
-      "date": "2026-11-27T17:17:56.900",
-      "cve_ids": [
-        "CVE-2026-137684"
+        "CVE-2026-138111"
       ],
       "cvss": 7.3,
       "related_links": []
