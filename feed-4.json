@@ -1,10 +1,66 @@
 {
-  "updated": "2026-12-07T01:45:25.143064+00:00",
+  "updated": "2026-12-07T14:44:40.283944+00:00",
   "page": 4,
   "total_pages": 5,
   "total_articles": 250,
   "page_size": 50,
   "articles": [
+    {
+      "id": "e159f06860de12844549b68c1ae2ac3d8e0e9d33de8931762477e3c308e6e078",
+      "url": "https://github.com/advisories/GHSA-qrq6-rcpx-pmm6",
+      "title": "GHSA: Addressable URI userinfo setters store delimiters raw, so the serialized URI names a different host",
+      "summary": "### Impact\n\n`Addressable::URI#user=`, `#password=`, `#userinfo=` and the matching `Addressable::URI.new` options store the value they are given without encoding or rejecting delimiters. A value containing `/`, `?` or `#` ends the userinfo early when the URI is serialized, so `#to_s` names a different host than `#host` and `#origin` report.\n\nThe URI object keeps the component as assigned, and its o",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-01T23:52:47Z",
+      "cve_ids": [
+        "CVE-2026-141538"
+      ],
+      "cvss": 4.8,
+      "related_links": []
+    },
+    {
+      "id": "e5ce9a76e6fc8e03f41ce4f91c6b8a0f28e916a580d17cfd6ff500b3080c981d",
+      "url": "https://github.com/advisories/GHSA-mrrj-5mhw-rcf2",
+      "title": "GHSA: Addressable native IDNA backend truncates a host at a pct-encoded NUL when normalizing",
+      "summary": "### Impact\n\nWith the native IDNA backend, which Addressable uses when the `idn-ruby` gem is installed, a host with a pct-encoded NUL is cut short when it is normalized. `Addressable::URI#normalized_host` decodes the host and passes each label to libidn, which reads the NUL as the end of the string and drops the rest of the label. `http://internal.example%00x/` normalizes to `http://internal.exampl",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-01T23:50:07Z",
+      "cve_ids": [
+        "CVE-2026-141539"
+      ],
+      "cvss": 4.8,
+      "related_links": []
+    },
+    {
+      "id": "fae8d2afb93d43e5b3f19e447f1cab376a7a20faa2e0f837b2735c39413f30fa",
+      "url": "https://github.com/advisories/GHSA-x378-rg7m-2c49",
+      "title": "GHSA: Addressable display_uri shows a deceptive label boundary for a host label that decodes to U+3002",
+      "summary": "### Impact\n\nIDNA2003 requires U+3002 IDEOGRAPHIC FULL STOP, U+FF0E FULLWIDTH FULL STOP and U+FF61 HALFWIDTH IDEOGRAPHIC FULL STOP to be recognized as dots, and treats two domain names as the same whichever of these separators they use (Section 3.1 of RFC 3490). `Addressable::IDNA.to_unicode`, and so `Addressable::URI#display_uri`, decodes an A-label whose Unicode form contains U+3002, with both th",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-01T23:49:19Z",
+      "cve_ids": [
+        "CVE-2026-141531"
+      ],
+      "cvss": 3.1,
+      "related_links": []
+    },
+    {
+      "id": "af2392d4ff3d522bc6c9358a68ed3f3af9348cc3b8892b535b8a57186c87fefa",
+      "url": "https://github.com/advisories/GHSA-h78h-gj97-g737",
+      "title": "GHSA: Addressable::Template builds its regexp in quadratic time for patterns with non-ASCII characters or many adjacent expressions",
+      "summary": "### Impact\n\n`Addressable::Template` builds a regular expression from its pattern the first time it's needed, by `#match`, `#extract`, `#to_regexp`, `#variables` (and its aliases `#keys` and `#names`), `#variable_defaults` or `#freeze`. When the pattern has non-ASCII characters, or a long run of expressions with no literal text between them (such as `{a}{b}{c}`), building it takes time quadratic in",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-01T23:48:42Z",
+      "cve_ids": [
+        "CVE-2026-141529"
+      ],
+      "cvss": 3.7,
+      "related_links": []
+    },
     {
       "id": "87dab2ce9a0552c6eb856201a3a670e3cdb98c296bee1d3a5e11225ba4068ae5",
       "url": "https://github.com/advisories/GHSA-xj9m-f88p-5j38",
@@ -639,62 +695,6 @@
         "CVE-2026-137187"
       ],
       "cvss": 5.4,
-      "related_links": []
-    },
-    {
-      "id": "5421f908d481c069980b49d11a2aad2c234e72de1f3eee8f52353711d5e58e9c",
-      "url": "https://github.com/advisories/GHSA-cjhf-76h2-4hwg",
-      "title": "GHSA: codebase-memory-mcp: Catastrophic backtracking in .gitignore glob matching lets a repository stall the indexer",
-      "summary": "### Summary\n\nThe indexer's own `.gitignore` matcher implemented `*` and `**` by backtracking without a bound. A pattern crafted with many wildcards, matched against a long path, made the matcher's work grow exponentially, so a repository could stall discovery indefinitely with a single ignore rule.\n\n### Impact\n\nIndexing a malicious repository hung the indexing job and, before the daemon isolated w",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-01T00:49:36Z",
-      "cve_ids": [
-        "CVE-2026-114499"
-      ],
-      "cvss": 5.5,
-      "related_links": []
-    },
-    {
-      "id": "2788a375712af871ab278993ee9f8ca50ad143655380cc7ed05504b4c3fdfcec",
-      "url": "https://github.com/advisories/GHSA-r2qv-x3rg-p49m",
-      "title": "GHSA: codebase-memory-mcp: UI process-kill route skipped the ownership check on Windows, allowing termination of arbitrary processes",
-      "summary": "### Summary\n\nThe optional graph UI exposed a `POST /api/process-kill` route to stop indexing jobs it had spawned. On POSIX the handler verified that the target PID belonged to one of its own jobs; on Windows that check was compiled out, so any PID could be passed to `TerminateProcess`.\n\n### Impact\n\nOn Windows with the optional UI enabled, a requester able to reach this endpoint could terminate a p",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-01T00:47:36Z",
-      "cve_ids": [
-        "CVE-2026-114497"
-      ],
-      "cvss": 5.5,
-      "related_links": []
-    },
-    {
-      "id": "dff369576b73a80ac4a6364598011ef7f7da298c69c94f8eef84020d7c271412",
-      "url": "https://github.com/advisories/GHSA-2vj2-hwgx-6f23",
-      "title": "GHSA: codebase-memory-mcp: git option injection through base_branch in detect_changes allows writing a file outside the project",
-      "summary": "### Summary\n\nBefore 0.9.0 the `base_branch` argument of the `detect_changes` tool was checked for shell metacharacters but not for a leading dash. The value was placed in the revision position of a `git diff` invocation, so a value shaped like a git option was honoured by git. An option such as `--output=<path>` made git write its diff to a caller-chosen file.\n\n### Impact\n\nA caller of detect_chang",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-01T00:41:55Z",
-      "cve_ids": [
-        "CVE-2026-114496"
-      ],
-      "cvss": 5.5,
-      "related_links": []
-    },
-    {
-      "id": "2dc03248b9760dfd71838aa0a0f39b169369ae15762c9ece7e8b002fd11bd4b1",
-      "url": "https://github.com/advisories/GHSA-8xwq-xv2x-853r",
-      "title": "GHSA: codebase-memory-mcp: Heap buffer overflow on artifact import via int-truncated decompression capacity",
-      "summary": "### Summary\n\nWhen a repository contains a `.codebase-memory/` artifact, indexing it imports the artifact automatically. Before 0.9.0 the decompression buffer was allocated with the 64-bit `original_size` from the attacker-controlled `artifact.json`, but the capacity handed to the Zstandard decompressor was truncated to `int`. A size with bit 31 set became negative, was sign-extended back to a huge",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-01T00:39:56Z",
-      "cve_ids": [
-        "CVE-2026-114495"
-      ],
-      "cvss": 7.8,
       "related_links": []
     }
   ]
