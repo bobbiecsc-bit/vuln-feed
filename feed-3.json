@@ -1,10 +1,384 @@
 {
-  "updated": "2026-12-08T04:49:29.506529+00:00",
+  "updated": "2026-12-08T20:03:01.498543+00:00",
   "page": 3,
   "total_pages": 5,
   "total_articles": 250,
   "page_size": 50,
   "articles": [
+    {
+      "id": "b577169b57e353ad2f9dd7274a4dde8f8f68b2ab8fc5a8a9ff15267700cd6add",
+      "url": "https://github.com/advisories/GHSA-9qc3-h48f-7h96",
+      "title": "GHSA: Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "summary": "## Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer disables `javascript:` URLs by rewriting them to `about:blank` — but only for attributes it can recognize. Both recognition passes require a well-formed attribute: the quoted pass needs the closing quote inside the message,",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:14:08Z",
+      "cve_ids": [
+        "CVE-2026-144408"
+      ],
+      "cvss": 7.2,
+      "related_links": []
+    },
+    {
+      "id": "a1a0d10fd75f9cff32fdd1d768fcd8787cb9451e263f1f86101c98fae219ffed",
+      "url": "https://github.com/advisories/GHSA-9gqj-583v-mpqp",
+      "title": "GHSA: Istio: AuthorizationPolicy ipBlocks, notIpBlocks and source.ip not enforced on waypoints and sidecar HBONE inbound",
+      "summary": "### Summary\n\n`AuthorizationPolicy` `source.ipBlocks`, `source.notIpBlocks` and the `source.ip` condition on ambient waypoints, and on sidecars receiving HBONE traffic, match the Envoy internal listener address, not the client IP. `DENY` rules on `ipBlocks` fail open, `notIpBlocks` rules match every request. `CUSTOM` rules on `ipBlocks` skip the external authorizer.\n\n### Details\n\n`ipBlocks`, `notIp",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:11:59Z",
+      "cve_ids": [
+        "CVE-2026-145239"
+      ],
+      "cvss": 5.6,
+      "related_links": []
+    },
+    {
+      "id": "523eddf4d63dea7e97ea1785014c638adf010e90880b632cec8ad1899cb66677",
+      "url": "https://github.com/advisories/GHSA-7m6f-j3gp-2r53",
+      "title": "GHSA: Istio: AuthorizationPolicy conditions on request.headers[:authority] are bypassed by changing the host case",
+      "summary": "### Summary\n\nAn AuthorizationPolicy `when` condition on `request.headers[:authority]` (or `request.headers[host]`) is matched case-sensitively, so a request with a differently-cased host bypasses it.\n\n### Details\n\n`to.operation.hosts` has been matched case-insensitively since CVE-2021-39155, and GHSA-w44g-8m76-8gc5 did the same for methods. A `when` condition with `key: request.headers[:authority]",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:11:32Z",
+      "cve_ids": [
+        "CVE-2026-145236"
+      ],
+      "cvss": 6.5,
+      "related_links": []
+    },
+    {
+      "id": "eefbda4975adfc6768f2b56495b5a272e28d6f7c7e1d246e193390c2cc7a9479",
+      "url": "https://github.com/advisories/GHSA-cxwg-46mx-q8hf",
+      "title": "GHSA: Istio: Sidecar TPROXY mode: mTLS/AuthorizationPolicy bypass via stale conntrack entry",
+      "summary": "### Summary\n\nIstio TPROXY mode: mTLS/AuthorizationPolicy bypass via conntrack ESTABLISHED fast path on ephemeral port reuse\n\n### Details\n\nIn Istio sidecars using TPROXY interception mode, the inbound iptables chain  ISTIO_INBOUND  contains the rule  -p tcp -m conntrack --ctstate RELATED,ESTABLISHED -j ISTIO_DIVERT , which marks and accepts the packet without redirecting it to Envoy on port 15006. ",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:10:42Z",
+      "cve_ids": [
+        "CVE-2026-145240"
+      ],
+      "cvss": 7.4,
+      "related_links": []
+    },
+    {
+      "id": "d58c67e02e6245e9a1bc852235b04f588a81183b057e2c75063dba0060566cdf",
+      "url": "https://github.com/advisories/GHSA-635j-qv98-9275",
+      "title": "GHSA: Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed resource name",
+      "summary": "### Summary\n\nAny workload with a mesh identity can crash istiod with a single `istio.io/debug` XDS request whose resource name fails URL parsing, and istiod crash-loops while the request is repeated.\n\n### Details\n\nistiod serves debug information over XDS on port 15012 (type `istio.io/debug`, used by `istioctl x internal-debug`). In `parseAndValidateDebugRequest` (pilot/pkg/xds/debuggen.go) the res",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:09:53Z",
+      "cve_ids": [
+        "CVE-2026-145238"
+      ],
+      "cvss": 7.7,
+      "related_links": []
+    },
+    {
+      "id": "9edee51907b59af2902a40e22df11561229a620b4279f752d6b3208fc7ccf832",
+      "url": "https://github.com/advisories/GHSA-fc57-wfhg-7c2w",
+      "title": "GHSA: GotaTun: Oversized UDP datagram can stop default Windows Device reception",
+      "summary": "### Summary\n\nAn unauthenticated sender able to deliver a UDP datagram larger than 4096 bytes to a Windows Device using the built-in transport without `windows-gro` can stop inbound processing for all peers on that Device. Source inspection indicates that the outage lasts until the application rebuilds the connection. A native Windows loopback test reproduced the receive error.\n\n### Details\n\nIn Got",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:09:24Z",
+      "cve_ids": [
+        "CVE-2026-144412"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "dd5f9696b125322f9db9644fcaad69d630200f93d9672453d6ca9639edf970a2",
+      "url": "https://github.com/advisories/GHSA-rr2c-p22p-6r9r",
+      "title": "GHSA: Istio: Ambient mode mTLS bypass via PeerAuthentication bug",
+      "summary": "### Summary\n\nA boolean operator-precedence bug in `convertPeerAuthentication()` (`pilot/pkg/serviceregistry/ambient/authorization.go`) makes Istio ambient mode silently drop per-port STRICT mTLS enforcement. The mesh-level check is missing the \"workload-level policy is unset\" guard, so the port is wrongly treated as already covered by the mesh-wide STRICT policy.\n\n\n### Details\n\nA boolean operator-",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:07:09Z",
+      "cve_ids": [
+        "CVE-2026-145364"
+      ],
+      "cvss": 8.2,
+      "related_links": []
+    },
+    {
+      "id": "1fff524cf27ed3383b257f655e1858b74a5c2225f66111e53d051128a91cf5a3",
+      "url": "https://github.com/advisories/GHSA-q3c8-h5pg-2836",
+      "title": "GHSA: websocket-driver: Excessive memory use caused by draft-75/76 buffering",
+      "summary": "### Summary\n\nA server running `websocket-driver` can be made to buffer data in excess of `max_length` and potentially run out of memory by a client sending a non-terminated stream of message data.\n\n### Details\n\nWhen configured using `allow_drafts: true`, the `websocket-driver` library continues to support legacy draft versions of the WebSocket protocol. These use delimited rather than length-prefi",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:05:42Z",
+      "cve_ids": [
+        "CVE-2026-144293"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "1e7ea0100292b36e33925f0372af314bd6f04b5f29fd2b1cefb286946d0a94a1",
+      "url": "https://github.com/advisories/GHSA-xr87-hm5c-qpwp",
+      "title": "GHSA: websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "summary": "### Summary\n\nA WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `max_length`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket.\n\n### Details\n\nWhen a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other p",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:05:10Z",
+      "cve_ids": [
+        "CVE-2026-144294"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "a9135802519c88ca7458a73f3f7d0fbe9b336dc1fa16f7317689836ecb2d2432",
+      "url": "https://github.com/advisories/GHSA-mxfr-rg9v-vp3c",
+      "title": "GHSA: websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
+      "summary": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to crash by a remote client sending WebSocket message data in the TCP chunk as its handshake request headers.\n\n### Details\n\nThe `websocket.http()` driver constructor is designed to be used with the Node HTTP `upgrade` event, which yields an HTTP request, the bare TCP socket, and a buffer containing the request body to",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T21:54:48Z",
+      "cve_ids": [
+        "CVE-2026-144303"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "ab4f33eb6d9c11630023321241ce53a24aecfe00ca01d53f13d9e9261013c0bb",
+      "url": "https://github.com/advisories/GHSA-pgmr-8h6h-x8vv",
+      "title": "GHSA: websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "summary": "### Summary\n\nA WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `maxLength`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket.\n\n### Details\n\nWhen a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other pe",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T21:54:20Z",
+      "cve_ids": [
+        "CVE-2026-144302"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "e5d3de96b5a7ca3fe3fa69ccfe1500e4875e4ba42e70134e5444e847a1f992ed",
+      "url": "https://github.com/advisories/GHSA-c8pq-854x-25q2",
+      "title": "GHSA: Socket.IO: Engine.IO DoS via memory exhaustion",
+      "summary": "### Summary\n\nA Denial-of-Service (DoS) vulnerability exists in Engine.IO server due to **unbounded chunk buffering** when processing polling POST requests.\n\n**This vulnerability primarily affects direct connections to the Engine.IO server** (without a reverse proxy), as most reverse proxies (Nginx, HAProxy, Apache) will concatenate chunks before forwarding them to the backend. An attacker with dir",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T21:53:24Z",
+      "cve_ids": [
+        "CVE-2026-144306"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "0676ed7abb34b7bd25ad795b95fc12b4c94e827b5cb22a7fc48e7b5a0f706cae",
+      "url": "https://github.com/advisories/GHSA-3924-r96c-gp9w",
+      "title": "GHSA: minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
+      "summary": "### Summary\n\nminimatch's module-global matcher cache can be poisoned by a `__proto__` key in the `options` object passed to `minimatch()`. `optionsKey()` scores that key the same as no options at all, while `copyOptions()`'s bare `for...in` loop re-parents its copy onto the attacker's prototype instead of copying it as an own property — one caller doing this is enough to flip the cached matcher's ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T21:52:16Z",
+      "cve_ids": [
+        "CVE-2026-141514"
+      ],
+      "cvss": 3.7,
+      "related_links": []
+    },
+    {
+      "id": "9a3111566afaeab19186bf4005cffe0e27e4293d96794ced8a5dc45714b13d0f",
+      "url": "https://github.com/advisories/GHSA-q7gf-2v9f-xq2p",
+      "title": "GHSA: pymonocypher: argon2i_32 can overflow the heap on 32-bit builds when nb_blocks >= 2**22 (work area size wraps)",
+      "summary": "## Summary\n\nOn builds where `size_t` is 32 bits, `argon2i_32()` computes the size of the Argon2 work area as `nb_blocks * 1024` in `size_t`, and the product wraps for `nb_blocks >= 2**22`. `malloc` is then asked for a much smaller buffer (8 KiB for `nb_blocks = 2**22 + 8`), while `crypto_argon2()` still fills about `nb_blocks` blocks of 1 KiB (it rounds the count down to a multiple of 4). Whenever",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T21:51:37Z",
+      "cve_ids": [
+        "CVE-2026-141548"
+      ],
+      "cvss": 3.3,
+      "related_links": []
+    },
+    {
+      "id": "0fa90d0869b9dadb17e051417ddaaf73788a3d8b91c7d69fc741da99c27a5727",
+      "url": "https://github.com/advisories/GHSA-hh7f-fmp2-c679",
+      "title": "GHSA: Potato: SSRF protection in /api/web_agent/proxy can be bypassed with a redirect or a backslash in the URL",
+      "summary": "### Summary\n\nWhen a task config uses the `web_agent_trace` or `web_agent_recorder` display type, Potato registers a web proxy at `/api/web_agent/proxy/<url>` for logged-in annotators. The proxy is meant to refuse private and loopback addresses, and it does return 403 for `http://127.0.0.1:8080/`. Two kinds of input get past that check, and the proxy returns the internal response to the caller:\n\n1.",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T21:51:09Z",
+      "cve_ids": [
+        "CVE-2026-141557"
+      ],
+      "cvss": 4.3,
+      "related_links": []
+    },
+    {
+      "id": "759baee8b3a13bdf6832231750fe8363e1316a7597077d061dd8eea7ae81a66c",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+      "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+      "summary": "Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents. [...]",
+      "source": "Bleeping Computer",
+      "category": "emergency",
+      "date": "2026-12-04T19:18:19+00:00",
+      "cve_ids": [
+        "CVE-2026-136858"
+      ],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "7a0e181a647a3cbd10a442415aba011a371d7d4628f73fd7abfba9b95db71359",
+      "url": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/",
+      "title": "OpenEMR healthcare software bugs exploited for credential theft",
+      "summary": "Threat actors began exploiting multiple vulnerabilities in the open-source OpenEMR electronic health records system within 24 hours of their public disclosure. [...]",
+      "source": "Bleeping Computer",
+      "category": "emergency",
+      "date": "2026-12-04T13:05:24+00:00",
+      "cve_ids": [],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "1157dacd31f196fe6ca63c976ea5ec5318bcf5da13105b3f579a512c92d51eb8",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/",
+      "title": "Hackers now exploiting critical Veeam flaws patched in August",
+      "summary": "Two critical-severity Veeam vulnerabilities patched in August are now being actively exploited in attacks, according to the Canadian Centre for Cyber Security. [...]",
+      "source": "Bleeping Computer",
+      "category": "emergency",
+      "date": "2026-12-04T10:50:25+00:00",
+      "cve_ids": [],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "213cace9a09f6bd047b4f4c60dd5fcda86f608569abfeaa99cfba5f167f13794",
+      "url": "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
+      "title": "Hackers exploit new Acronis Backup vulnerability in the wild",
+      "summary": "Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension. [...]",
+      "source": "Bleeping Computer",
+      "category": "emergency",
+      "date": "2026-12-04T07:37:14+00:00",
+      "cve_ids": [],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "5b3677214e23c49aef2e7e965d2dd0992c54fabe83489095e18b781f69c4fa77",
+      "url": "https://github.com/advisories/GHSA-c25c-x5r7-2v5m",
+      "title": "GHSA: Laravel: Numeric validation can exhaust resources via extreme exponent input",
+      "summary": "### Impact\n\nThe `multiple_of` validation rule, and the `gt`, `gte`, `lt` and `lte` rules when they compare against another numeric field, expand numeric input using arbitrary-precision arithmetic without bounding its exponent. A request containing a very small or very large exponent value, such as one in scientific notation, can cause excessive memory and CPU use and may exhaust PHP's memory limit",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T00:07:19Z",
+      "cve_ids": [
+        "CVE-2026-142610"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "3d39d30602613ca11af75d8f67f290665a9eb78eae4bc88d6559a4c21dfd6b65",
+      "url": "https://github.com/advisories/GHSA-25v4-hrwm-qj9f",
+      "title": "GHSA: Mongoose: `sanitizeFilter` bypass via MongoDB internal top-level query operators such as `$_internalSchemaXor`",
+      "summary": "### Summary\n\nMongoose's `sanitizeFilter` option is meant to block query selector injection. Before this fix, it only refused four top-level operators by name: `$jsonSchema`, `$where`, `$expr` and `$text`. Any other top-level `$` operator was passed to MongoDB unchanged. That includes undocumented internal operators like `$_internalSchemaXor` and `$_internalSchemaCond`, which take sub-filters, and ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T00:05:04Z",
+      "cve_ids": [
+        "CVE-2026-142595"
+      ],
+      "cvss": 6.5,
+      "related_links": []
+    },
+    {
+      "id": "5722b8bdc77de50cb6fd87fae0e668a0f1c76509dfdef53883dfe3b41fc7cb89",
+      "url": "https://github.com/advisories/GHSA-xfcm-rmv3-crmq",
+      "title": "GHSA: Mongoose: sanitizeProjection can be bypassed to include fields deselected with `select: false`",
+      "summary": "### Summary\n\nSince Mongoose 8.5.0, the `sanitizeProjection` option prevents untrusted projections from including fields that the schema deselects with `select: false`, like password hashes and reset tokens. Several projection forms got around that check, so a user-controlled projection could still return `select: false` fields even with `sanitizeProjection` enabled.\n\nMongoose versions before 8.5.0",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T00:02:36Z",
+      "cve_ids": [
+        "CVE-2026-142596"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "8a348a87b6222f3a7a204eb2ea0a891841f49c13d5ef872c32e92019e09b3dc0",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-139934",
+      "title": "CVE-2026-139934: Microsoft Azure API Management Incorrect Authorization Vulnerability",
+      "summary": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations. Affected product: Azure API Management (APIM) by Microsoft. Required action: Apply mitigations in accordance ",
+      "source": "CISA KEV",
+      "category": "emergency",
+      "date": "2026-12-04T00:00:00+00:00",
+      "cve_ids": [
+        "CVE-2026-139934"
+      ],
+      "cvss": null,
+      "related_links": [
+        "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/"
+      ]
+    },
+    {
+      "id": "31a2e674cdc62c1df7d8a729288359b59e43ced92819dbbeaccf5457632b6586",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-80325",
+      "title": "CVE-2026-80325: Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+      "summary": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. Affected product: PingIDM by Ping Identity. Required action: Apply mitigations in accordance with vendor inst",
+      "source": "CISA KEV",
+      "category": "emergency",
+      "date": "2026-12-04T00:00:00+00:00",
+      "cve_ids": [
+        "CVE-2026-80325"
+      ],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "a203cd6d0f8f74ea83cd2b886dc26a21a29e55ceca85322da970e3bd13b1c538",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-80326",
+      "title": "CVE-2026-80326: Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+      "summary": "Ping Identity PingIDM contains an improper preservation of permissions vulnerability that allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application. Affected product: PingIDM by Ping Identity. Required action: Apply mitigations in accordance with vendor",
+      "source": "CISA KEV",
+      "category": "emergency",
+      "date": "2026-12-04T00:00:00+00:00",
+      "cve_ids": [
+        "CVE-2026-80326"
+      ],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "de33ea66e1da7b534f0b31e8b4cdcecd4f5e08e5d7977f77f6748b82ffb1cdcb",
+      "url": "https://github.com/advisories/GHSA-58mf-c3jj-277p",
+      "title": "GHSA: Rack: Multipart parser searches the load path for every unknown part `charset`, allowing denial of service via CPU exhaustion",
+      "summary": "## Summary\n\n`Rack::Multipart::Parser#tag_multipart_encoding` calls `Encoding.find` once for every `charset` parameter in the `Content-Type` header of a multipart part. When the name is not a known encoding, Ruby's `Encoding.find` attempts to load an encoding library of that name, which searches every directory on `$LOAD_PATH` before failing. Rack rescues the resulting `ArgumentError` and falls bac",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-03T23:55:28Z",
+      "cve_ids": [
+        "CVE-2026-142592"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "b15d537f96a0a0823881d889ae9374d1e1bac1264904876bd9baa821d56d27c7",
+      "url": "https://github.com/advisories/GHSA-f7cc-57h7-qrcg",
+      "title": "GHSA: Rack: `Rack::QueryParser` separator pattern allocates ~48 bytes per space after `&`, allowing denial of service via memory amplification",
+      "summary": "## Summary\n\n`Rack::QueryParser` splits query strings and `application/x-www-form-urlencoded` bodies on the regular expression `/& */n`, which also consumes spaces following each `&`. Matching a long run of spaces with this pattern makes Ruby's regular expression engine allocate about 48 bytes of backtracking state per space, so an input consisting of `&` followed by spaces causes the process to al",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-03T23:54:47Z",
+      "cve_ids": [
+        "CVE-2026-142591"
+      ],
+      "cvss": 5.3,
+      "related_links": []
+    },
     {
       "id": "db3d78acfa5969ba8c71d57b5bea581be966a4fb4aad77ac78dc41be3d65a760",
       "url": "https://github.com/advisories/GHSA-xj2x-f8qw-37mr",
@@ -324,382 +698,6 @@
         "CVE-2026-142638"
       ],
       "cvss": 4.2,
-      "related_links": []
-    },
-    {
-      "id": "9a8a995d440b10c648cc94c387c9e7ce839281bd77c73faf86da6671cbf50f9e",
-      "url": "https://github.com/advisories/GHSA-gvpq-g4gw-8p4x",
-      "title": "GHSA: Laravel: Storage Signed URL Mode Confusion",
-      "summary": "A temporary signed read URL for a private local-storage object can be replayed as a `PUT` upload to the same URL path. The route signature authenticates only the URL and query string, while the read/write mode is determined later from request input. \n\n### Impact\nThis vulnerability allows overwrite of files using a read-only temporary signed URL.\n\n### Patches\nPatched in [#61145](https://github.com/",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:42:12Z",
-      "cve_ids": [
-        "CVE-2026-142648"
-      ],
-      "cvss": 4.9,
-      "related_links": []
-    },
-    {
-      "id": "a1ae2add5a7c5d8ac52dda9cdcb3751b6e12323cf75ba4f2b9f5117e8c78cd10",
-      "url": "https://github.com/advisories/GHSA-cvfq-f547-rv2g",
-      "title": "GHSA: Laravel: Denial of service in email validation via oversized Unicode domains",
-      "summary": "### Impact\n\nApplications using the default Laravel email validation rule on untrusted input can be exposed to excessive CPU and memory consumption when validating oversized email addresses with specially crafted non-ASCII domains. The reported attack triggers expensive Unicode normalization during native IDN conversion when the PHP intl extension is enabled.\n\nAn unauthenticated attacker who can su",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-03T18:20:42Z",
-      "cve_ids": [
-        "CVE-2026-142625"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "d4cb575a841a92342df6f2a2c06378361a7d946d297f03b525ca664dac5f3d1f",
-      "url": "https://github.com/advisories/GHSA-hmj2-jgmw-v4m4",
-      "title": "GHSA: Laravel: SQL Injection in Laravel PostgreSQL Query Grammar",
-      "summary": "Laravel's PostgreSQL Query Grammar does not escape embedded single quotes in JSON path attributes when compiling non-raw Query Builder APIs.\n\nA user-influenced JSON path / identifier segment can break out of the single-quoted SQL string literal context used by PostgreSQL JSON operators. \n\n### Impact\nThis can lead to SQL structure injection and WHERE-condition manipulation when an application passe",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:19:30Z",
-      "cve_ids": [
-        "CVE-2026-142650"
-      ],
-      "cvss": 5.9,
-      "related_links": []
-    },
-    {
-      "id": "0980fd386ee91a8fb45c885ec45416b8b12d5de8fc63c17e541727bc64d752b2",
-      "url": "https://github.com/advisories/GHSA-559m-v249-7qw2",
-      "title": "GHSA: Laravel: IP Spoofing via Host Header in TrustProxies Middleware Forge/Vapor Auto-Detection",
-      "summary": "### Summary\n\nOn applications with no trusted proxies configured, Laravel could treat a request as coming through a trusted Forge or Vapor proxy based on a header the visitor controls. An attacker could use this to fake their IP address and make an insecure request look like HTTPS.\n\nThis can let an attacker get around IP-based rate limits, such as login throttling, and IP allowlists. Only applicati",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:17:54Z",
-      "cve_ids": [
-        "CVE-2026-142635"
-      ],
-      "cvss": 6.5,
-      "related_links": []
-    },
-    {
-      "id": "b4638c785fc0620c039eb1e0e69a4c02c32ed119a5dcb18525942e2f1579ef0e",
-      "url": "https://github.com/advisories/GHSA-5xc4-gpwg-p8wq",
-      "title": "GHSA: Laravel: Markdown secured encoding bypassed when Blade views are cached",
-      "summary": "### Impact\n\nApplications that enable `Markdown::withSecuredEncoding()` to escape user-controlled data in Markdown mail and mail notifications may not get that protection when views have been precompiled with `php artisan view:cache` or `php artisan optimize`. The cached view, compiled with the default echo format, is reused when mail views are rendered, so the secured encoder never runs. An attack",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:16:35Z",
-      "cve_ids": [
-        "CVE-2026-142626"
-      ],
-      "cvss": 3.1,
-      "related_links": []
-    },
-    {
-      "id": "c7a3c7aecba7e557c83ab479306ee367a4645079781f86c84570fa4b509cf0f0",
-      "url": "https://github.com/advisories/GHSA-6pxv-c29g-cc5h",
-      "title": "GHSA: Laravel: Eloquent mass-assignment guard bypass via attribute-name normalization mismatch",
-      "summary": "### Impact\n\nEloquent's `$guarded` protection can be bypassed with an alternate spelling of a guarded attribute name, such as a hyphen or whitespace variant of `is_admin`. The guard check compared the raw key, while set-mutator resolution normalized it with `Str::studly()` or `Str::camel()`. Applications are affected when a model uses a `$guarded` blacklist, defines a set-mutator (classic or `Attri",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:09:33Z",
-      "cve_ids": [
-        "CVE-2026-142634"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "62496a8bee9e12c56fd0ddd9d0a54df6cbb3921f415776cb93d870eca463f7f2",
-      "url": "https://github.com/advisories/GHSA-vfxr-r8f8-gfmp",
-      "title": "GHSA: Laravel: Sanctum guard can resolve the lowest-ID user when evaluated inside an eager-loaded Eloquent relation definition",
-      "summary": "### Impact\n\nWhen an authenticated user is first resolved while Eloquent is initializing an eager-loaded relation, Eloquent's relation constraints are temporarily disabled. A lazy key-constrained lookup made during that window, such as Sanctum's token owner lookup, runs without its key restriction. The guard can then return the lowest-ID user (often an administrator) instead of the token's owner. T",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:08:58Z",
-      "cve_ids": [
-        "CVE-2026-142636"
-      ],
-      "cvss": 6.8,
-      "related_links": []
-    },
-    {
-      "id": "c688528f3151b4767ad4f853b8d7837826e2cf3e1a3dad3af75bef7a90be7cd9",
-      "url": "https://github.com/advisories/GHSA-qm7q-q8h9-jg8q",
-      "title": "GHSA: DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)",
-      "summary": "### Summary\n\nWith `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.17 returns strings that contain no `{{` or `}}`, but which turn into a live `{{…}}` expression as soon as the string is assigned to `innerHTML`. A template engine that then compiles that DOM (verified with Vue 3 in-DOM templates and AngularJS 1.8.3) evaluates the attacker's expression, giving arbitrary JavaScript execution.\n\nThe attacker ",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:07:54Z",
-      "cve_ids": [
-        "CVE-2026-140391"
-      ],
-      "cvss": 6.1,
-      "related_links": []
-    },
-    {
-      "id": "758429c9aca427a3a5a356f6e3559807db953128954c614ebef28a49e2e66350",
-      "url": "https://github.com/advisories/GHSA-v5ch-g375-82r6",
-      "title": "GHSA: Laravel: Temporary signed URL expiration bypass",
-      "summary": "### Impact\n\nWhen PHP's `max_input_vars` limit causes the `expires` query parameter to be dropped from the parsed query, Laravel's signed URL validation can still verify the signature against the raw query string. `signatureHasNotExpired()` then treats the URL as non-expiring, so an expired temporary signed URL may be accepted. Exploitation requires a request line long enough to exceed `max_input_v",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:06:34Z",
-      "cve_ids": [
-        "CVE-2026-142645"
-      ],
-      "cvss": 4.8,
-      "related_links": []
-    },
-    {
-      "id": "8cd2b4bdb52726f85563f3610a1acb8b2fb0c763a74c198608b5066b17d21411",
-      "url": "https://github.com/advisories/GHSA-6rv8-qj5v-p8ch",
-      "title": "GHSA: Laravel: Temporary signed URL expiration bypass via unencoded numeric-keyed route parameters",
-      "summary": "### Impact\n\nWhen an application passes attacker-influenced, numeric-keyed parameters (for example a request's query array) to `temporarySignedRoute()` or `signedRoute()`, and those parameters do not fill a route placeholder, Laravel appended their values to the query string without URL encoding. An attacker can use this to add a second `expires` field to the signed URL. The signature covers that f",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:00:58Z",
-      "cve_ids": [
-        "CVE-2026-142647"
-      ],
-      "cvss": 4.8,
-      "related_links": []
-    },
-    {
-      "id": "bc54a08f2033a32186a0508e2afe84b4f5d9cb66218b8004efca5b53c63ec29b",
-      "url": "https://github.com/advisories/GHSA-96p7-33vc-xgf2",
-      "title": "GHSA: Agenta: SQL injection in tracing full-text content filter",
-      "summary": "### Impact\n\nThe full-text `content` filter used by the span query endpoint (`POST /api/spans/query`) inserted the user-supplied search term into the SQL query without parameter binding or escaping. A single quote in the search term ends the SQL string literal, and the rest of the term runs as SQL.\n\nAny authenticated user who can view spans in their own project can send this filter. The query runs ",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T17:59:37Z",
-      "cve_ids": [
-        "CVE-2026-142652"
-      ],
-      "cvss": 7.7,
-      "related_links": []
-    },
-    {
-      "id": "7f3172187ed243f2f4386bff154a04e65cc1f320718ce66688d430b60b4ea4ef",
-      "url": "https://github.com/advisories/GHSA-2mwr-p8j5-rm33",
-      "title": "GHSA: WhoDB: Unauthenticated host file read through forged profile trust",
-      "summary": "## Summary\n\nWhoDB accepted a client-controlled `IsProfile` flag from legacy Bearer and `Token` cookie credentials. Setting this flag to `true` allowed an unauthenticated requester to pass arbitrary advanced MySQL connection options, including `allowAllFiles=true`, to `go-sql-driver/mysql`.\n\nAn attacker who can reach WhoDB and operate a MySQL server reachable from the WhoDB host can make the driver",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-03T17:52:26Z",
-      "cve_ids": [
-        "CVE-2026-142651"
-      ],
-      "cvss": 8.6,
-      "related_links": []
-    },
-    {
-      "id": "fc8de68b86fbb6283cb288cc0b9672d1c721a5b474b53e72fee3d21ae9e3e3ad",
-      "url": "https://github.com/advisories/GHSA-8f3c-h6mw-83ch",
-      "title": "GHSA: silverstripe/userforms allows server-side template injection in email subjects",
-      "summary": "### Impact\nThe email subject of a user-defined form email recipient was rendered as a template when the form was submitted. A CMS author who can edit user defined forms could use template code in this field to run code on the server.\n\n### Patches\nThis vulnerability has no commit of its own to resolve it. Instead, the fix for [SS-2026-001](https://www.silverstripe.org/download/security-releases/ss-",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T17:41:03Z",
-      "cve_ids": [
-        "CVE-2026-88991"
-      ],
-      "cvss": 8.8,
-      "related_links": []
-    },
-    {
-      "id": "1f5fbd1a69c94ff719acadf1c8a72b7db2fd7a21bf6ec14f53a040857627616f",
-      "url": "https://github.com/advisories/GHSA-32cf-mp5x-gv7j",
-      "title": "GHSA: symbiote/silverstripe-advancedworkflow allows server-side code execution through Notify Users email templates",
-      "summary": "### Impact\nThe email template of an advanced workflow \"Notify Users\" action was rendered as a template when the action ran. A CMS user who can edit workflow definitions could use template code in this field to run code on the server.\n\n### Patches\nThis vulnerability has no commit of its own to resolve it. Instead, the fix for [SS-2026-002](https://www.silverstripe.org/download/security-releases/ss-",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T17:32:34Z",
-      "cve_ids": [
-        "CVE-2026-88990"
-      ],
-      "cvss": 7.2,
-      "related_links": []
-    },
-    {
-      "id": "63e264ab72926fd158a1e3dffde7e641d841256ad375b5d9cc6b6dde5174ba3d",
-      "url": "https://github.com/advisories/GHSA-vxjw-gv4f-vq58",
-      "title": "GHSA: Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover",
-      "summary": "## Summary\n\nIn multi-tenant mode (`HOST_MODE=multi`), an attacker can use an email verification key issued by Tenant A to authenticate as the same email address on Tenant B. This completely bypasses tenant isolation and allows unauthorized account takeover across tenants.\n\n**Single-host deployments (`HOST_MODE=single`, the default) are NOT affected.**\n\n## Affected Component\n\n`app/services/sqlstore",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-03T17:24:13Z",
-      "cve_ids": [
-        "CVE-2026-65840"
-      ],
-      "cvss": 9.6,
-      "related_links": []
-    },
-    {
-      "id": "174fd8cfd9318cf35f3089f8600ff273209bcc90dcf0ffc98e975b6c49eb7a9a",
-      "url": "https://www.rapid7.com/blog/post/ai-attacker-behavior-cyber-risk-look-ahead-2027-predictions-webinar",
-      "title": "AI, Attacker Behavior, And Cyber Risk: A Look Ahead To Our 2027 Predictions Webinar",
-      "summary": "Who is accountable when an AI agent acts on its own? How do you investigate an attack that uses legitimate accounts and shared tools? When new vulnerabilities surface faster than teams can assess them, where should you intervene first?Rapid7’s annual Security Predictions webinar returns on December 10 to take on those questions and set out what they mean for 2027 planning. Our panel brings togethe",
-      "source": "Rapid7",
-      "category": "emergency",
-      "date": "2026-12-03T15:23:40+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "ec420abb8ae0238d2c02d273a0aa2014792ec0964ea04a95d0cd611e29a0e423",
-      "url": "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/",
-      "title": "UK announces ransomware payment ban for public sector orgs",
-      "summary": "The United Kingdom has announced that public sector organizations and critical national infrastructure providers will be banned from paying ransoms following ransomware attacks. [...]",
-      "source": "Bleeping Computer",
-      "category": "emergency",
-      "date": "2026-12-03T11:33:14+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "9fa7f220dc2582fc0cfdbf23c354c223c398d8b5b020ad027a01c45a30dea67d",
-      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1180/",
-      "title": "ZDI-26-1180: FreeBSD Kernel Resource Limit Use-After-Free Local Privilege Escalation Vulnerability",
-      "summary": "This vulnerability allows local attackers to escalate privileges on affected installations of FreeBSD Kernel. An attacker must first obtain the ability to execute low-privileged code on the target system in order to exploit this vulnerability. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-127760.",
-      "source": "Zero Day Initiative",
-      "category": "emergency",
-      "date": "2026-12-03T06:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-127760"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "2cdd6d6cde602f2bb58918e4888ca5a07cc12fc3e0dc8cf02d22df4b4f8a6d1b",
-      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1179/",
-      "title": "ZDI-26-1179: LibreOffice PDF File Parsing Integer Overflow Remote Code Execution Vulnerability",
-      "summary": "This vulnerability allows remote attackers to execute arbitrary code on affected installations of LibreOffice. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-84234.",
-      "source": "Zero Day Initiative",
-      "category": "emergency",
-      "date": "2026-12-03T06:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-84234"
-      ],
-      "cvss": null,
-      "related_links": [
-        "http://www.zerodayinitiative.com/advisories/ZDI-26-1183/"
-      ]
-    },
-    {
-      "id": "3c8a9c280c120b495dbc105f2a33b0bdd79ac832c0a79d009bc28be4a9fbfabd",
-      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1177/",
-      "title": "ZDI-26-1177: LibreOffice Configuration2 Insufficient UI Warning Remote Code Execution Vulnerability",
-      "summary": "This vulnerability allows remote attackers to execute arbitrary code on affected installations of LibreOffice. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-101352.",
-      "source": "Zero Day Initiative",
-      "category": "emergency",
-      "date": "2026-12-03T06:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-101352"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "4cdf802e105095874f35063eca9bb30a7656bc3b6121671f54c73ca6a46af4ce",
-      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1176/",
-      "title": "ZDI-26-1176: LibreOffice Writer NTLM Response Information Disclosure Vulnerability",
-      "summary": "This vulnerability allows remote attackers to disclose NTLM responses on affected installations of LibreOffice. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 3.3. The following CVEs are assigned: CVE-2026-5202.",
-      "source": "Zero Day Initiative",
-      "category": "infrastructure",
-      "date": "2026-12-03T06:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-5202"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "a4bd233724193519b2e52f52fbf484681744b198ae66cb50e847c797b78f9349",
-      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1175/",
-      "title": "ZDI-26-1175: OpenOffice HyperSQL Incorrect Resource Transfer Arbitrary File Creation Vulnerability",
-      "summary": "This vulnerability allows remote attackers to create arbitrary files on affected installations of OpenOffice. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-90625.",
-      "source": "Zero Day Initiative",
-      "category": "emergency",
-      "date": "2026-12-03T06:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-90625"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "d39a9c24c707d9839c010b3f3eacd5ed88c71ad5eaa38b1fb51f9d5cd977a95c",
-      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1174/",
-      "title": "ZDI-26-1174: LibreOffice HyperSQL Incorrect Resource Transfer Arbitrary File Creation Vulnerability",
-      "summary": "This vulnerability allows remote attackers to create arbitrary files on affected installations of LibreOffice. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-101353.",
-      "source": "Zero Day Initiative",
-      "category": "emergency",
-      "date": "2026-12-03T06:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-101353"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "088de5b14733bda9b4fdaf087cf767ff3436bdc40b81e0d308629356e4080d16",
-      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1172/",
-      "title": "ZDI-26-1172: Apple macOS USD Integer Overflow Remote Code Execution Vulnerability",
-      "summary": "This vulnerability allows remote attackers to execute arbitrary code on affected installations of Apple macOS. Interaction with the USD library is required to exploit this vulnerability but attack vectors may vary depending on the implementation. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-113953.",
-      "source": "Zero Day Initiative",
-      "category": "emergency",
-      "date": "2026-12-03T06:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-113953"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "1ecb6e38da18094ab5f1b0e632bebe3042f7cbdb8a0edc8b7510f9017bad3e77",
-      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1171/",
-      "title": "ZDI-26-1171: AOMEI Cyber Backup username SQL Injection Authentication Bypass Vulnerability",
-      "summary": "This vulnerability allows remote attackers to bypass authentication on affected installations of AOMEI Cyber Backup. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 8.6. The following CVEs are assigned: CVE-2026-131826.",
-      "source": "Zero Day Initiative",
-      "category": "web_app",
-      "date": "2026-12-03T06:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-131826"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "04f6ff9ec6a76e740745674378332c795d43c9e369b8983e08e123e794b1d9a4",
-      "url": "https://github.com/advisories/GHSA-j7r2-xppq-m353",
-      "title": "GHSA: websocket-driver: Memory exhaustion triggered by small fragment frames holding long-lived references to TCP reads",
-      "summary": "### Summary\n\nWith the default configuration options, an unauthenticated remote client is able to force the server to retain large `Buffer` objects in memory far longer than necessary, by sending it a series of small fragment frames embedded in larger chunks of TCP input. This can cause substantial memory inflation and lead to the server running out of memory and crashing.\n\n### Details\n\n`websocket-",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-03T02:45:03Z",
-      "cve_ids": [
-        "CVE-2026-140000"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "e6c076ffe174392d9460461c8ee0a9cbb3c2a85db21b0d0691f7cfaacf763dd2",
-      "url": "https://github.com/advisories/GHSA-5gvf-7wqf-r4cv",
-      "title": "GHSA: lxml_html_clean: Cleaner(safe_attrs_only=False) keeps javascript: in iframe srcdoc and SVG animation values",
-      "summary": "## Summary\n\nWhen `safe_attrs_only=False`, the Cleaner still tries to remove JavaScript (`javascript=True` is the default): it deletes `on*` attributes (`lxml_html_clean/clean.py:381-389` in 0.4.6) and blanks `javascript:` URLs through `doc.rewrite_links(self._remove_javascript_link)` (`clean.py:390`). `rewrite_links` only visits the attributes listed in `lxml.html.defs.link_attrs`, and two kinds o",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T02:41:48Z",
-      "cve_ids": [
-        "CVE-2026-141556"
-      ],
-      "cvss": 4.7,
       "related_links": []
     }
   ]
