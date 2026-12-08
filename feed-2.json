@@ -1,10 +1,486 @@
 {
-  "updated": "2026-12-07T14:44:40.283944+00:00",
+  "updated": "2026-12-08T04:49:29.506529+00:00",
   "page": 2,
   "total_pages": 5,
   "total_articles": 250,
   "page_size": 50,
   "articles": [
+    {
+      "id": "3a7628faad6f795a67b693114a53bbf22b5b5cd86e9c6dcebf1c24fa818ca8fc",
+      "url": "https://github.com/advisories/GHSA-x9cq-qqfm-8972",
+      "title": "GHSA: filelock: Readable database oplock delays async cancellation on Windows",
+      "summary": "## Impact\n\nOn Windows, another local account with read access to a SQLite lock database can delay cancellation of an `AsyncReadWriteLock` acquisition. The task and application shutdown can wait past the task deadline, up to the lock's own timeout. Older databases and deliberately shared databases may grant the necessary access.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:51:01Z",
+      "cve_ids": [
+        "CVE-2026-144341"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "5f2e83042bb5a83b8f45ae96b312392318d81458ac1a642f66585460a42f0d88",
+      "url": "https://github.com/advisories/GHSA-7mx6-8qvh-pvc4",
+      "title": "GHSA: filelock: Linux overflow UID can admit attacker-owned lock trees",
+      "summary": "## Impact\n\nA Linux user namespace can report the same overflow UID for unrelated host accounts. When the namespace shares a sticky lock directory with the host, `SoftReadWriteLock` can accept another account's protocol tree as trusted and admit a reader while a writer holds the lock.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:50:36Z",
+      "cve_ids": [
+        "CVE-2026-144382"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "1d6fa962ee21e97a269480cb2ed639134daadf791f01fcd1fa31645d549d3e2a",
+      "url": "https://github.com/advisories/GHSA-gqj6-5294-r46r",
+      "title": "GHSA: filelock: Strict soft lock can chmod unrelated directory",
+      "summary": "## Impact\n\nIn a group-writable directory without the sticky bit, `StrictSoftFileLock` can mistake an unrelated directory owned by the locking account for its coordination directory. It can change that directory's permissions and create a claims directory inside it, disrupting access for other users.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:50:04Z",
+      "cve_ids": [
+        "CVE-2026-144381"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "dc250bf394847b3ffecbff567351f6d8d49c6723a1db7a7b7b1a23b4d94e3fe8",
+      "url": "https://github.com/advisories/GHSA-hjx8-83j4-9x3q",
+      "title": "GHSA: filelock: ReadWriteLock can delete a private file from a leftover SQLite journal",
+      "summary": "## Impact\n\nA `ReadWriteLock` database can retain an untrusted SQLite journal after its directory changes from shared to private. Opening the database can delete an unrelated file that the locking account has permission to read and remove. Changing directory permissions does not remove existing journals.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:44:03Z",
+      "cve_ids": [
+        "CVE-2026-144353"
+      ],
+      "cvss": 3.3,
+      "related_links": []
+    },
+    {
+      "id": "2d3cdd2afd1f31e1c7bb060d114d9f15b184625697b90f93830453ad52c657c5",
+      "url": "https://github.com/advisories/GHSA-x3f4-g3q6-f985",
+      "title": "GHSA: filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse",
+      "summary": "## Impact\n\nA `SoftReadWriteLock` heartbeat can overwrite the beginning of an unrelated file with holder-record data. This requires a shared directory where another account can rename entries and a filesystem that reuses inode numbers. The overwrite was confirmed on ext4.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The heartbeat ver",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:43:14Z",
+      "cve_ids": [
+        "CVE-2026-144386"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "97ad96a424dab72c1f08ef1839ed740e5336e3a9348698f0b63bb925c429e6a8",
+      "url": "https://github.com/advisories/GHSA-69rv-9gxw-r2jh",
+      "title": "GHSA: filelock: SoftFileLock recovery can admit two holders through a foreign-owned record",
+      "summary": "## Impact\n\nDuring stale-marker recovery, `SoftFileLock` can admit two holders if another account can create entries in a shared sticky lock directory. This requires a POSIX filesystem that supports atomic name exchange. An affected caller can enter a critical section while its peer still holds the lock.\n\n## Affected versions and fix\n\nVersions 4.2.1 through 4.2.12 are affected. Upgrade to filelock ",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:42:51Z",
+      "cve_ids": [
+        "CVE-2026-144351"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "f5b7977cdda4fade52739402717289fbf6aa4b7d0a518b6c36c09de3a24cf2b8",
+      "url": "https://github.com/advisories/GHSA-gvhc-qmqx-22pq",
+      "title": "GHSA: filelock: SoftFileLock recovery can admit two holders through a live break name",
+      "summary": "## Impact\n\nOn POSIX filesystems with atomic name exchange, `SoftFileLock` can misidentify an active recovery record as abandoned. If another local account can create markers in the shared sticky lock directory, racing recoveries can let two holders enter the same critical section.\n\n## Affected versions and fix\n\nVersions 4.2.1 through 4.2.12 are affected. Upgrade to filelock `4.3.0` or later. Recov",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:42:12Z",
+      "cve_ids": [
+        "CVE-2026-144350"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "8fc6f782beb2545f29f8a5d1443ff07cd11577434867d0b8aae6ce728f1c5157",
+      "url": "https://github.com/advisories/GHSA-vggp-mrgc-7g8j",
+      "title": "GHSA: filelock: ReadWriteLock write holds overlap after WAL header race",
+      "summary": "## Impact\n\nTwo `ReadWriteLock` callers can both enter write critical sections if another account can modify their shared SQLite lock database. The overlap can occur when the database changes to write-ahead logging (WAL) while acquisition is waiting.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. After beginning the transaction, the lo",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:41:08Z",
+      "cve_ids": [
+        "CVE-2026-144385"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "898a465d151227cfb5f81bda953cc4b99b5f3f55e2aa3cd0213cb5f53d88dfc5",
+      "url": "https://github.com/advisories/GHSA-j77v-qg7h-37qr",
+      "title": "GHSA: filelock: SoftReadWriteLock timeout overrun on growing generation log",
+      "summary": "## Impact\n\nAn account with write access to a `SoftReadWriteLock` generation directory can keep an acquisition scanning beyond its timeout and consume CPU. The overrun was confirmed during write acquisition.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. Each generation scan now has a work limit so acquisition can check its deadline be",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:40:47Z",
+      "cve_ids": [
+        "CVE-2026-144387"
+      ],
+      "cvss": 3.3,
+      "related_links": []
+    },
+    {
+      "id": "02732f0dfacb7d849cbd7b8b0b62a155251c8718a354f7d583dc4505f8a95d39",
+      "url": "https://github.com/advisories/GHSA-v72p-9mx4-gh3c",
+      "title": "GHSA: filelock: ReadWriteLock write holds overlap on read-only SQLite header",
+      "summary": "## Impact\n\nTwo `ReadWriteLock` callers can both acquire a write lock if the shared SQLite database advertises a write format that SQLite treats as read-only. Another account needs write access to the lock database.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The lock rejects an unsupported SQLite write format before granting a hold",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:40:23Z",
+      "cve_ids": [
+        "CVE-2026-144352"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "e7043a46880e22ebc76fe12c9ecfaea881884cf1060534791196fc28ddfca667",
+      "url": "https://github.com/advisories/GHSA-h4mc-mqxc-5vrm",
+      "title": "GHSA: filelock: Soft locks admit overlapping holders with a foreign procfs mount",
+      "summary": "## Impact\n\nOn Linux, a soft lock can mistake a live holder for a stale one when the locking processes see a `/proc` mount from a different PID namespace. If the same numeric PID identifies an unrelated process in that namespace, changes to that process can allow two holders into the protected section at the same time.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:39:17Z",
+      "cve_ids": [
+        "CVE-2026-144384"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "fe38c8e0a8a9604bcd0f2b5ce9629caf9ec4e3ea8413745fab43cca388685916",
+      "url": "https://github.com/advisories/GHSA-6hxh-7x44-pwfg",
+      "title": "GHSA: filelock: Windows read-handle oplock holds stale soft-lock recovery past timeout",
+      "summary": "## Impact\n\nOn Windows, a local account with read access to a stale soft-lock marker can delay recovery beyond the caller’s acquisition timeout. This affects `SoftFileLock`, `MarkerSoftFileLock` and `SoftFileLease` when another process holds a read-handle opportunistic lock on the stale marker.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:38:32Z",
+      "cve_ids": [
+        "CVE-2026-144389"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "2d44b93b43562b22047283265710a2d53744c983fc067ebb30f2b430d6359e84",
+      "url": "https://github.com/advisories/GHSA-8f2v-28m2-26xx",
+      "title": "GHSA: filelock: Temporary-directory exhaustion can expose files through strict lock publication",
+      "summary": "## Impact\n\nOn Unix, temporary-directory exhaustion during filelock import can disable a safeguard in `StrictSoftFileLock` publication. A local account with rename access to entries in a shared, non-sticky lock directory can gain read access to a file on the same filesystem. The confirmed case involved a world-readable file whose enclosing directory prevented access.\n\n## Affected version and mitiga",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:22:32Z",
+      "cve_ids": [
+        "CVE-2026-144388"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "f8753608fb859f5833d98ef89d85f14cfcfb0b10fead0d473a2fd01d0311ba1f",
+      "url": "https://github.com/advisories/GHSA-f37p-fqrx-f498",
+      "title": "GHSA: filelock: Read-only oplock can hold strict lock acquisition past its timeout",
+      "summary": "## Impact\n\nOn Windows, a local account with read access to an idle `StrictSoftFileLock` sentinel can delay acquisition beyond the requested timeout. A Windows opportunistic lock (oplock) on the sentinel can keep the caller’s thread waiting inside the operating system, including during a nonblocking acquisition.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12.",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:22:02Z",
+      "cve_ids": [
+        "CVE-2026-144392"
+      ],
+      "cvss": 3.3,
+      "related_links": []
+    },
+    {
+      "id": "55817e7c2f9f500f3dd91e81198a3e542218e186e78c17f06c1f76c116d35309",
+      "url": "https://github.com/advisories/GHSA-q5j8-xrw5-8mhf",
+      "title": "GHSA: filelock: Writable strict sentinel can admit a soft lock beside its holder",
+      "summary": "## Impact\n\nOn POSIX, a new `StrictSoftFileLock` sentinel can inherit group or other write permission. An account with that access can change the sentinel so that a `SoftFileLock` client enters the protected section while the strict lock remains held. This affects applications sharing a path between strict and legacy soft locks.\n\n## Affected version and mitigation\n\nThe confirmed affected release is",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:21:35Z",
+      "cve_ids": [
+        "CVE-2026-144391"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "a6d0e115b2ee3f93cb6361374efc685f76fd3ede7507ba7974e3993bfb0e1d72",
+      "url": "https://github.com/advisories/GHSA-8gxc-gmm5-cjc4",
+      "title": "GHSA: filelock: Failed async release can unlock under a later holder",
+      "summary": "## Impact\n\nAn async lock can lose mutual exclusion after executor submission raises during release. A thread pool may already have queued the release. If the application reuses the same lock instance, that release can run during a later hold and allow another process to enter. On Linux, a local account sharing the application’s process and thread quota could trigger the submission failure.\n\n## Aff",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:21:11Z",
+      "cve_ids": [
+        "CVE-2026-144383"
+      ],
+      "cvss": 3.6,
+      "related_links": []
+    },
+    {
+      "id": "a73af99ca32a160da085545e673f2293623bcba71e3406a98208ae789afecdfc",
+      "url": "https://github.com/advisories/GHSA-jw9g-h6rh-jp8v",
+      "title": "GHSA: filelock: SoftReadWriteLock admits overlapping writers through a moved writable tree",
+      "summary": "## Impact\n\nOn POSIX, `SoftReadWriteLock` can accept a protocol directory whose owner it trusts but whose permissions allow another account to write. In a shared sticky lock location, an account with control over such a directory can cause two processes to hold write locks concurrently without a compromise notification.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:20:30Z",
+      "cve_ids": [
+        "CVE-2026-144393"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "34ed282ab34156fe5e68a28964a496882ff5faa6356f8ad5870c7f2c5e5e225a",
+      "url": "https://github.com/advisories/GHSA-6w8w-m5rc-xhvp",
+      "title": "GHSA: filelock: Mixed strict and soft locks can overlap after foreign sentinel removal",
+      "summary": "## Impact\n\nOn POSIX, a `StrictSoftFileLock` holder and a soft-lock client using the same path could both enter their critical sections if another account owned the sentinel in a shared sticky directory. This compromises mutual exclusion during a mixed-client migration. The report established overlapping holds.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:20:00Z",
+      "cve_ids": [
+        "CVE-2026-144403"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "fcc11f50f3a74af30bb305c3ef9944826d01cfae1a0bba7f1952251beb50826d",
+      "url": "https://github.com/advisories/GHSA-fff3-xpx8-wvvv",
+      "title": "GHSA: filelock: SoftReadWriteLock admits overlapping writers after directory inode reuse",
+      "summary": "## Impact\n\nOn Linux, two processes can both hold a `SoftReadWriteLock` write lock after its protocol directory is removed while a lock instance remains alive. This requires another account able to replace directories in the shared location and filesystem reuse of a previously trusted inode number. The overlap was confirmed on ext4, without a compromise notification.\n\n## Affected version and mitiga",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:19:41Z",
+      "cve_ids": [
+        "CVE-2026-144394"
+      ],
+      "cvss": 2.2,
+      "related_links": []
+    },
+    {
+      "id": "09f0d38e13853c009164d2609b9f7474aa500eefcd4817e042b340cbe4c0b26b",
+      "url": "https://github.com/advisories/GHSA-22wc-j8c9-7gxg",
+      "title": "GHSA: filelock: ReadWriteLock can overwrite victim-owned files through a directory swap",
+      "summary": "## Impact\n\nOn POSIX, another account with rename access in a shared, non-sticky lock directory can redirect a SQLite-backed `ReadWriteLock` operation to a file writable by the locking process. A cross-account overwrite was confirmed on Linux. The affected setup also required a victim-owned directory that the other account could previously read.\n\n## Affected version and mitigation\n\nThe confirmed af",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:19:18Z",
+      "cve_ids": [
+        "CVE-2026-144395"
+      ],
+      "cvss": 4.4,
+      "related_links": []
+    },
+    {
+      "id": "caae215197d538fb8cdb822691805abcbfa9d467119ca229ede29b62228674c3",
+      "url": "https://github.com/advisories/GHSA-qhq2-c99f-cqjv",
+      "title": "GHSA: filelock: Read-only handles can strand strict lock claims on Windows",
+      "summary": "## Impact\n\nOn Windows, a process with read access to strict-lock claims can cause `StrictSoftFileLock.release()` to fail. A published claim can continue blocking later acquisitions after the reader closes its handle. The handle behavior was confirmed on Windows 11.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nThe lock now retai",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:18:54Z",
+      "cve_ids": [
+        "CVE-2026-144404"
+      ],
+      "cvss": 3.3,
+      "related_links": []
+    },
+    {
+      "id": "ab8d9fc10c484850ce0972a8bb699c669cebecdb8254dc814608c0c667a8498e",
+      "url": "https://github.com/advisories/GHSA-386w-3w6q-9c53",
+      "title": "GHSA: FileLock on Unix lets two processes hold one lock after another user removes the lock file",
+      "summary": "## Summary\n\nOn Unix, `FileLock` locks a regular file that already exists at the lock path, including one another local account created. Under a sticky directory such as `/tmp` that account owns the file and may remove it while a process holds the lock. The next process to acquire the lock creates and locks a new file at the same path, so two processes hold the same exclusive lock.\n\n[oss-security-s",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:16:18Z",
+      "cve_ids": [
+        "CVE-2026-144405"
+      ],
+      "cvss": 2.5,
+      "related_links": []
+    },
+    {
+      "id": "c189e4569baaa0a9fa6137f191e4875ed976dd7be245064e070391ef8de1707a",
+      "url": "https://github.com/advisories/GHSA-786j-gfwp-vhm5",
+      "title": "GHSA: Vue I18n: escapeParameter sanitizer leaves elements open, so a translation can change how the rest of an SSR page is parsed",
+      "summary": "### Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n sanitizes the translated HTML with `sanitizeTranslatedHtml()`. The sanitizer reads tags in the same way as the HTML tokenizer, but it does not follow how elements open and close. An element that a translation leaves open, or an end tag that closes an element outside the translation, stays in the resu",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:15:28Z",
+      "cve_ids": [
+        "CVE-2026-144406"
+      ],
+      "cvss": 5.4,
+      "related_links": []
+    },
+    {
+      "id": "b577169b57e353ad2f9dd7274a4dde8f8f68b2ab8fc5a8a9ff15267700cd6add",
+      "url": "https://github.com/advisories/GHSA-9qc3-h48f-7h96",
+      "title": "GHSA: Vue I18n: sanitizeTranslatedHtml bypass via unterminated attribute values",
+      "summary": "## Summary\n\nWhen `escapeParameter` is enabled (`escapeParameterHtml` in the Legacy API), Vue I18n passes the translated string through `sanitizeTranslatedHtml()`. The sanitizer disables `javascript:` URLs by rewriting them to `about:blank` — but only for attributes it can recognize. Both recognition passes require a well-formed attribute: the quoted pass needs the closing quote inside the message,",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:14:08Z",
+      "cve_ids": [
+        "CVE-2026-144408"
+      ],
+      "cvss": 7.2,
+      "related_links": []
+    },
+    {
+      "id": "a1a0d10fd75f9cff32fdd1d768fcd8787cb9451e263f1f86101c98fae219ffed",
+      "url": "https://github.com/advisories/GHSA-9gqj-583v-mpqp",
+      "title": "GHSA: Istio: AuthorizationPolicy ipBlocks, notIpBlocks and source.ip not enforced on waypoints and sidecar HBONE inbound",
+      "summary": "### Summary\n\n`AuthorizationPolicy` `source.ipBlocks`, `source.notIpBlocks` and the `source.ip` condition on ambient waypoints, and on sidecars receiving HBONE traffic, match the Envoy internal listener address, not the client IP. `DENY` rules on `ipBlocks` fail open, `notIpBlocks` rules match every request. `CUSTOM` rules on `ipBlocks` skip the external authorizer.\n\n### Details\n\n`ipBlocks`, `notIp",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:11:59Z",
+      "cve_ids": [
+        "CVE-2026-145239"
+      ],
+      "cvss": 5.6,
+      "related_links": []
+    },
+    {
+      "id": "523eddf4d63dea7e97ea1785014c638adf010e90880b632cec8ad1899cb66677",
+      "url": "https://github.com/advisories/GHSA-7m6f-j3gp-2r53",
+      "title": "GHSA: Istio: AuthorizationPolicy conditions on request.headers[:authority] are bypassed by changing the host case",
+      "summary": "### Summary\n\nAn AuthorizationPolicy `when` condition on `request.headers[:authority]` (or `request.headers[host]`) is matched case-sensitively, so a request with a differently-cased host bypasses it.\n\n### Details\n\n`to.operation.hosts` has been matched case-insensitively since CVE-2021-39155, and GHSA-w44g-8m76-8gc5 did the same for methods. A `when` condition with `key: request.headers[:authority]",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:11:32Z",
+      "cve_ids": [
+        "CVE-2026-145236"
+      ],
+      "cvss": 6.5,
+      "related_links": []
+    },
+    {
+      "id": "eefbda4975adfc6768f2b56495b5a272e28d6f7c7e1d246e193390c2cc7a9479",
+      "url": "https://github.com/advisories/GHSA-cxwg-46mx-q8hf",
+      "title": "GHSA: Istio: Sidecar TPROXY mode: mTLS/AuthorizationPolicy bypass via stale conntrack entry",
+      "summary": "### Summary\n\nIstio TPROXY mode: mTLS/AuthorizationPolicy bypass via conntrack ESTABLISHED fast path on ephemeral port reuse\n\n### Details\n\nIn Istio sidecars using TPROXY interception mode, the inbound iptables chain  ISTIO_INBOUND  contains the rule  -p tcp -m conntrack --ctstate RELATED,ESTABLISHED -j ISTIO_DIVERT , which marks and accepts the packet without redirecting it to Envoy on port 15006. ",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:10:42Z",
+      "cve_ids": [
+        "CVE-2026-145240"
+      ],
+      "cvss": 7.4,
+      "related_links": []
+    },
+    {
+      "id": "d58c67e02e6245e9a1bc852235b04f588a81183b057e2c75063dba0060566cdf",
+      "url": "https://github.com/advisories/GHSA-635j-qv98-9275",
+      "title": "GHSA: Istio: istiod crash (DoS) via istio.io/debug XDS request with a malformed resource name",
+      "summary": "### Summary\n\nAny workload with a mesh identity can crash istiod with a single `istio.io/debug` XDS request whose resource name fails URL parsing, and istiod crash-loops while the request is repeated.\n\n### Details\n\nistiod serves debug information over XDS on port 15012 (type `istio.io/debug`, used by `istioctl x internal-debug`). In `parseAndValidateDebugRequest` (pilot/pkg/xds/debuggen.go) the res",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:09:53Z",
+      "cve_ids": [
+        "CVE-2026-145238"
+      ],
+      "cvss": 7.7,
+      "related_links": []
+    },
+    {
+      "id": "9edee51907b59af2902a40e22df11561229a620b4279f752d6b3208fc7ccf832",
+      "url": "https://github.com/advisories/GHSA-fc57-wfhg-7c2w",
+      "title": "GHSA: GotaTun: Oversized UDP datagram can stop default Windows Device reception",
+      "summary": "### Summary\n\nAn unauthenticated sender able to deliver a UDP datagram larger than 4096 bytes to a Windows Device using the built-in transport without `windows-gro` can stop inbound processing for all peers on that Device. Source inspection indicates that the outage lasts until the application rebuilds the connection. A native Windows loopback test reproduced the receive error.\n\n### Details\n\nIn Got",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:09:24Z",
+      "cve_ids": [
+        "CVE-2026-144412"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "dd5f9696b125322f9db9644fcaad69d630200f93d9672453d6ca9639edf970a2",
+      "url": "https://github.com/advisories/GHSA-rr2c-p22p-6r9r",
+      "title": "GHSA: Istio: Ambient mode mTLS bypass via PeerAuthentication bug",
+      "summary": "### Summary\n\nA boolean operator-precedence bug in `convertPeerAuthentication()` (`pilot/pkg/serviceregistry/ambient/authorization.go`) makes Istio ambient mode silently drop per-port STRICT mTLS enforcement. The mesh-level check is missing the \"workload-level policy is unset\" guard, so the port is wrongly treated as already covered by the mesh-wide STRICT policy.\n\n\n### Details\n\nA boolean operator-",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-04T22:07:09Z",
+      "cve_ids": [
+        "CVE-2026-145364"
+      ],
+      "cvss": 8.2,
+      "related_links": []
+    },
+    {
+      "id": "1fff524cf27ed3383b257f655e1858b74a5c2225f66111e53d051128a91cf5a3",
+      "url": "https://github.com/advisories/GHSA-q3c8-h5pg-2836",
+      "title": "GHSA: websocket-driver: Excessive memory use caused by draft-75/76 buffering",
+      "summary": "### Summary\n\nA server running `websocket-driver` can be made to buffer data in excess of `max_length` and potentially run out of memory by a client sending a non-terminated stream of message data.\n\n### Details\n\nWhen configured using `allow_drafts: true`, the `websocket-driver` library continues to support legacy draft versions of the WebSocket protocol. These use delimited rather than length-prefi",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:05:42Z",
+      "cve_ids": [
+        "CVE-2026-144293"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "1e7ea0100292b36e33925f0372af314bd6f04b5f29fd2b1cefb286946d0a94a1",
+      "url": "https://github.com/advisories/GHSA-xr87-hm5c-qpwp",
+      "title": "GHSA: websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "summary": "### Summary\n\nA WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `max_length`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket.\n\n### Details\n\nWhen a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other p",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T22:05:10Z",
+      "cve_ids": [
+        "CVE-2026-144294"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "a9135802519c88ca7458a73f3f7d0fbe9b336dc1fa16f7317689836ecb2d2432",
+      "url": "https://github.com/advisories/GHSA-mxfr-rg9v-vp3c",
+      "title": "GHSA: websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
+      "summary": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to crash by a remote client sending WebSocket message data in the TCP chunk as its handshake request headers.\n\n### Details\n\nThe `websocket.http()` driver constructor is designed to be used with the Node HTTP `upgrade` event, which yields an HTTP request, the bare TCP socket, and a buffer containing the request body to",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T21:54:48Z",
+      "cve_ids": [
+        "CVE-2026-144303"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "ab4f33eb6d9c11630023321241ce53a24aecfe00ca01d53f13d9e9261013c0bb",
+      "url": "https://github.com/advisories/GHSA-pgmr-8h6h-x8vv",
+      "title": "GHSA: websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
+      "summary": "### Summary\n\nA WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `maxLength`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket.\n\n### Details\n\nWhen a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other pe",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-04T21:54:20Z",
+      "cve_ids": [
+        "CVE-2026-144302"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
     {
       "id": "e5d3de96b5a7ca3fe3fa69ccfe1500e4875e4ba42e70134e5444e847a1f992ed",
       "url": "https://github.com/advisories/GHSA-c8pq-854x-25q2",
@@ -223,481 +699,6 @@
         "CVE-2026-142591"
       ],
       "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "db3d78acfa5969ba8c71d57b5bea581be966a4fb4aad77ac78dc41be3d65a760",
-      "url": "https://github.com/advisories/GHSA-xj2x-f8qw-37mr",
-      "title": "GHSA: bcrypt: Non-ASCII hash input can cause verification panic",
-      "summary": "`bcrypt::verify(password, hash)` and `HashParts::from_str(hash)` panic in `str::slice_error_fail` when given a 60-byte `&str` containing a multi-byte UTF-8 character at certain byte positions.\n\n## Impact\n\nAny Rust code that calls `bcrypt::verify` (or `HashParts::from_str`) with an attacker-controlled hash string will panic. The `bcrypt` crate is `#![forbid(unsafe_code)]`, so this is limited to a d",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T23:53:37Z",
-      "cve_ids": [],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "06ebbb63b00a6fe5df75a71d6fb874b858dd277baaa86e03c947c49fc0b77ca4",
-      "url": "https://github.com/advisories/GHSA-mhj6-xc86-54m8",
-      "title": "GHSA: Rack: `Rack::Directory` lists directories outside the root when `..` follows a symbolic link",
-      "summary": "## Summary\n\n`Rack::Directory#get` decides whether a request path containing `..` stays inside the root by expanding it lexically with `File.expand_path`, but then joins the original, unnormalized path onto the root and passes it to `File.stat` and `Dir.foreach`. The operating system resolves a symbolic link before applying a `..` that follows it, so when a directory under the root is a symlink, a ",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T23:44:42Z",
-      "cve_ids": [
-        "CVE-2026-142593"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "14260fc06500c57c9c37c88d856e33b071835885f13f21a087f82deea104e314",
-      "url": "https://github.com/advisories/GHSA-ww2c-pqp9-rvrq",
-      "title": "GHSA: Laravel: Cross-Origin Auth Token Leakage Through Broadcasting JSONP Callback",
-      "summary": "### Summary\n\nThe Pusher and Reverb broadcasters answered the `/broadcasting/auth` endpoint with a JSONP response when a `callback` parameter was present. The endpoint also accepts GET requests without CSRF protection. A malicious page could therefore load the endpoint as a script and read the channel auth token of a logged-in user.\n\nWith that token, an attacker could subscribe to the user's privat",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T23:03:14Z",
-      "cve_ids": [
-        "CVE-2026-142622"
-      ],
-      "cvss": 3.1,
-      "related_links": []
-    },
-    {
-      "id": "d0314f3a5f68aaeea819d3fb74584a7ce6b68473b160b3326e4a8e94d1c0db1d",
-      "url": "https://github.com/advisories/GHSA-ch34-gjmh-c4hp",
-      "title": "GHSA: Laravel: Fluent Rule::exists() and Rule::unique() where() values can be interpreted as reserved predicates instead of literal values",
-      "summary": "### Impact\n\nWhen `Rule::exists()` or `Rule::unique()` is scoped with the fluent `where()` method, the condition is serialized into the string rule format and parsed again. A scalar value of `NULL`, `NOT_NULL`, or one starting with `!` could be evaluated as an IS NULL, IS NOT NULL, or not-equal predicate instead of a literal comparison. If an attacker can influence a scope value, such as a tenant k",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T23:00:40Z",
-      "cve_ids": [
-        "CVE-2026-142637"
-      ],
-      "cvss": 4.8,
-      "related_links": []
-    },
-    {
-      "id": "7cc14190ba54a98c657844d9b9283950eea5532075e5f2d638071982a79487b1",
-      "url": "https://github.com/advisories/GHSA-vxf9-vwp6-2w43",
-      "title": "GHSA: openssl-encrypt sequential XOR cancels the last key-derivation stage",
-      "summary": "## Summary\n\nFiles encrypted in **sequential XOR** composition mode (`--xor` / `--use-xor-composition`, on-disk `format_version` 8 or 10) derive a key in which the **last stage cancels out**. The weakness is only security-relevant for a **specific, non-default configuration** (see Exploitability below). In that case the key derivation collapses to a single cheap `SHA256(password ‖ salt)`, completel",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T22:52:57Z",
-      "cve_ids": [
-        "CVE-2026-74871"
-      ],
-      "cvss": 6.2,
-      "related_links": []
-    },
-    {
-      "id": "6943ec4a912c8c5a1a6be314256e229d2c562be624ab65ae37b65a579880db70",
-      "url": "https://ubuntu.com/security/notices/USN-9525-1",
-      "title": "USN-9525-1: YubiKey Validation Server vulnerabilities",
-      "summary": "It was discovered that YubiKey Validation Server did not properly limit the length of SQL queries in the verify endpoint. A remote attacker could possibly use this issue to cause YubiKey Validation Server to consume resources, resulting in a denial of service. (CVE-2020-10184) It was discovered that YubiKey Validation Server incorrectly handled requests to the sync endpoint. A remote attacker coul",
-      "source": "Ubuntu Security",
-      "category": "emergency",
-      "date": "2026-12-03T22:47:45+00:00",
-      "cve_ids": [
-        "CVE-2020-10184",
-        "CVE-2020-10185"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "1b9be0f5e5e9f9a2c31c9ef916b4010940db1ed5f4ce9103de7a22e06a83999e",
-      "url": "https://ubuntu.com/security/notices/USN-9523-1",
-      "title": "USN-9523-1: Bootstrap vulnerabilities",
-      "summary": "It was discovered that Bootstrap did not properly handle the collapse data-parent attribute. An attacker could possibly use this issue to perform cross-site scripting attacks. This issue only affected Ubuntu 16.04 LTS and Ubuntu 18.04 LTS. (CVE-2018-14040) It was discovered that Bootstrap did not properly sanitize tooltip content. An attacker could possibly use this issue to perform cross-site scr",
-      "source": "Ubuntu Security",
-      "category": "web_app",
-      "date": "2026-12-03T22:47:17+00:00",
-      "cve_ids": [
-        "CVE-2018-14040",
-        "CVE-2025-1647"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "0f1048d2943cf7310c829b6da201687950513f9f5ac4fb82144d5cfc5a2464ee",
-      "url": "https://ubuntu.com/security/notices/USN-9522-1",
-      "title": "USN-9522-1: TCPDF vulnerabilities",
-      "summary": "It was discovered that TCPDF incorrectly handled parsing certain HTML colors. An attacker could possibly use this issue to cause TCPDF to consume resources, resulting in a regular expression denial of service. This issue only affected Ubuntu 14.04 LTS, Ubuntu 16.04 LTS, Ubuntu 18.04 LTS, Ubuntu 20.04 LTS, and Ubuntu 22.04 LTS. (CVE-2024-22640) It was discovered that TCPDF incorrectly handled parsi",
-      "source": "Ubuntu Security",
-      "category": "emergency",
-      "date": "2026-12-03T22:47:05+00:00",
-      "cve_ids": [
-        "CVE-2024-22640",
-        "CVE-2024-22641",
-        "CVE-2024-32489",
-        "CVE-2024-51058",
-        "CVE-2024-56519",
-        "CVE-2024-56520",
-        "CVE-2024-56522",
-        "CVE-2024-56527"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "08130b6fcddd354bc8e1c037e3e6a6f824824092d813aa543e252161de89f4a5",
-      "url": "https://github.com/advisories/GHSA-xp2r-69xx-wgx3",
-      "title": "GHSA: silverstripe/userforms allows cross-site scripting through uploaded XML-based files",
-      "summary": "### Impact\nA file containing script could be uploaded through a user-defined form file-upload field under an XML-based file extension. The file was served inline, so the script ran in the browser of a CMS user who opened the uploaded file.\n\n### Reported by\nJack Wallace from Bastion Security",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T22:32:00Z",
-      "cve_ids": [
-        "CVE-2026-91111"
-      ],
-      "cvss": 6.1,
-      "related_links": []
-    },
-    {
-      "id": "3ab6c2e3a1daa000f149a2ff0040bd2da5ae0f0b9bf23d951b48229fa21d7a3b",
-      "url": "https://github.com/advisories/GHSA-m5w3-5gq7-2crg",
-      "title": "GHSA: silverstripe/framework allows stored cross-site scripting through control bytes in URL schemes",
-      "summary": "### Impact\nThe HTML sanitiser did not remove javascript: URLs preceded by certain control bytes. A CMS author could store content that runs JavaScript in the browser of another user who views it.\n\n### Reported by\nJack Wallace from Bastion Security",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T22:25:48Z",
-      "cve_ids": [
-        "CVE-2026-91110"
-      ],
-      "cvss": 5.4,
-      "related_links": []
-    },
-    {
-      "id": "f7a6bce071cbffe5f6e1b455cb77a139cae835d9d9a8fecf16e9a534a7d9bb60",
-      "url": "https://github.com/advisories/GHSA-c7hh-3mcg-3rjx",
-      "title": "GHSA: silverstripe/userforms exposes restricted uploaded files through CSV export",
-      "summary": "### Impact\nExporting user-defined form submissions to CSV gave the exporting user access to uploaded files that they did not have permission to view.\n\n### Reported by\nWill Frame (wpf.nz)",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T22:05:47Z",
-      "cve_ids": [
-        "CVE-2026-88992"
-      ],
-      "cvss": 4.3,
-      "related_links": []
-    },
-    {
-      "id": "0c97967e3f0762a5db1e48eac8d855ba28ebc40480d013c860280d448c2c1022",
-      "url": "https://github.com/advisories/GHSA-6ppq-9x26-5r92",
-      "title": "GHSA: OTS Expire override allows creation of non-expiring secrets despite configured maximum TTL",
-      "summary": "### Summary\n\nOTS allows clients to override the configured secret expiry through the `expire` query parameter on the secret creation endpoint. When a server is configured with a positive `SECRET_EXPIRY` value, sending `expire=0` bypasses the configured maximum TTL and creates a secret without an expiration time.\n\n### Impact\n\nAn unauthenticated remote attacker can create secrets that do not expire ",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-03T21:32:59Z",
-      "cve_ids": [],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "aad35721316f945fbd3b07ba85e337e6bc1ad5eef79a097a14e31db25034ddb4",
-      "url": "https://github.com/advisories/GHSA-92r4-rpw3-7cwm",
-      "title": "GHSA: OTS Redis storage backend allows non-atomic one-time secret retrieval under concurrent requests",
-      "summary": "### Summary\n\nThe Redis storage backend performs secret retrieval and deletion as two separate operations (`GET` followed by `DEL`). Under highly concurrent access to the same secret ID, more than one request may read the secret before it is deleted. This can violate the intended one-time-read property for Redis-backed deployments.\n\n### Impact\n\nThis issue affects deployments using the Redis storage",
-      "source": "GitHub Advisory",
-      "category": "cloud",
-      "date": "2026-12-03T21:31:42Z",
-      "cve_ids": [],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "a5dcdb5b7693de534ca39293517893c40a95e05816b742462002aee4e99067e0",
-      "url": "https://github.com/advisories/GHSA-h84h-g58v-xg2h",
-      "title": "GHSA: Laravel: Quadratic regex backtracking in the decimal validation rule can cause denial of service",
-      "summary": "### Impact\n\nThe `decimal` validation rule counts decimal places with a regular expression that backtracks quadratically on certain input. A very long run of digits followed by an exponent (for example, a value ending in `e5`) passes the rule's `is_numeric()` check and then forces excessive regex backtracking before the match fails. Any application that validates a request field with the `decimal` ",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-03T21:08:03Z",
-      "cve_ids": [
-        "CVE-2026-142644"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "f991532b4282572cff74317e294c72f755f7d57f62fd65f08a8e26df4580a26e",
-      "url": "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/",
-      "title": "Critical vBulletin flaw lets attackers run commands without logging in",
-      "summary": "A critical remote code execution flaw in the vBulletin forum software allows unauthenticated attackers to run PHP functions or OS commands with a single request to the vulnerable server. [...]",
-      "source": "Bleeping Computer",
-      "category": "emergency",
-      "date": "2026-12-03T21:04:26+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "bf09383e586b5fbbd39f3e8377824bc09a64bff4e885f18f5807ba17822d813b",
-      "url": "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/",
-      "title": "Critical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules",
-      "summary": "A critical Linux kernel vulnerability dating back nearly 21 years could let remote attackers bypass firewall rules using specially crafted IPv6 packets. [...]",
-      "source": "Bleeping Computer",
-      "category": "emergency",
-      "date": "2026-12-03T19:21:39+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "4d36a85097fe9732d7f13510ce3f4c20c7cfc038462bf8002730e20cd1ef152a",
-      "url": "https://github.com/advisories/GHSA-h2hg-mfj4-rg7q",
-      "title": "GHSA: Laravel: `in` / `Rule::in` validation rule bypass via loose comparison",
-      "summary": "## Summary\n\nThe `in` validation rule (and `Rule::in`, and `not_in` via the same code) compares\nthe scalar input to the allowlist with a **non-strict** `in_array()`. PHP 8 then\ncompares numeric strings numerically, so many values that are **not literally in\nthe list** pass validation — including whitespace-padded, leading-zero,\nsigned, and scientific-notation forms, and an embedded newline. The val",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:54:45Z",
-      "cve_ids": [
-        "CVE-2026-142649"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "b35a45765f142d6b3aee8c9f1f1c1a95017160a3bf2c7311c2c29b642ec72e7c",
-      "url": "https://github.com/advisories/GHSA-wwq3-m3j5-wv66",
-      "title": "GHSA: Laravel: Validation exists rule can be bypassed with integer or boolean input on MySQL/MariaDB",
-      "summary": "### Impact\n\nThe `exists` and `unique` validation rules passed integer and boolean values from the request unchanged to the database query. On MySQL and MariaDB, comparing a string column with an integer casts the column to a number. As a result, JSON input such as `0`, `false` or `[0]` could satisfy a rule like `required|exists:invites,code` on a non-numeric string column without a valid value. An",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:54:21Z",
-      "cve_ids": [
-        "CVE-2026-142643"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "41b245834215e6f6dcd54cc840477f588c844b72cb1cb652768debbf07d22661",
-      "url": "https://github.com/advisories/GHSA-f3ph-5p6j-34xr",
-      "title": "GHSA:  Laravel: Nested sometimes validation rules skipped when value is __missing__",
-      "summary": "### Impact\n\nWhen an attribute is nested or uses a wildcard (for example `profile.age` or `items.*.quantity`) and is validated with the `sometimes` rule, submitting the literal string `__missing__` as its value causes the attribute to be treated as absent. All of its rules are skipped, the request passes validation, and the unvalidated value is returned by `validated()`. Applications may then store",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:53:55Z",
-      "cve_ids": [
-        "CVE-2026-142624"
-      ],
-      "cvss": 6.5,
-      "related_links": []
-    },
-    {
-      "id": "323effeabb16dab4e7b6e3b3037d72740ca91c41966c604b0ffd488ddc9547d5",
-      "url": "https://github.com/advisories/GHSA-cgwv-q695-mj8g",
-      "title": "GHSA: Laravel: Unbounded $ref chain resolution in Illuminate\\JsonSchema\\Deserializer allows denial of service",
-      "summary": "### Impact\n\n`Illuminate\\JsonSchema\\Deserializer` resolved chained local `$ref` pointers recursively without limiting the depth of the chain. Applications that pass attacker-influenced JSON Schema data to `JsonSchema::fromArray()` or `Deserializer::deserialize()` could be sent a crafted schema containing a long linear chain of `$ref` references. Resolving it consumes memory and CPU rapidly and can ",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:53:09Z",
-      "cve_ids": [
-        "CVE-2026-142623"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "ad4432df47518cc5241c42910b6b56bf4ee43f0c61f60732c958979b09771927",
-      "url": "https://github.com/advisories/GHSA-hv67-wfqj-w9xv",
-      "title": "GHSA: Laravel: XSS via unescaped Stringable values in Blade component attribute bag",
-      "summary": "### Impact\n\nBlade component attribute bags did not HTML-escape non-`Htmlable` object values, such as `Illuminate\\Support\\Stringable`, passed to `ComponentAttributeBag::merge()` or `prepends()`. Applications that place user-controlled `Stringable` values (for example, the result of `request()->string()`) into component attributes could allow an attacker to break out of the attribute and inject arbi",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:52:18Z",
-      "cve_ids": [
-        "CVE-2026-142642"
-      ],
-      "cvss": 5.4,
-      "related_links": []
-    },
-    {
-      "id": "aaa9d049725b71b6d2bc47ccfd6c1bafc7484e8a713050c8f25c8e8b268eee00",
-      "url": "https://github.com/advisories/GHSA-hxc4-wvjf-r59p",
-      "title": "GHSA: Laravel: File validation bypass via empty input field colliding with an upload in Request::all()",
-      "summary": "### Impact\n\nIn Laravel 13.x, `Request::all()` let a text input with the same name as an uploaded file take precedence over the file. If an attacker submitted an empty value alongside the file, request validation (including `FormRequest` validation) saw the empty value instead of the upload. Rules such as `nullable`, `image`, `mimes` and `max` were then skipped. Applications that validate an option",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:50:55Z",
-      "cve_ids": [
-        "CVE-2026-142641"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "5335b35f1d1b48b2bc9d7d856b96d139417cb07dbc9ceb2004c75fbe3b79ae2e",
-      "url": "https://github.com/advisories/GHSA-9966-43cq-4mpr",
-      "title": "GHSA: Laravel: Unescaped bound attributes on Blade dynamic components that resolve to class-based components",
-      "summary": "### Impact\n\nBlade's `<x-dynamic-component>` did not HTML-escape bound attributes (`:attr=\"$value\"`) when the target resolved to a class-based component. If user-controlled data was bound to an attribute that is not a constructor parameter and the component outputs `{{ $attributes }}`, the value could break out of the HTML attribute and lead to cross-site scripting (XSS). The same component rendere",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:45:06Z",
-      "cve_ids": [
-        "CVE-2026-142638"
-      ],
-      "cvss": 4.2,
-      "related_links": []
-    },
-    {
-      "id": "9a8a995d440b10c648cc94c387c9e7ce839281bd77c73faf86da6671cbf50f9e",
-      "url": "https://github.com/advisories/GHSA-gvpq-g4gw-8p4x",
-      "title": "GHSA: Laravel: Storage Signed URL Mode Confusion",
-      "summary": "A temporary signed read URL for a private local-storage object can be replayed as a `PUT` upload to the same URL path. The route signature authenticates only the URL and query string, while the read/write mode is determined later from request input. \n\n### Impact\nThis vulnerability allows overwrite of files using a read-only temporary signed URL.\n\n### Patches\nPatched in [#61145](https://github.com/",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:42:12Z",
-      "cve_ids": [
-        "CVE-2026-142648"
-      ],
-      "cvss": 4.9,
-      "related_links": []
-    },
-    {
-      "id": "a1ae2add5a7c5d8ac52dda9cdcb3751b6e12323cf75ba4f2b9f5117e8c78cd10",
-      "url": "https://github.com/advisories/GHSA-cvfq-f547-rv2g",
-      "title": "GHSA: Laravel: Denial of service in email validation via oversized Unicode domains",
-      "summary": "### Impact\n\nApplications using the default Laravel email validation rule on untrusted input can be exposed to excessive CPU and memory consumption when validating oversized email addresses with specially crafted non-ASCII domains. The reported attack triggers expensive Unicode normalization during native IDN conversion when the PHP intl extension is enabled.\n\nAn unauthenticated attacker who can su",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-03T18:20:42Z",
-      "cve_ids": [
-        "CVE-2026-142625"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "d4cb575a841a92342df6f2a2c06378361a7d946d297f03b525ca664dac5f3d1f",
-      "url": "https://github.com/advisories/GHSA-hmj2-jgmw-v4m4",
-      "title": "GHSA: Laravel: SQL Injection in Laravel PostgreSQL Query Grammar",
-      "summary": "Laravel's PostgreSQL Query Grammar does not escape embedded single quotes in JSON path attributes when compiling non-raw Query Builder APIs.\n\nA user-influenced JSON path / identifier segment can break out of the single-quoted SQL string literal context used by PostgreSQL JSON operators. \n\n### Impact\nThis can lead to SQL structure injection and WHERE-condition manipulation when an application passe",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:19:30Z",
-      "cve_ids": [
-        "CVE-2026-142650"
-      ],
-      "cvss": 5.9,
-      "related_links": []
-    },
-    {
-      "id": "0980fd386ee91a8fb45c885ec45416b8b12d5de8fc63c17e541727bc64d752b2",
-      "url": "https://github.com/advisories/GHSA-559m-v249-7qw2",
-      "title": "GHSA: Laravel: IP Spoofing via Host Header in TrustProxies Middleware Forge/Vapor Auto-Detection",
-      "summary": "### Summary\n\nOn applications with no trusted proxies configured, Laravel could treat a request as coming through a trusted Forge or Vapor proxy based on a header the visitor controls. An attacker could use this to fake their IP address and make an insecure request look like HTTPS.\n\nThis can let an attacker get around IP-based rate limits, such as login throttling, and IP allowlists. Only applicati",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:17:54Z",
-      "cve_ids": [
-        "CVE-2026-142635"
-      ],
-      "cvss": 6.5,
-      "related_links": []
-    },
-    {
-      "id": "b4638c785fc0620c039eb1e0e69a4c02c32ed119a5dcb18525942e2f1579ef0e",
-      "url": "https://github.com/advisories/GHSA-5xc4-gpwg-p8wq",
-      "title": "GHSA: Laravel: Markdown secured encoding bypassed when Blade views are cached",
-      "summary": "### Impact\n\nApplications that enable `Markdown::withSecuredEncoding()` to escape user-controlled data in Markdown mail and mail notifications may not get that protection when views have been precompiled with `php artisan view:cache` or `php artisan optimize`. The cached view, compiled with the default echo format, is reused when mail views are rendered, so the secured encoder never runs. An attack",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:16:35Z",
-      "cve_ids": [
-        "CVE-2026-142626"
-      ],
-      "cvss": 3.1,
-      "related_links": []
-    },
-    {
-      "id": "c7a3c7aecba7e557c83ab479306ee367a4645079781f86c84570fa4b509cf0f0",
-      "url": "https://github.com/advisories/GHSA-6pxv-c29g-cc5h",
-      "title": "GHSA: Laravel: Eloquent mass-assignment guard bypass via attribute-name normalization mismatch",
-      "summary": "### Impact\n\nEloquent's `$guarded` protection can be bypassed with an alternate spelling of a guarded attribute name, such as a hyphen or whitespace variant of `is_admin`. The guard check compared the raw key, while set-mutator resolution normalized it with `Str::studly()` or `Str::camel()`. Applications are affected when a model uses a `$guarded` blacklist, defines a set-mutator (classic or `Attri",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:09:33Z",
-      "cve_ids": [
-        "CVE-2026-142634"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "62496a8bee9e12c56fd0ddd9d0a54df6cbb3921f415776cb93d870eca463f7f2",
-      "url": "https://github.com/advisories/GHSA-vfxr-r8f8-gfmp",
-      "title": "GHSA: Laravel: Sanctum guard can resolve the lowest-ID user when evaluated inside an eager-loaded Eloquent relation definition",
-      "summary": "### Impact\n\nWhen an authenticated user is first resolved while Eloquent is initializing an eager-loaded relation, Eloquent's relation constraints are temporarily disabled. A lazy key-constrained lookup made during that window, such as Sanctum's token owner lookup, runs without its key restriction. The guard can then return the lowest-ID user (often an administrator) instead of the token's owner. T",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:08:58Z",
-      "cve_ids": [
-        "CVE-2026-142636"
-      ],
-      "cvss": 6.8,
-      "related_links": []
-    },
-    {
-      "id": "c688528f3151b4767ad4f853b8d7837826e2cf3e1a3dad3af75bef7a90be7cd9",
-      "url": "https://github.com/advisories/GHSA-qm7q-q8h9-jg8q",
-      "title": "GHSA: DOMPurify: SAFE_FOR_TEMPLATES bypass: template expressions reassemble when sanitized output is reparsed (nested <form> and orphaned end tags)",
-      "summary": "### Summary\n\nWith `SAFE_FOR_TEMPLATES: true`, DOMPurify 3.4.17 returns strings that contain no `{{` or `}}`, but which turn into a live `{{…}}` expression as soon as the string is assigned to `innerHTML`. A template engine that then compiles that DOM (verified with Vue 3 in-DOM templates and AngularJS 1.8.3) evaluates the attacker's expression, giving arbitrary JavaScript execution.\n\nThe attacker ",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:07:54Z",
-      "cve_ids": [
-        "CVE-2026-140391"
-      ],
-      "cvss": 6.1,
-      "related_links": []
-    },
-    {
-      "id": "758429c9aca427a3a5a356f6e3559807db953128954c614ebef28a49e2e66350",
-      "url": "https://github.com/advisories/GHSA-v5ch-g375-82r6",
-      "title": "GHSA: Laravel: Temporary signed URL expiration bypass",
-      "summary": "### Impact\n\nWhen PHP's `max_input_vars` limit causes the `expires` query parameter to be dropped from the parsed query, Laravel's signed URL validation can still verify the signature against the raw query string. `signatureHasNotExpired()` then treats the URL as non-expiring, so an expired temporary signed URL may be accepted. Exploitation requires a request line long enough to exceed `max_input_v",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:06:34Z",
-      "cve_ids": [
-        "CVE-2026-142645"
-      ],
-      "cvss": 4.8,
-      "related_links": []
-    },
-    {
-      "id": "8cd2b4bdb52726f85563f3610a1acb8b2fb0c763a74c198608b5066b17d21411",
-      "url": "https://github.com/advisories/GHSA-6rv8-qj5v-p8ch",
-      "title": "GHSA: Laravel: Temporary signed URL expiration bypass via unencoded numeric-keyed route parameters",
-      "summary": "### Impact\n\nWhen an application passes attacker-influenced, numeric-keyed parameters (for example a request's query array) to `temporarySignedRoute()` or `signedRoute()`, and those parameters do not fill a route placeholder, Laravel appended their values to the query string without URL encoding. An attacker can use this to add a second `expires` field to the signed URL. The signature covers that f",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T18:00:58Z",
-      "cve_ids": [
-        "CVE-2026-142647"
-      ],
-      "cvss": 4.8,
-      "related_links": []
-    },
-    {
-      "id": "bc54a08f2033a32186a0508e2afe84b4f5d9cb66218b8004efca5b53c63ec29b",
-      "url": "https://github.com/advisories/GHSA-96p7-33vc-xgf2",
-      "title": "GHSA: Agenta: SQL injection in tracing full-text content filter",
-      "summary": "### Impact\n\nThe full-text `content` filter used by the span query endpoint (`POST /api/spans/query`) inserted the user-supplied search term into the SQL query without parameter binding or escaping. A single quote in the search term ends the SQL string literal, and the rest of the term runs as SQL.\n\nAny authenticated user who can view spans in their own project can send this filter. The query runs ",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-03T17:59:37Z",
-      "cve_ids": [
-        "CVE-2026-142652"
-      ],
-      "cvss": 7.7,
       "related_links": []
     }
   ]
