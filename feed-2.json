@@ -1,10 +1,136 @@
 {
-  "updated": "2026-12-14T03:30:00.639604+00:00",
+  "updated": "2026-12-14T20:27:43.880238+00:00",
   "page": 2,
   "total_pages": 5,
   "total_articles": 250,
   "page_size": 50,
   "articles": [
+    {
+      "id": "9f20fe8e4817efaaa3bb2f53d03ade8d68fbcf351add582ab12a22290dae348d",
+      "url": "https://github.com/advisories/GHSA-82ww-mx23-fmq6",
+      "title": "GHSA: Holocron: Remote code execution via git ext:: transport in a crafted webhook clone URL (holocron-sync --webhook)",
+      "summary": "## Impact\n\nThe webhook listener passes the push event's repository.clone_url unsanitized into git clone (sync_one_repo → _ensure_local_mirror in src/holocron/mirror.py). Because the value is not restricted to an http(s) URL, a clone_url using git's ext:: transport — e.g. ext::sh -c \"id\" — causes git to execute an arbitrary command on the host. In affected versions the Docker image also runs as roo",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-11T00:31:35Z",
+      "cve_ids": [
+        "CVE-2026-81512"
+      ],
+      "cvss": 6.7,
+      "related_links": []
+    },
+    {
+      "id": "1afda53ab90372cd5fef9b6490fdbf28387bf427906fb09b9ed0f96aa0cf96e5",
+      "url": "https://github.com/advisories/GHSA-fcw5-h6vw-hqqh",
+      "title": "GHSA: Holocron: GitHub token exfiltration via a crafted webhook clone URL host (holocron-sync --webhook)",
+      "summary": "## Impact\nGitHubProvider.get_remote_url (src/holocron/providers/github.py) injects the configured GitHub OAuth token into the clone URL's host without verifying the host. A crafted clone_url such as https://attacker.example/x.git causes Holocron to send oauth2:<GITHUB_TOKEN>@attacker.example, disclosing the token (commonly a repo-scoped PAT with full read/write to the victim's private repositories",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-11T00:31:16Z",
+      "cve_ids": [
+        "CVE-2026-81514"
+      ],
+      "cvss": 4.9,
+      "related_links": []
+    },
+    {
+      "id": "82a747abc66694bee90fdd5ab78b42d941802691035ecfac867c55d37ae41122",
+      "url": "https://github.com/advisories/GHSA-wwxm-35r5-c6vw",
+      "title": "GHSA: Holocron: Path traversal / arbitrary file write via a crafted webhook repository name (holocron-sync --webhook)",
+      "summary": "## Impact\nrepository.name is used as a filesystem path component (os.path.join(storage, f\"{name}.git\") in src/holocron/mirror.py) with no validation. A crafted name containing ../ or an absolute path escapes the configured storage directory, causing git to write a mirror (and optional sidecar checkout of attacker-controlled repository content) to an attacker-chosen location. Writing controlled fil",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-11T00:30:57Z",
+      "cve_ids": [
+        "CVE-2026-81513"
+      ],
+      "cvss": 4.9,
+      "related_links": []
+    },
+    {
+      "id": "ec1ddc6e39c3208347c5e847955bc0a5549e1deb33752a5c12d42cc43151d63b",
+      "url": "https://github.com/advisories/GHSA-q3p5-v4g2-85hm",
+      "title": "GHSA: Bracex: Denial of Service via Omission of Empty Comma-Slot Counting",
+      "summary": "### Summary\n\n`bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`.\n\nAn empty slot in a group (produced by `,,`, a leading `,`, or a trailing `,`) is added to the output without incrementing the counter. Inputs that ar",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-11T00:29:07Z",
+      "cve_ids": [
+        "CVE-2026-62981"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "229a398e1e0532079fc8dd7bf9efad100937b4551e4c88054d03f6356a0ba8d2",
+      "url": "https://github.com/advisories/GHSA-88pj-cgpg-492r",
+      "title": "GHSA: Bracex: Denial of Service via Uncontrolled Recursion When Gathering Literals",
+      "summary": "### Summary\n\n`bracex` expands a brace pattern such as `a{1,2}b` into a list of strings (`['a1b', 'a2b']`). The library provides a `limit` option (default `1000`) that controls expansion, including the documented ability to disable it with `limit=0`.\n\nThe library gathers a run of literal characters by wrapping the partial result in a new generator for each character. A string that contains no brace",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-11T00:28:31Z",
+      "cve_ids": [
+        "CVE-2026-62980"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "0f1ab285c8982b071493097044d5e371aa4fb6e386b73a0683b11fcde62ddd35",
+      "url": "https://github.com/advisories/GHSA-c84m-p8px-4wpx",
+      "title": "GHSA: Spiral Framework: Session id path traversal in spiral/session leading to arbitrary file write",
+      "summary": "## Impact\n\nThe HTTP session component takes the session id straight from the client-supplied `sid` cookie. The id validator `Session::validID()` was inert because it compared the result of `preg_match()` with `!== false`: `preg_match()` returns `1` on match, `0` on no match and `false` only on an engine error, so the allowlist accepted **every** string, including one containing path separators and",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-11T00:27:41Z",
+      "cve_ids": [
+        "CVE-2026-77402"
+      ],
+      "cvss": 9.8,
+      "related_links": []
+    },
+    {
+      "id": "25d268accac42c3df05cc98ecd63e2e7cd2953219f3b86569f8674db40729efa",
+      "url": "https://github.com/advisories/GHSA-mq5m-fmj8-28hr",
+      "title": "GHSA: Micronaut gRPC JSON proxy aggregates unbounded server-streaming responses into memory",
+      "summary": "### Summary\nThe JSON-to-gRPC proxy in `protobuff-json-support` can aggregate an unbounded server-streaming response in memory. A request to an exposed streaming method is collected into a `List<Message>`, then converted into a second list of JSON strings and one joined JSON array before the HTTP response is returned. An attacker who can reach the proxy and invoke a method that emits many or large ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-11T00:26:08Z",
+      "cve_ids": [
+        "CVE-2026-81191"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "3f1525ad5c74d2fef659341a8946fcccb31be4ee4c590b7c73a209d382693eaf",
+      "url": "https://github.com/advisories/GHSA-qfq7-8jgh-2272",
+      "title": "GHSA: secon-tool: Sender Impersonation via Certificate Issuer Validation Gap",
+      "summary": "### Impact\n\nCertificate‑issuer validation gap leading to sender impersonation.\n\nA Sender Impersonation flaw enables an enrolled participant (i.e. a legitimate user whose certificate is stored in the recipient’s directory) to forge a SECON message that the receiver authenticates as coming from any other participant. The root cause is an inadequate issuer‑validation step that accepts any directory e",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-11T00:23:57Z",
+      "cve_ids": [
+        "CVE-2026-62359"
+      ],
+      "cvss": 6.5,
+      "related_links": []
+    },
+    {
+      "id": "7fc19778a2ac81e266b2d0d9a34db75c091d544044e3ecdaddaa208a7bd5ea4a",
+      "url": "https://github.com/advisories/GHSA-2c7x-4vwq-c58v",
+      "title": "GHSA: secon-tool: Signature Verification Bypass via Unsigned CMS Message",
+      "summary": "### Impact\nA signature‑verification bypass accepts unsigned CMS messages as genuine.\n\nWho is impacted?\n– Any client that uses secon‑tool ≤ v1.2.1 to process inbound messages signed and encrypted using the GKV SECON security interface (Anlage 16)\n– Deployments that gate submission at the transport layer (enrolled-sender certificate) are less exposed; the library-level defect remains, but the unauth",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-11T00:22:27Z",
+      "cve_ids": [
+        "CVE-2026-62358"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
     {
       "id": "9e375836a9c776a72968b88c2427a2f0d9817d3d910e3b9ce36b979bab2286ed",
       "url": "https://github.com/advisories/GHSA-55x7-cxhh-m8j3",
@@ -636,132 +762,6 @@
         "CVE-2026-133292"
       ],
       "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "92ac48efcd54558e2eaa74d8aba53ae89bbc898f877b7c9796d410e4e448d005",
-      "url": "https://github.com/advisories/GHSA-v6gj-8rrw-2vg5",
-      "title": "GHSA: Microsoft Security Advisory CVE-2026-133285 - .NET Denial of Service Vulnerability",
-      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.\n\nCrafted size metadata for a stored ZIP archive entry can bypass length checks and cause a denial of service.\n\n## Announcement\n\nAnnouncement for this issue can be found at https://github.com/dotne",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-10T01:45:22Z",
-      "cve_ids": [
-        "CVE-2026-133285"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "7cac93adfb387703d89268b636a023b28533af945d3885be6a295c2f96727e47",
-      "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
-      "title": "GHSA: Microsoft Security Advisory CVE-2026-128145 - .NET Denial of Service Vulnerability",
-      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.\n\nValidating crafted JSON or CBOR input can consume excessive CPU, allowing an unauthenticated attacker to cause a denial of service.\n\n## Announcement\n\nAnnouncement for this issue can be found at h",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-10T01:42:20Z",
-      "cve_ids": [
-        "CVE-2026-128145"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "88a6224c67f1312f99637c88b782526c506c4102f2fd835bf6767100e5c51652",
-      "url": "https://github.com/advisories/GHSA-47mj-p88x-hjwc",
-      "title": "GHSA: Microsoft Security Advisory CVE-2026-133299 - ASP.NET Core Denial of Service Vulnerability",
-      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nSignalR WebSocket transport may not complete connection input after a non-graceful close, leaving resources held and allowing a denial of service.\n\n## Announcement\n\nAnnouncement for this ",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-10T01:38:03Z",
-      "cve_ids": [
-        "CVE-2026-133299"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "cc3dff9a9f174740609e43aafa1a804f4cf45e4d90addb6c78f24ffd90faf23e",
-      "url": "https://github.com/advisories/GHSA-vq9m-jrff-ch65",
-      "title": "GHSA: Microsoft Security Advisory CVE-2026-133302 - ASP.NET Core Denial of Service Vulnerability",
-      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nBlazor component output caching can under-account cached content size, allowing memory exhaustion and a denial of service.\n\n## Announcement\n\nAnnouncement for this issue can be found at ht",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-10T01:33:51Z",
-      "cve_ids": [
-        "CVE-2026-133302"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "4b0f8fc436408829f5128fdf8539f3c7a3975f19de59da50eeaad90ee548d6c0",
-      "url": "https://github.com/advisories/GHSA-rqwp-67g9-2w53",
-      "title": "GHSA: Microsoft Security Advisory CVE-2026-136568 - ASP.NET Core Denial of Service Vulnerability",
-      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nQuadratic error accumulation during ASP.NET Core validation can be triggered with crafted input to consume excessive CPU and cause a denial of service.\n\n## Announcement\n\nAnnouncement for ",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-10T01:31:22Z",
-      "cve_ids": [
-        "CVE-2026-136568"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "7f7af9b9c2f4029b4893caea1786202207c7131a34980e66a3f603126a17c7df",
-      "url": "https://github.com/advisories/GHSA-33rp-vg57-m8mm",
-      "title": "GHSA: Microsoft Security Advisory CVE-2026-133297 - ASP.NET Core Information Disclosure Vulnerability",
-      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nA race condition in Blazor Server render-buffer handling can disclose data from another user's circuit.\n\n## Announcement\n\nAnnouncement for this issue can be found at https://github.com/do",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-10T01:28:41Z",
-      "cve_ids": [
-        "CVE-2026-133297"
-      ],
-      "cvss": 5.9,
-      "related_links": []
-    },
-    {
-      "id": "10240afb614d8c33b48b411ad3e0f8da79a251fa49fb959242687091f10ec1b9",
-      "url": "https://github.com/advisories/GHSA-47j5-f64q-w7xc",
-      "title": "GHSA: Microsoft Security Advisory CVE-2026-136581 - ASP.NET Core Denial of Service Vulnerability",
-      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in ASP.NET Core. This advisory provides guidance on updating affected applications and components.\n\nInsufficient bounds checking in ASP.NET Core Identity passkey attestation and assertion processing can allow an authenticated attacker to consume excessive resources.\n\n## Announcement\n\nAn",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-10T01:02:33Z",
-      "cve_ids": [
-        "CVE-2026-136581"
-      ],
-      "cvss": 6.5,
-      "related_links": []
-    },
-    {
-      "id": "f4499d5192c581e5911dec2604ab1bbf76fa573f68030ca9f1dc6699d73ae07b",
-      "url": "https://github.com/advisories/GHSA-f3q6-ghr7-mw27",
-      "title": "GHSA: Microsoft Security Advisory CVE-2026-133293 - .NET Remote Code Execution Vulnerability",
-      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.\n\nReusing a SocketAsyncEventArgs instance after SendPacketsAsync can leave stale buffer pointers, which can allow an attacker to execute code over a network.\n\n## Announcement\n\nAnnouncement for this",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-10T00:33:48Z",
-      "cve_ids": [
-        "CVE-2026-133293"
-      ],
-      "cvss": 8.1,
-      "related_links": []
-    },
-    {
-      "id": "7bd9d9c77bf41f9dc89f1658da702c44b63c3d2bb3bee9af7c133f78a76db864",
-      "url": "https://github.com/advisories/GHSA-8965-ccpx-x224",
-      "title": "GHSA: Microsoft Security Advisory CVE-2026-133287 - .NET Information Disclosure Vulnerability",
-      "summary": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in .NET. This advisory provides guidance on updating affected applications and components.\n\nWinHttpHandler can send default credentials to a different server after following a redirect, disclosing credentials.\n\n## Announcement\n\nAnnouncement for this issue can be found at https://github.",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-10T00:29:20Z",
-      "cve_ids": [
-        "CVE-2026-133287"
-      ],
-      "cvss": 5.9,
       "related_links": []
     }
   ]
