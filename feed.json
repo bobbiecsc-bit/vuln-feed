@@ -1,10 +1,108 @@
 {
-  "updated": "2026-12-21T17:37:45.909258+00:00",
+  "updated": "2026-12-22T01:58:04.165144+00:00",
   "page": 1,
   "total_pages": 5,
   "total_articles": 250,
   "page_size": 50,
   "articles": [
+    {
+      "id": "3f20b7672f988d793723c2e6523a354963a9f51f36d2d050caea8e2837f15fc1",
+      "url": "https://github.com/advisories/GHSA-jqc8-qjfv-5m6r",
+      "title": "GHSA: numcodecs: Arbitrary code execution when decoding data with the Pickle codec",
+      "summary": "### Summary\n\nThe `numcodecs.pickles.Pickle` codec decodes data by calling `pickle.loads` on\nthe input buffer. Deserializing untrusted pickle data can execute arbitrary code\nduring decoding. Because the `Pickle` codec is registered by default and is\nselected from the codec id stored in array metadata, a maliciously crafted\narray can cause arbitrary code execution in the reading process the moment a",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-21T22:57:01Z",
+      "cve_ids": [
+        "CVE-2026-149205"
+      ],
+      "cvss": 8.8,
+      "related_links": []
+    },
+    {
+      "id": "c68006e9b7f2852142609b18fbcc9212e4733ed5cffc70e602ee6b733fcf0b26",
+      "url": "https://github.com/advisories/GHSA-8g3h-c45c-7pg3",
+      "title": "GHSA: ultrajson leaks objects returned by a recursive `default` handler",
+      "summary": "### Summary\n\nultrajson leaks one reference on every failed `ujson.dumps()`/`ujson.dump()`/`ujson.encode()` call if it uses a `default=` handler and that handler recursively returns an unserializable object until ultrajson's recursion limit kicks in.\n\n### Details\n\nultrajson's serialisation functions take an optional `default()` function to convert non-serialisable types into serialisable ones. This",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-21T22:56:07Z",
+      "cve_ids": [
+        "CVE-2026-145573"
+      ],
+      "cvss": 3.7,
+      "related_links": []
+    },
+    {
+      "id": "0937aac6dedc98c090dbb5cb2a0f7be537f3f3d681e4968470d0c325adadeecb",
+      "url": "https://github.com/advisories/GHSA-5v8x-rm7w-m4c7",
+      "title": "GHSA: probe-image-size WebP stream parser buffers an attacker-declared EXIF chunk without limit",
+      "summary": "Found with AploSec and confirmed by execution.\n\n## Summary\nIn the stream and URL paths, a WebP file that declares an EXIF chunk of length 0xFFFFFFF0 makes the parser buffer every byte it receives while waiting for that chunk, and the probe never resolves. In the test, 1,500 MB sent gave 1,564 MB of resident memory.\n\n## Affected versions\n- probe-image-size 7.4.0 (npm latest, published 2026-08-15). ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-21T22:55:17Z",
+      "cve_ids": [
+        "CVE-2026-134166"
+      ],
+      "cvss": 3.7,
+      "related_links": []
+    },
+    {
+      "id": "09500ab6dfec4bce53753b313a6bf8df04c430298678f5e933115a080671ca8d",
+      "url": "https://github.com/advisories/GHSA-7pqp-3q23-mwr8",
+      "title": "GHSA: probe-image-size AVIF stream parser buffers an attacker-declared ftyp box without limit",
+      "summary": "## Summary\nIn the stream and URL paths, an AVIF file whose first `ftyp` box declares a size of 0xFFFFFFF0 makes the parser buffer every byte it receives while waiting for that box, and the probe never resolves. In the test, 800 MB sent gave 860 MB of resident memory.\n\n## Affected versions\n- probe-image-size 7.4.0 (npm latest, published 2026-08-15). Default-branch HEAD 64565c3c (\"7.4.0 released\") i",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-21T22:55:04Z",
+      "cve_ids": [
+        "CVE-2026-134165"
+      ],
+      "cvss": 3.7,
+      "related_links": []
+    },
+    {
+      "id": "a439042e32de216392cfa0f8550f8976a9748eda19b052229ed9be6142249b8f",
+      "url": "https://github.com/advisories/GHSA-gvwc-5hr5-44p8",
+      "title": "GHSA: probe-image-size EXIF sub-IFD fan-out blocks the event loop (9.6 KB JPEG, 23 s)",
+      "summary": "Found with AploSec and confirmed by execution.\n\n## Summary\nA 9.6 KB JPEG whose EXIF IFD points back at itself through many sub-IFD tags makes `probe.sync` block the event loop for about 23 seconds. The cost grows about 15x each time the entry count doubles. The same code runs for `probe(stream)` and `probe(url)`.\n\n## Affected versions\n- probe-image-size 7.4.0 (npm latest, published 2026-08-15). De",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-21T22:54:31Z",
+      "cve_ids": [
+        "CVE-2026-134164"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "082265532c756303b04a652cae880fe80be07632cf005eb53804d2093a7a5969",
+      "url": "https://github.com/advisories/GHSA-r9w7-75q6-r884",
+      "title": "GHSA: cron-parser: Unbounded cron field expansion causes heap exhaustion (DoS) in `CronExpressionParser.parse()`",
+      "summary": "## Summary\n\nA crafted cron expression whose single field repeats a wildcard-list token\n(`*,*,*,…`) makes `CronExpressionParser.parse()` expand that field, at parse time, into an\narray of ~30 elements per input byte (~240× memory at 8 bytes/element), with no length or\nelement cap. A ~1.6 MB expression materialises tens of millions of elements in one\nsynchronous call and aborts the Node.js process w",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-21T22:41:27Z",
+      "cve_ids": [
+        "CVE-2026-137058"
+      ],
+      "cvss": 5.3,
+      "related_links": []
+    },
+    {
+      "id": "1e690195ea7c83f1410a0fe488ed30c4308b6f8dbc8639e0ac5990164de9faf7",
+      "url": "https://github.com/advisories/GHSA-f763-mv98-7rv9",
+      "title": "GHSA: mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
+      "summary": "## Summary\n\nWhen a MySQL server runs with the `NO_BACKSLASH_ESCAPES` SQL mode, `mysql2`'s\nclient-side escaping is unsafe and values passed to `connection.query()` are\nvulnerable to SQL injection - including through the standard parameterised\n`connection.query('… WHERE x = ?', [value])` pattern that is relied on as safe.\n\n- **Root cause:** mysql2 escapes a single quote as `\\'` regardless of SQL mod",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-21T19:32:13Z",
+      "cve_ids": [
+        "CVE-2026-139877"
+      ],
+      "cvss": 7.4,
+      "related_links": []
+    },
     {
       "id": "efed9f76f4b66c3fd9c72df6693adf29f874549ca31cd3bb3b2f8dbca75e5776",
       "url": "https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access",
@@ -76,7 +174,7 @@
       "title": "USN-9887-1: Kerberos vulnerabilities",
       "summary": "Ranas Mukminov and Bhabani Sankar Das discovered that the Kerberos KDC skipped TGS authenticator checksum validation under certain circumstances. A remote attacker who recorded a TGS request could possibly use this issue to cause the KDC to issue tickets with attacker-chosen parameters, falsify KDC log messages, or create false S4U2Proxy evidence tickets. (CVE-2026-131918) Bhabani Sankar Das disco",
       "source": "Ubuntu Security",
-      "category": "infrastructure",
+      "category": "emergency",
       "date": "2026-12-18T19:56:39+00:00",
       "cve_ids": [
         "CVE-2026-131918",
@@ -86,8 +184,15 @@
         "CVE-2026-144714",
         "CVE-2026-144716"
       ],
-      "cvss": null,
-      "related_links": []
+      "cvss": 8.6,
+      "related_links": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-138338",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-131918",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-137717",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-144713",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-144714",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-144716"
+      ]
     },
     {
       "id": "affc8152adda195641627e38164310aa902f1ca5582b37e7e49a59fbeeff6d86",
@@ -681,106 +786,6 @@
       "related_links": [
         "https://nvd.nist.gov/vuln/detail/CVE-2026-135195"
       ]
-    },
-    {
-      "id": "e24d8177adc2a01984d3e1844bfbe1642aac0c0ea96732c0d3fe66644ca19a87",
-      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1273/",
-      "title": "ZDI-26-1273: Dassault Systèmes eDrawings EPRT File Parsing Improper Validation of Array Index Remote Code Execution Vulnerability",
-      "summary": "This vulnerability allows remote attackers to execute arbitrary code on affected installations of Dassault Syst��mes eDrawings. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-135196.",
-      "source": "Zero Day Initiative",
-      "category": "emergency",
-      "date": "2026-12-17T06:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-135196"
-      ],
-      "cvss": 7.8,
-      "related_links": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-135196"
-      ]
-    },
-    {
-      "id": "899bef29b3e6b32d14bd14951743c37f4abd1792279e1b67f809d1b25a13ff21",
-      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1272/",
-      "title": "ZDI-26-1272: Dassault Systèmes eDrawings EASM File Parsing Memory Corruption Remote Code Execution Vulnerability",
-      "summary": "This vulnerability allows remote attackers to execute arbitrary code on affected installations of Dassault Syst��mes eDrawings. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-135197.",
-      "source": "Zero Day Initiative",
-      "category": "emergency",
-      "date": "2026-12-17T06:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-135197"
-      ],
-      "cvss": 7.8,
-      "related_links": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-135197"
-      ]
-    },
-    {
-      "id": "2791cf4bdd40f9151f0fc2886f26719f6295d5a63ae974957fbb4c0c687bd3d5",
-      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1271/",
-      "title": "ZDI-26-1271: Dassault Systèmes eDrawings EPRT File Parsing Out-Of-Bounds Write Remote Code Execution Vulnerability",
-      "summary": "This vulnerability allows remote attackers to execute arbitrary code on affected installations of Dassault Syst��mes eDrawings. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-135198.",
-      "source": "Zero Day Initiative",
-      "category": "emergency",
-      "date": "2026-12-17T06:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-135198"
-      ],
-      "cvss": 7.8,
-      "related_links": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-135198"
-      ]
-    },
-    {
-      "id": "667e3372316fc7317180a4f2ad649ad47a57e11c4682d64a8dd8e89a93ca07ae",
-      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1269/",
-      "title": "ZDI-26-1269: (0Day) Siemens SICAM FCM Configurator Directory Traversal Remote Code Execution Vulnerability",
-      "summary": "This vulnerability allows remote attackers to execute arbitrary code on affected installations of Siemens SICAM FCM Configurator. Authentication is not required to exploit this vulnerability. The ZDI has assigned a CVSS rating of 9.8. The following CVEs are assigned: CVE-2026-121879.",
-      "source": "Zero Day Initiative",
-      "category": "emergency",
-      "date": "2026-12-17T06:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-121879"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "ed2600f2ac63e5ace059ff233c05860ac18a08aef8de0966dd3ab5d4eb2e602d",
-      "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1277/",
-      "title": "ZDI-26-1277: Clam AntiVirus UPX pefromupx Heap-based Buffer Overflow Remote Code Execution Vulnerability",
-      "summary": "This vulnerability allows remote attackers to execute arbitrary code on affected installations of Clam AntiVirus. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file. The ZDI has assigned a CVSS rating of 7.8. The following CVEs are assigned: CVE-2026-76430.",
-      "source": "Zero Day Initiative",
-      "category": "emergency",
-      "date": "2026-12-17T06:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-76430"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "fcc286c9744fd0c445575a3ab6a490286f26845978e9163ee44b58261cc6f0bc",
-      "url": "https://seclists.org/fulldisclosure/2026/Dec/46",
-      "title": "ProcessWire CMS 3.0.259 Server-Side Request Forgery via Image Variation Import",
-      "summary": "Posted by Ron E on Dec 16*Description* ProcessWire CMS 3.0.259 contains a Server-Side Request Forgery (SSRF) vulnerability in the page export/import functionality when processing image variations. An authenticated attacker with access to the page import functionality can supply an attacker-controlled URL for an image variation within imported page data. During import, ProcessWire attempts to retri",
-      "source": "Full Disclosure",
-      "category": "web_app",
-      "date": "2026-12-17T03:53:24+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "1496707e75fade7d3fe9b309661194ab02b13ae0f3640ef8d46d1bf34bcee82e",
-      "url": "https://seclists.org/fulldisclosure/2026/Dec/45",
-      "title": "ProcessWire CMS 3.0.259 Arbitrary Local File Read via Page Export/Import",
-      "summary": "Posted by Ron E on Dec 16*Description* ProcessWire CMS 3.0.259 contains an arbitrary local file read vulnerability in the page export/import functionality implemented by PagesExportImport.php. During processing of an imported page archive, file information originating from the import data can be used to construct a filesystem path that is subsequently supplied to ProcessWire&apos;s page-file handl",
-      "source": "Full Disclosure",
-      "category": "emergency",
-      "date": "2026-12-17T03:53:23+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
     }
   ]
 }
