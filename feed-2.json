@@ -1,10 +1,262 @@
 {
-  "updated": "2026-12-30T15:48:34.324091+00:00",
+  "updated": "2026-12-30T21:49:58.512623+00:00",
   "page": 2,
   "total_pages": 5,
   "total_articles": 250,
   "page_size": 50,
   "articles": [
+    {
+      "id": "41d60cb5f32b618b28905891398000ee83208bcb99ed53ebd6d16de05cc90a58",
+      "url": "https://github.com/advisories/GHSA-hvfg-x766-5wj9",
+      "title": "GHSA: Forge: ASN.1 quadratic parsing time via BIT STRING decoding",
+      "summary": "### Summary\n`asn1.fromDer()` bounded its speculative decode of BIT STRING contents by the bytes left in the enclosing structure instead of by the BIT STRING's own length. A BIT STRING whose contents start an indefinite length SEQUENCE made the decoder read all of the following elements before giving up, so a sequence of such BIT STRINGs took quadratic time: an 80 KB input blocks the event loop for",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-29T23:34:48Z",
+      "cve_ids": [
+        "CVE-2026-161291"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "871b454941b3026306476f674e93a527987fef9b434cb41928cf75d9a07b4b91",
+      "url": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6",
+      "title": "GHSA: Forge: Denial of service via unbounded PBE iteration counts in PKCS#12 and encrypted private keys",
+      "summary": "### Summary\n`pkcs12.pkcs12FromAsn1()` and `pki.decryptPrivateKeyInfo()` ran key derivation with the iteration count found in the data, with no upper bound. Key derivation is synchronous, so a crafted PKCS#12 file or encrypted private key of a few hundred bytes blocks the process for hours, and a PKCS#12 MAC count too long for a JavaScript number never finishes. Fixed in node-forge 1.4.5, which add",
+      "source": "GitHub Advisory",
+      "category": "cloud",
+      "date": "2026-12-29T23:34:25Z",
+      "cve_ids": [
+        "CVE-2026-161292"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "7f5c5c2c0a8b11cba463105104536d4e83f0b0ffb48dd2e0f21f6bde4f86d7ba",
+      "url": "https://github.com/advisories/GHSA-c8g7-6j84-27x3",
+      "title": "GHSA: Forge: ASN.1 OID arcs not validated as decimal numbers in asn1.oidToDer",
+      "summary": "### Summary\n`asn1.oidToDer()` read each arc of an OID string with `parseInt()`, so arcs with trailing characters, a minus sign, spaces, leading zeros or no digits were encoded as a different OID, e.g. `2.5.29.19abc` as basicConstraints (`2.5.29.19`). This can bypass OID-based decisions an application makes on the string before node-forge encodes it. The fix for GHSA-4642-5mcj-2rqw in 1.4.1 only ch",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-29T23:30:55Z",
+      "cve_ids": [
+        "CVE-2026-161305"
+      ],
+      "cvss": 3.7,
+      "related_links": []
+    },
+    {
+      "id": "26833e046155106281ab9a6af6f548f62fc7db43a9e7be8accc9c45be2758027",
+      "url": "https://github.com/advisories/GHSA-fmgx-xj44-xhxr",
+      "title": "GHSA: Forge: RSA public-key operations accept keys of any size",
+      "summary": "### Summary\nRSA public-key operations in node-forge (`verify()` and `encrypt()`) took time that grows with the sizes of the key's public exponent and modulus, with no limit, and the keys often come from untrusted input. `pki.verifyCertificateChain()` checks each certificate's signature with the issuer key from the supplied chain before it decides whether the chain is trusted, so one certificate wi",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-29T23:30:19Z",
+      "cve_ids": [
+        "CVE-2026-161304"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "cdac3a5f0d415c6d96574939111e8c2126a6e033a1e14043e92877a65dad911b",
+      "url": "https://github.com/advisories/GHSA-2j99-9xr9-8qvj",
+      "title": "GHSA: Forge: Incomplete PKCS#7 padding validation in RC2 decryption",
+      "summary": "### Summary\nRC2 decryption (`forge.rc2`) accepted malformed PKCS#7 padding: only a count larger than the output was rejected, so a zero count, counts larger than a block and mismatched padding bytes were accepted, and up to 255 bytes of plaintext could be silently removed. This affects encrypted private keys and PKCS#12 files that use RC2. The fix for GHSA-2vgq-wchc-25w7 in 1.4.1 covered AES and D",
+      "source": "GitHub Advisory",
+      "category": "cloud",
+      "date": "2026-12-29T23:29:42Z",
+      "cve_ids": [
+        "CVE-2026-161308"
+      ],
+      "cvss": 3.7,
+      "related_links": []
+    },
+    {
+      "id": "300e6bed48bec7bd495b7fb4606e65c0376a717342ef0e781516a9beee60a5a4",
+      "url": "https://github.com/advisories/GHSA-fqv4-87wh-p5jg",
+      "title": "GHSA: blink-server: Agent-authenticated OTLP requests reach the Node.js Brotli decoder (CVE-2026-111497)",
+      "summary": "### Summary\n\nThis advisory covers blink-server's exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not blink-server. blink-server is affected for two reasons: its Docker images bundle a vulnerable Node.js version, and it passes data controlled by agents to that decoder.\n\nAgent-controlled data reaches the decoder ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-29T23:26:50Z",
+      "cve_ids": [],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "087425f2d3f14f6d30e1d98cf39aabe1c21c6c0d6d053a16eb7cb3dd9d636d79",
+      "url": "https://github.com/advisories/GHSA-jc59-wq3q-r794",
+      "title": "GHSA: @coder/xum and mux have nauthenticated request bodies and server responses reach the Node.js Brotli decoder (CVE-2026-111497)",
+      "summary": "### Summary\n\nThis advisory covers Xum's (formerly Mux) exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not Xum. Xum is affected for two reasons: the `ghcr.io/coder/mux` Docker image and the desktop app bundle an affected Node.js, and Xum passes data from the network to that decoder on two paths.\n\n**Request bodi",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-29T23:23:51Z",
+      "cve_ids": [],
+      "cvss": 8.1,
+      "related_links": []
+    },
+    {
+      "id": "358a808e5a126dc00bf2dac459d9de1d4f47197ba96546a699c0644926cc43f6",
+      "url": "https://github.com/advisories/GHSA-gcvg-jpfh-4xm8",
+      "title": "GHSA: code-server has unauthenticated remote code execution through the bundled Node.js Brotli decoder (CVE-2026-111497)",
+      "summary": "### Summary\n\nThis advisory covers code-server's exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not code-server. code-server is affected for two reasons: its standalone releases and Docker images bundle a vulnerable Node.js version, and its request handling lets unauthenticated requests reach that decoder.\n\ncod",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-29T23:22:19Z",
+      "cve_ids": [],
+      "cvss": 8.1,
+      "related_links": []
+    },
+    {
+      "id": "a45f041688f9bbe68485d1ae88e63eb749d84c9ee84ca3d160a6ef1144539c6b",
+      "url": "https://github.com/advisories/GHSA-ch2x-r546-f75q",
+      "title": "GHSA: Forge: Denial of service in RSA key generation with an even public exponent or an invalid key size",
+      "summary": "### Summary\n`pki.rsa.generateKeyPair()` did not validate the public exponent `e`. With an even exponent, key generation never finishes and blocks the calling thread at 100% CPU; other invalid exponents (negative, 1, non-integer, strings) loop the same way or return unusable key pairs. Small or non-integer key sizes (`bits`) also loop forever. Fixed in node-forge 1.4.5.\n\n### Details\n`pki.rsa.genera",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-29T23:19:58Z",
+      "cve_ids": [
+        "CVE-2026-161306"
+      ],
+      "cvss": 2.9,
+      "related_links": []
+    },
+    {
+      "id": "4364ee051abc48fdac39a1b4c87f139a4050e7457e9172802a20b009ddcd65d7",
+      "url": "https://github.com/advisories/GHSA-xmcr-vgrj-vxj8",
+      "title": "GHSA: UAParser.js: Polynomial ReDoS (Regular-Expression Denial-of-Service) in Naver and Archos detection",
+      "summary": "The regular expression patterns used to recognize the `Naver` InApp browser and `Archos` devices can take a very long time to process certain specially crafted User-Agent strings, which can keep a server busy for a long time. \n\nOnly server-side use of UAParser.js is affected, and the impact is availability only. When UAParser.js runs in a browser, an attacker can only slow down their own page.\n\nTh",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-29T23:15:30Z",
+      "cve_ids": [
+        "CVE-2026-162117"
+      ],
+      "cvss": 5.3,
+      "related_links": []
+    },
+    {
+      "id": "c62b8dfc52d2e13f941bd0f6ea4004007d7f39b17c3ba93af7fd8dcf676143e8",
+      "url": "https://github.com/advisories/GHSA-82cr-xv6r-xmmx",
+      "title": "GHSA: HTML Minifier: Cross-site scripting via decoded CSS escapes in minified `style` elements",
+      "summary": "### Summary\n\nWith `minifyCSS` enabled (including the comprehensive preset and the CLI’s `--zero` mode), CSS escapes in strings and `url()` values are decoded by Lightning CSS and the result is written back into `style` elements unchecked. CSS that spells `</style>` only through escapes (e.g., `\\3c /style>`) ends the element early after minification, letting following text be parsed as markup. In i",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-29T23:10:45Z",
+      "cve_ids": [
+        "CVE-2026-162115"
+      ],
+      "cvss": 4.7,
+      "related_links": []
+    },
+    {
+      "id": "6e01ba8030aba23dc66ff48c52d6c3752c3ce925b6fecbf8e7c442707ec7cb50",
+      "url": "https://github.com/advisories/GHSA-6946-mq52-g438",
+      "title": "GHSA: Uproot: Code Injection via TStreamerInfo Metadata",
+      "summary": "Uproot dynamically generates Python class source from ROOT TStreamerInfo records and compiles it at runtime. Some file-controlled streamer metadata fields are interpolated into generated Python source without safe quoting, such as `repr()` / `!r`.\n\nAn attacker who can provide a crafted ROOT file can place Python expression-breaking content into streamer metadata, such as a crafted element name. Wh",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-29T20:59:43Z",
+      "cve_ids": [
+        "CVE-2026-9147"
+      ],
+      "cvss": 7.8,
+      "related_links": []
+    },
+    {
+      "id": "e621820a17fa15c6cee62c946ba5912552f2ecda64cf4d0fa9947c1596263d0f",
+      "url": "https://seclists.org/fulldisclosure/2026/Dec/89",
+      "title": "Linux Kernel All Supported Versions -- Device Core `waiting_for_supplier`/`state_synced`/`coredump` Sysfs Removal Self-Deadlocks Against Each Attribute's Own `device_lock()`-Taking Callback",
+      "summary": "Posted by Daniel Owens via Fulldisclosure on Dec 29The Linux kernel -- versions 6.1.0&lt;=6.1.196, 6.6.0&lt;=6.6.166, 6.12.0&lt;=6.12.123, 6.18.0&lt;=6.18.71, 7.3.0&lt;=7.3.11, and 7.4.0 -- device model core defines three sysfs attributes, `waiting_for_supplier`, `state_synced`, and `coredump`, whose `show()` and/or `store()` callback takes the owning device&apos;s `device_lock()` while a concurre",
+      "source": "Full Disclosure",
+      "category": "infrastructure",
+      "date": "2026-12-29T20:53:05+00:00",
+      "cve_ids": [],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "9947ddb61e1d1d731fd956773e6e4a9eab6bb0a7982960787cc238bbd0955d53",
+      "url": "https://seclists.org/fulldisclosure/2026/Dec/88",
+      "title": "0day Rubbish batch 22 - 6 advisories (2 unauthenticated) in closed-source products",
+      "summary": "Posted by disclosure via Fulldisclosure on Dec 29Hello, We are publishing a batch of six advisories in closed-source products. Each ships a full root-cause analysis and a working proof of concept. Summary: 1. Oracle Enterprise Manager Ops Center - CVSS 9.8 unauthenticated JSP write into the runtime webroot through the OCDoctor ECUpload handler, root command execution https://0day-rubbish.com/blog/",
+      "source": "Full Disclosure",
+      "category": "emergency",
+      "date": "2026-12-29T20:51:38+00:00",
+      "cve_ids": [],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "2417bf03d372a69ba9efe1f9a94f72eaf392103078c62182220070f47f95d7bf",
+      "url": "https://seclists.org/fulldisclosure/2026/Dec/87",
+      "title": "Unauthenticated launch chains in diagnostic imaging media handed to patients: four packaging kits (GCVE-128-2026-0002, -0003, -0004)",
+      "summary": "Posted by Alessandro Bertoldi BCS via Fulldisclosure on Dec 29Unauthenticated launch chains in diagnostic imaging media handed to patients: four packaging kits =================================================================== Identifiers: - GCVE-128-2026-0002: EBIT SUITESTENSA MPS - GCVE-128-2026-0003: Exprivia MedStation Express - GCVE-128-2026-0004: Penta Sistemi, patient media kit - Fourth ki",
+      "source": "Full Disclosure",
+      "category": "emergency",
+      "date": "2026-12-29T20:51:31+00:00",
+      "cve_ids": [],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "4366badecf792280f1365e62063acba13fb74351a6b8b5adee54a492a2844ce7",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+      "summary": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers. [...]",
+      "source": "Bleeping Computer",
+      "category": "emergency",
+      "date": "2026-12-29T20:36:45+00:00",
+      "cve_ids": [],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "5a3259a64fd41cd3e2641331620266a966ad553b5ce9a6809778e55da315ca1d",
+      "url": "https://github.com/advisories/GHSA-c6fm-453r-fqww",
+      "title": "GHSA: LibreNMS: Stored XSS in device SLAs list view via IP SLA tag/owner",
+      "summary": "### Summary\n\nThe device SLAs list view (includes/html/pages/device/slas.inc.php) renders the SNMP-sourced IP SLA `tag` and `owner` values without HTML escaping. Anyone who can set an IP SLA tag/owner on a monitored device can inject HTML/JavaScript that runs in the browser of any LibreNMS user (including admins) who opens that device's SLAs tab. Commit 6782af94 (PR #19660) escaped these fields in ",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-29T20:30:07Z",
+      "cve_ids": [
+        "CVE-2026-161964"
+      ],
+      "cvss": 4.4,
+      "related_links": []
+    },
+    {
+      "id": "4ed52591be45570b54035fc93bca60cee23a216a2f479e2e063a888cfd24bab0",
+      "url": "https://github.com/advisories/GHSA-qxp6-2fh7-hvwj",
+      "title": "GHSA: node-tar: extract() from a gzip stream that fails partway throws from codecStream's 'data' handler and exits the process",
+      "summary": "### Summary\n\nIn `codecStream`, the zlib `'data'` handler pushes into the output `ReadableStream` controller without checking whether it's already finished. When the input of a gzip archive errors partway (an upload cut short and reset, or an origin that resets mid-download), the error path closes the output and destroys the zlib stream, but zlib can still emit one more `'data'` event. `output.enqu",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-29T20:14:48Z",
+      "cve_ids": [
+        "CVE-2026-162048"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "45a949a37786da00efc045c88955af170db425dcec868e7c605d50337d59f09d",
+      "url": "https://github.com/advisories/GHSA-q6pp-gp3x-fc7h",
+      "title": "GHSA: node-tar: ReadEntry.arrayBuffer() returns the whole zlib output buffer or shared Buffer pool behind a small entry, disclosing other process memory",
+      "summary": "## Summary\n\nIn tar 8.x, `ReadEntry.arrayBuffer()` (and `bytes()`) can return the whole memory block behind the input chunk instead of a copy of the entry body. For gzip, brotli and zstd archives that's zlib's 64 KiB output buffer. For a small `Buffer` input it's Node's shared Buffer pool. A 3-byte entry comes back as a 65,536-byte `ArrayBuffer` holding whatever else the process had in that memory,",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-29T20:03:27Z",
+      "cve_ids": [
+        "CVE-2026-162092"
+      ],
+      "cvss": 7.1,
+      "related_links": []
+    },
     {
       "id": "eaf74871c5d0baa0cae30746b0b400a718c199e31d7422a58ee1235c3eaaafdd",
       "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
@@ -432,306 +684,6 @@
       "cve_ids": [
         "CVE-2026-161177"
       ],
-      "cvss": 4.3,
-      "related_links": []
-    },
-    {
-      "id": "66349668c6ddecb9a8c91f84c6f507b84ce5525611ebbcdb803705ea51a27291",
-      "url": "https://github.com/advisories/GHSA-8vcw-c7rf-mfwq",
-      "title": "GHSA: Forge: X.509 name constraints are not applied to SmtpUTF8Mailbox names",
-      "summary": "### Summary\n`pki.verifyCertificateChain()` didn't apply rfc822Name name constraints to mail addresses in SmtpUTF8Mailbox names in subjectAltName. A CA that is constrained to some mail domains could issue certificates for addresses in others. Fixed in node-forge 1.5.0.\n\n### Details\nSmtpUTF8Mailbox (RFC 9598) is a kind of otherName for internationalized mail addresses. RFC 9598, section 6, extends r",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-28T18:16:54Z",
-      "cve_ids": [
-        "CVE-2026-159084"
-      ],
-      "cvss": 3.7,
-      "related_links": []
-    },
-    {
-      "id": "ec0120c0e90a924fedeee5d93b143e4a490a18ab4e615990b330ae92cc0b1d21",
-      "url": "https://github.com/advisories/GHSA-4f24-j528-49r3",
-      "title": "GHSA: Forge: Certificates can be changed without invalidating their signature through another encoding",
-      "summary": "### Summary\nnode-forge verified the signature of a certificate over a new DER encoding of the parsed certificate instead of the received bytes. Without any key, an attacker could change the encoding of a certificate, including its `serialNumber`, while the signature still verified. Fixed in node-forge 1.5.0.\n\n### Details\n`cert.verify()` and `pki.verifyCertificateChain()` converted the parsed TBSCe",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-28T17:00:10Z",
-      "cve_ids": [
-        "CVE-2026-159115"
-      ],
-      "cvss": 3.7,
-      "related_links": []
-    },
-    {
-      "id": "15bd0ce9ed7446c398d3258b6b47391308f4752665e0da5542a4d8776bc9e372",
-      "url": "https://ubuntu.com/security/notices/USN-9064-3",
-      "title": "USN-9064-3: Pillow regression",
-      "summary": "USN-9064-1 fixed vulnerabilities in Pillow. In Ubuntu 22.04 LTS, the fix for CVE-2026-112901 was incomplete due to a missing patch hunk: the vulnerable XBM header parser remained, so opening a small crafted XBM image could still stall Pillow for several minutes. This update fixes the problem. Original advisory details: It was discovered that Pillow could enter an infinite loop while determining th",
-      "source": "Ubuntu Security",
-      "category": "emergency",
-      "date": "2026-12-28T11:31:56+00:00",
-      "cve_ids": [
-        "CVE-2026-112390",
-        "CVE-2026-112391",
-        "CVE-2026-112392",
-        "CVE-2026-112393",
-        "CVE-2026-112394",
-        "CVE-2026-112395",
-        "CVE-2026-112396",
-        "CVE-2026-112397",
-        "CVE-2026-112398",
-        "CVE-2026-112399",
-        "CVE-2026-112400",
-        "CVE-2026-112401",
-        "CVE-2026-112402",
-        "CVE-2026-112403",
-        "CVE-2026-112404",
-        "CVE-2026-112405",
-        "CVE-2026-112406",
-        "CVE-2026-112891",
-        "CVE-2026-112892",
-        "CVE-2026-112893",
-        "CVE-2026-112894",
-        "CVE-2026-112895",
-        "CVE-2026-112896",
-        "CVE-2026-112897",
-        "CVE-2026-112898",
-        "CVE-2026-112900",
-        "CVE-2026-112901",
-        "CVE-2026-114501",
-        "CVE-2026-42308",
-        "CVE-2026-42310",
-        "CVE-2026-96636",
-        "CVE-2026-96637",
-        "CVE-2026-96638",
-        "CVE-2026-96639",
-        "CVE-2026-96640",
-        "CVE-2026-96641",
-        "CVE-2026-96642",
-        "CVE-2026-96643",
-        "CVE-2026-96778"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "fc2724b408a2afa2b1ac5bbe3e57686ab0409b5d42ab681d23b4dbd3692c4721",
-      "url": "https://ubuntu.com/security/notices/USN-9888-4",
-      "title": "USN-9888-4: PHP regression",
-      "summary": "USN-9888-1 fixed vulnerabilities in PHP. That fix was incomplete due to the CVE-2026-150728 backport missing the session ID validation in ext/session/mod_files.c, resulting in the files session handler still accepting session IDs containing directory traversal characters in strict mode (LP: #2194159). This update fixes the problem. Original advisory details: It was discovered that PHP did not prop",
-      "source": "Ubuntu Security",
-      "category": "web_app",
-      "date": "2026-12-28T11:03:33+00:00",
-      "cve_ids": [
-        "CVE-2024-8928",
-        "CVE-2026-128988",
-        "CVE-2026-150387",
-        "CVE-2026-150630",
-        "CVE-2026-150690",
-        "CVE-2026-150691",
-        "CVE-2026-150728",
-        "CVE-2026-150739",
-        "CVE-2026-151055",
-        "CVE-2026-151056",
-        "CVE-2026-151070",
-        "CVE-2026-151083",
-        "CVE-2026-151112",
-        "CVE-2026-151113"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "14031a90c260ce3d4842683b808c8c402396c04cc78f8018797b4c6328aa1e54",
-      "url": "https://ubuntu.com/security/notices/USN-9928-1",
-      "title": "USN-9928-1: Sudo vulnerabilities",
-      "summary": "It was discovered that Sudo incorrectly handled the cleanup of command intercept closures when intercept mode was enabled. A local attacker could use this issue to cause Sudo to crash, leading to a denial of service, or possibly execute arbitrary code. This issue only affected Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, Ubuntu 25.10 and Ubuntu 26.04 LTS. (CVE-2026-155025) It was discovered that Sudo incor",
-      "source": "Ubuntu Security",
-      "category": "emergency",
-      "date": "2026-12-28T10:30:27+00:00",
-      "cve_ids": [
-        "CVE-2026-155025",
-        "CVE-2026-155918"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "35e08e4a16fff3f323c59ff65ea06191b6665a0f20c5060c7a889fd0ba72aa2a",
-      "url": "https://seclists.org/fulldisclosure/2026/Dec/86",
-      "title": "Linux Kernel All Supported Versions -- NVM Express (NVMe) Multipath Asymmetric Namespace Access Log Buffer Reallocated Without Holding Its Own Lock",
-      "summary": "Posted by Daniel Owens via Fulldisclosure on Dec 27The Linux kernel -- versions 6.1.0&lt;=6.1.196, 6.6.0&lt;=6.6.166, 6.12.0&lt;=6.12.123, 6.18.0&lt;=6.18.71, 7.3.0&lt;=7.3.11, and 7.4.0 -- NVM Express (NVMe) multipath driver frees and reallocates its Asymmetric Namespace Access (ANA) log buffer during controller identification without holding the required mutex, resulting in a race condition, NUL",
-      "source": "Full Disclosure",
-      "category": "infrastructure",
-      "date": "2026-12-28T01:05:16+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "b719b7ad6deb5f7f07bcb8bda5f65c087d6a6e1711cd9a6b2d58c56f7a8058e6",
-      "url": "https://seclists.org/fulldisclosure/2026/Dec/85",
-      "title": "Linux Kernel All Supported Versions -- USB DesignWare Hi-Speed OTG (DWC2) Non-Isochronous Descriptor-DMA Chain-Limit Out-of-Bounds Write",
-      "summary": "Posted by Daniel Owens via Fulldisclosure on Dec 27The Linux kernel -- versions 6.1.0&lt;=6.1.196, 6.6.0&lt;=6.6.166, 6.12.0&lt;=6.12.123, 6.18.0&lt;=6.18.71, 7.3.0&lt;=7.3.11, and 7.4.0 -- Universal Serial Bus (USB) DesignWare Hi-Speed OTG (DWC2) gadget (peripheral-mode) driver computes how much data a single, non-isochronous Descriptor Direct Memory Access (DDMA) transfer may carry on a sixty-fo",
-      "source": "Full Disclosure",
-      "category": "infrastructure",
-      "date": "2026-12-28T01:05:15+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "adfe4ebc1c1fa510c2650e6f3f07d82d6e49bf386586c71fd0108e9a70cde8ed",
-      "url": "https://seclists.org/fulldisclosure/2026/Dec/84",
-      "title": "Linux Kernel All Supported Versions -- Bluetooth Security Manager Protocol Responder Silently Falls Back from Secure Connections to Legacy Just Works Pairing",
-      "summary": "Posted by Daniel Owens via Fulldisclosure on Dec 27The Linux kernel -- versions 6.1.0&lt;=6.1.196, 6.6.0&lt;=6.6.166, 6.12.0&lt;=6.12.123, 6.18.0&lt;=6.18.71, 7.3.0&lt;=7.3.11, and 7.4.0 -- Bluetooth Low Energy Security Manager Protocol (SMP) responder finite state machine allows both `SMP_CMD_PAIRING_CONFIRM` and `SMP_CMD_PUBLIC_KEY` for a Secure Connections (SC) pairing attempt before any Public",
-      "source": "Full Disclosure",
-      "category": "infrastructure",
-      "date": "2026-12-28T01:05:13+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "37ab6cc43515191a210101def98fa641f4d0c3de35037858fbb68369adc2df20",
-      "url": "https://seclists.org/fulldisclosure/2026/Dec/83",
-      "title": "Linux Kernel All Supported Versions -- Intel Wireless (iwlwifi) Firmware-Debug Internal-Buffer Region Size Computation Integer Overflow Causes Heap Buffer Overflow",
-      "summary": "Posted by Daniel Owens via Fulldisclosure on Dec 27The Linux kernel -- versions 6.1.0&lt;=6.1.196, 6.6.0&lt;=6.6.166, 6.12.0&lt;=6.12.123, 6.18.0&lt;=6.18.71, 7.3.0&lt;=7.3.11, and 7.4.0 -- Intel Wireless (iwlwifi) driver&apos;s firmware-debug dump machinery computes the allocation size for an `IWL_FW_INI_REGION_INTERNAL_BUFFER` region&apos;s dump entry with an unchecked thirty-two-bit addition, a",
-      "source": "Full Disclosure",
-      "category": "infrastructure",
-      "date": "2026-12-28T01:05:12+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "6cda78f63382b6ac215e1e7fdec3da2ebf2a15cca4b20ad96643c27c169fe6bf",
-      "url": "https://seclists.org/fulldisclosure/2026/Dec/82",
-      "title": "Linux Kernel All Supported Versions -- Denial of Service (DoS) via Unbounded Status-Polling Loops",
-      "summary": "Posted by Daniel Owens via Fulldisclosure on Dec 27The Linux kernel -- versions 6.1.0&lt;=6.1.196, 6.6.0&lt;=6.6.166, 6.12.0&lt;=6.12.123, 6.18.0&lt;=6.18.71, 7.3.0&lt;=7.3.11, and 7.4.0 -- contains four driver sites that poll a peripheral-written status field inside a loop whose only exit condition is the peripheral eventually clearing the field or disconnecting. Impact A peripheral that holds th",
-      "source": "Full Disclosure",
-      "category": "infrastructure",
-      "date": "2026-12-28T01:05:11+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "7d759416fb07d940f31ac25438a4fabd99d65a199aca5dc76dc0b63e8696f3c3",
-      "url": "https://seclists.org/fulldisclosure/2026/Dec/81",
-      "title": "Linux Kernel All Supported Versions -- Korina Ethernet Media-Check Timer Non-Synchronous Delete on Close",
-      "summary": "Posted by Daniel Owens via Fulldisclosure on Dec 27The Linux kernel&apos;s -- versions 6.1.0&lt;=6.1.196, 6.6.0&lt;=6.6.166, 6.12.0&lt;=6.12.123, 6.18.0&lt;=6.18.71, 7.3.0&lt;=7.3.11, and 7.4.0 -- Korina Ethernet driver&apos;s `korina_close()` routine deletes its own `media_check_timer` with the asynchronous delete primitive (`del_timer()` on 6.1.y/6.6.y/6.12.y, renamed `timer_delete()` in 6.15 an",
-      "source": "Full Disclosure",
-      "category": "infrastructure",
-      "date": "2026-12-28T01:05:09+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "5b94f434569ecf9f52234dc850e769d398b10958e4664164c25d434676912121",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-152654",
-      "title": "CVE-2026-152654: SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-      "summary": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system. Affected produc",
-      "source": "CISA KEV",
-      "category": "emergency",
-      "date": "2026-12-28T00:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-152654"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "d54843e67f5d165f42ddb12554aa4f078ba411cdcc6c65a3317d039169b1f90e",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-139968",
-      "title": "CVE-2026-139968: Six Apart Movable Type Code Injection Vulnerability",
-      "summary": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code. Affected product: Movable Type by Six Apart. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics ",
-      "source": "CISA KEV",
-      "category": "emergency",
-      "date": "2026-12-28T00:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-139968"
-      ],
-      "cvss": 9.8,
-      "related_links": [
-        "https://nvd.nist.gov/vuln/detail/CVE-2026-139968"
-      ]
-    },
-    {
-      "id": "889e49f7e7dcf3e5fc72e944859134926ff6ca9ee1331de5598c6f34ec671a7e",
-      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-155261",
-      "title": "CVE-2026-155261: Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
-      "summary": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts. Affected product: Rocket Term",
-      "source": "CISA KEV",
-      "category": "emergency",
-      "date": "2026-12-28T00:00:00+00:00",
-      "cve_ids": [
-        "CVE-2026-155261"
-      ],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "d83bcec0872da0222a12bc35505da94cf78e04dc37bef72514edc61134f49d91",
-      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-      "summary": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. [...]",
-      "source": "Bleeping Computer",
-      "category": "emergency",
-      "date": "2026-12-26T16:49:38+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "af18d1c017e4f059956ca3658594c066b8dd9ddf95d6ae738ad19a8a4e7e6ae9",
-      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-      "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
-      "summary": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. [...]",
-      "source": "Bleeping Computer",
-      "category": "emergency",
-      "date": "2026-12-24T13:02:50+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "1b7ae7f779631e123a84f23d591c7f763babcf0ba67de549739a9ac842bd9665",
-      "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
-      "title": "MongoDB warns of critical flaw enabling admin password resets",
-      "summary": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges. [...]",
-      "source": "Bleeping Computer",
-      "category": "emergency",
-      "date": "2026-12-24T09:49:51+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "8ad782552624b9cb6a6dbe70ed56c47711360bfbfc5a76cff63175cf13065b0e",
-      "url": "https://github.com/advisories/GHSA-wm65-64rq-rh8r",
-      "title": "GHSA: WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment",
-      "summary": "WsgiDAV is a generic and extendable WebDAV server based on WSGI. Prior to 4.3.5, FilesystemProvider in wsgidav/fs_dav_provider.py performs a lexical root-containment check with os.path.abspath and, when follow_symlinks is false, checks only whether the leaf path component is a symbolic link. If the shared tree already contains an intermediate directory symlink that points outside the configured ro",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-23T22:00:01Z",
-      "cve_ids": [
-        "CVE-2026-55560"
-      ],
-      "cvss": 7.4,
-      "related_links": []
-    },
-    {
-      "id": "48247ad521faed858ae60b82a923142faf37b030ecf46f1d02f1872546239a09",
-      "url": "https://github.com/advisories/GHSA-f37j-mqhm-fvh9",
-      "title": "GHSA: Novu: Environment-scoped API keys can read sibling-environment workflows",
-      "summary": "### Summary\nAn environment-scoped API key can read a workflow that belongs to a different environment in the same organization by passing that environment's id in a query parameter. The workflow read path checks only that the environment belongs to the caller's organization, and does not apply the environment-scope guard that the integrations endpoints enforce. So a Development key can read a Prod",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-23T19:16:05Z",
-      "cve_ids": [],
       "cvss": 4.3,
       "related_links": []
     }

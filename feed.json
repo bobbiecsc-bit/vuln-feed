@@ -1,10 +1,164 @@
 {
-  "updated": "2026-12-30T15:48:34.324091+00:00",
+  "updated": "2026-12-30T21:49:58.512623+00:00",
   "page": 1,
   "total_pages": 5,
   "total_articles": 250,
   "page_size": 50,
   "articles": [
+    {
+      "id": "df3ee6e83f078754d2b4aeae59bd04658f94a2d9e27279473d9eaa2acfe58320",
+      "url": "https://github.com/advisories/GHSA-cpqq-22v3-2wfm",
+      "title": "GHSA: SGLang: Unauthenticated model weight exfiltration and tampering through distributed weight-transfer endpoints (CVE-2026-15978)",
+      "summary": "### Summary\n\nSGLang's weight-transfer endpoints let an HTTP caller do two things:\n\n- enroll an address it controls as a member of the distributed process group, and then have the server broadcast every model weight to it;\n- push weights into the served model.\n\nBefore 1.0.0 these endpoints needed no credential on servers started without API keys (the default), so anyone who could reach the HTTP por",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-30T21:44:40Z",
+      "cve_ids": [
+        "CVE-2026-15978"
+      ],
+      "cvss": 9.1,
+      "related_links": []
+    },
+    {
+      "id": "7a2c07bb7797e7102c7d9a03df27b49b259ea96e87bbcad9761160a27309240d",
+      "url": "https://github.com/advisories/GHSA-r8xv-p3w3-58q4",
+      "title": "GHSA: SGLang: `/server_info` discloses the configured API keys (CVE-2026-15977)",
+      "summary": "### Summary\n\nSGLang's `/server_info` and deprecated `/get_server_info` endpoints returned sensitive configuration values, including API keys and, when configured, the SSL key-file password.\n\nFrom 0.5.20, the response also included the original launch command, which could contain these credentials.\n\nDepending on the server configuration, clients could obtain credentials that granted them additional",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-30T21:36:24Z",
+      "cve_ids": [
+        "CVE-2026-15977"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "4292e5bf03cbf862cce6b319a0f6e59d962ac63b0333f3678f20f9e86efd206a",
+      "url": "https://github.com/advisories/GHSA-w7p6-25gg-jppr",
+      "title": "GHSA: ws: DoS via uncaught TypeError when parsing WebSocket frames",
+      "summary": "### Impact\n\nA peer can crash the other peer's process by sending properly timed frames that trigger a bug resulting in an uncaught `TypeError`.\n\n### Proof of concept\n\n```js\nimport http from 'node:http';\nimport zlib from 'node:zlib';\nimport { Sender, WebSocketServer } from 'ws';\n\nconst wss = new WebSocketServer({\n  perMessageDeflate: true,\n  port: 0\n});\n\nwss.on('connection', function (ws) {\n  ws.on",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-30T21:17:40Z",
+      "cve_ids": [
+        "CVE-2026-162252"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "f29605a14536d9de01cb71e4d927a0b0ee42da76b3bceb7121312a843de7dcf4",
+      "url": "https://github.com/advisories/GHSA-rx28-c24h-x234",
+      "title": "GHSA: ws: Memory exhaustion DoS via retained backing buffers",
+      "summary": "### Impact\n\nA peer can send an incomplete message in fragments and force the other peer to retain a larger backing buffer for each fragment, of which only a few bytes count toward `maxPayload`, keeping those buffers alive until the message completes or memory is exhausted.\n\n### Proof of concept\n\n```js\nimport http from 'node:http';\nimport { WebSocketServer } from 'ws';\n\nconst maxFragments = 16 * 10",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-30T21:10:48Z",
+      "cve_ids": [
+        "CVE-2026-162253"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "271db1a9a24360f1794560364db7c2cbb974ac2acabb3e8404063bb22df01296",
+      "url": "https://github.com/advisories/GHSA-49wm-jrhm-7jr8",
+      "title": "GHSA: minimatch: Cache poisoning via `optionsKey()`: `JSON.stringify` maps `null`, `NaN`, and `±Infinity` to the same key for `maxGlobstarRecursion` and `braceExpandMax`",
+      "summary": "### Summary\n\n`minimatch()` keeps compiled `Minimatch` objects in a module-global cache keyed by the pattern and by `optionsKey(options)`. For a non-default `braceExpandMax` or `maxGlobstarRecursion`, `optionsKey()` returns `JSON.stringify(copyOptions(options))` (`src/index.ts:232`, `src/index.ts:277-286`). `JSON.stringify` serialises `NaN`, `Infinity`, `-Infinity`, and `null` all as `null`, so opt",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-30T21:08:19Z",
+      "cve_ids": [
+        "CVE-2026-162211"
+      ],
+      "cvss": 3.7,
+      "related_links": []
+    },
+    {
+      "id": "39fa1c8ecd9b45742737c77e3b8c0b86443c0740b8056cfcbfeb0c1ea89b618c",
+      "url": "https://github.com/advisories/GHSA-2mvf-44v5-7m6v",
+      "title": "GHSA: minimatch: Cache poisoning through `defaults()`: `optionsKey()`'s JSON key omits inherited options that `copyOptions()` passes to the matcher",
+      "summary": "## Summary\n\n11.0.10 fixed GHSA-3924-r96c-gp9w by giving the matcher a null-prototype copy of the options. That closes the path where an object holding an own `__proto__` key goes to `minimatch()` directly. A function returned by `minimatch.defaults()` can still poison the module-global matcher cache. The attacker's options, from `JSON.parse`, pass through `ext()` first, and `ext()` turns their `__",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-30T21:07:08Z",
+      "cve_ids": [
+        "CVE-2026-162249"
+      ],
+      "cvss": 3.7,
+      "related_links": []
+    },
+    {
+      "id": "91bb271a2ffc3f3afb03c4995073a3ce1dc5e01362ee8d003aff06a37c0b509f",
+      "url": "https://github.com/advisories/GHSA-2xrw-5p2q-h55j",
+      "title": "GHSA: js-yaml: Uncontrolled Resource Consumption",
+      "summary": "### Summary\n\nUnbounded CPU and memory amplification (quadratic in input size, leading to an uncatchable process crash) when loading a YAML document that uses alias fan-out inside complex (sequence) mapping keys. The key-normalization step stringifies such keys by joining the sequence, and the existing guard only rejects *nested* arrays, not repeated alias references inside a flat array.\n\n- **Affec",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-30T21:02:36Z",
+      "cve_ids": [
+        "CVE-2026-162278"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "a7db1539dd936d3a747df742162af11def4578713583f791022baa62192799bc",
+      "url": "https://github.com/advisories/GHSA-g8jf-9mcc-x4f2",
+      "title": "GHSA: kamal-proxy has no client connection timeouts, allowing denial of service via slow or idle connections",
+      "summary": "### Impact\n\nkamal-proxy is the internet-facing edge proxy for Kamal 2 deployments. Through version 0.10.1, its HTTP and HTTPS listeners (and the optional metrics listener) set no timeouts on client connections. An unauthenticated remote client that stalls while sending request headers, completing a TLS handshake, or sending a request body keeps its connection open indefinitely. Idle keep-alive con",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-30T20:57:22Z",
+      "cve_ids": [
+        "CVE-2026-162295"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "851ae38836455a3a4ee87f7811f5a06e8028a389c80ad79bd90933f0f3b01e9e",
+      "url": "https://github.com/advisories/GHSA-g5gj-723m-2f9x",
+      "title": "GHSA: Kamal Proxy: Path‑based routing bypass",
+      "summary": "### Summary\nkamal-proxy selects a backend service by matching the configured `--path-prefix` against the request path exactly as the client sent it. It performs no URI normalization first, and it forwards that same unnormalized path upstream. A request whose path contains empty segments (`//`) or dot segments (`.`, `..`, including percent-encoded forms such as `%2e%2e` in any case) can therefore b",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-30T20:43:24Z",
+      "cve_ids": [
+        "CVE-2026-162296"
+      ],
+      "cvss": 6.5,
+      "related_links": []
+    },
+    {
+      "id": "75d1a49b090840410373552bd714d7a5fa95a3d1761147b37710abde8e7024ad",
+      "url": "https://github.com/advisories/GHSA-j2f9-w8wh-9ww4",
+      "title": "GHSA: Scala.js: java.util.UUID.randomUUID() uses an insecure PRNG",
+      "summary": "### Impact\n\nGeneration of insufficiently random numbers in `java.util.UUID.randomUUID()` allows attackers to predict future generated UUIDs via observation of previously generated UUIDs (observing a single generated UUID may be sufficient). Depending on whether and how particular applications expose and use the generated UUIDs, the actual vector and impact vary.\n\nIf an application uses `java.util.",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-30T19:45:15Z",
+      "cve_ids": [
+        "CVE-2022-28355"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "d9305ec6875e43a062d0771bf5f8a1528512008c41650cb6f24452f59f181c27",
+      "url": "https://github.com/advisories/GHSA-rc5x-vh5v-473f",
+      "title": "GHSA: AVideo has an incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c \"…\"`",
+      "summary": "# Responsible-disclosure draft — AVideo\n\n**Title:** Incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c \"…\"` re-enables OS command injection via `$()`/backtick despite `escapeshellarg()`\n\n**Summary**\n\nThe remediation for CVE-2026-45578 (GHSA-xw67-cg5f-4m2r) replaced unsafe single-quote interpolation in `plugin/Live/on_publish.php` with `escapeshellarg()` per token — the primitiv",
+      "source": "GitHub Advisory",
+      "category": "emergency",
+      "date": "2026-12-30T19:18:29Z",
+      "cve_ids": [
+        "CVE-2026-64625"
+      ],
+      "cvss": 9.8,
+      "related_links": []
+    },
     {
       "id": "4bc2d87563c044e94b0aae17bb4bb0293570188e302ff34a51bd440c4be134f6",
       "url": "https://ubuntu.com/security/notices/USN-9936-1",
@@ -363,6 +517,118 @@
       "related_links": []
     },
     {
+      "id": "80f8c77c60dc5eb827c06b1fe8b03b008783d73759cb58c388a14f4af1a0fcf5",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-107105",
+      "title": "CVE-2026-107105: Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "summary": "Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update directory. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-13",
+      "source": "CISA KEV",
+      "category": "emergency",
+      "date": "2026-12-30T00:00:00+00:00",
+      "cve_ids": [
+        "CVE-2026-107105"
+      ],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "5496ff585a3d69f600e140350dbf18ea5506eb69d163ff6eee7940b50a6dedca",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-149566",
+      "title": "CVE-2026-149566: Broadcom VMware vCenter OS Command Injection Vulnerability",
+      "summary": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter. Affected product: VMware vCenter by Broadcom. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizin",
+      "source": "CISA KEV",
+      "category": "emergency",
+      "date": "2026-12-30T00:00:00+00:00",
+      "cve_ids": [
+        "CVE-2026-149566"
+      ],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "a354f43ff9e58befa3861586941511fa84b3ccc5ade8a520a50d3f7936198eaf",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-13403",
+      "title": "CVE-2026-13403: Trellix HX Console Server-Side Request Forgery Vulnerability",
+      "summary": "Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-107105. Affected product: Trellix HX Console by Trellix. Re",
+      "source": "CISA KEV",
+      "category": "emergency",
+      "date": "2026-12-30T00:00:00+00:00",
+      "cve_ids": [
+        "CVE-2026-13403"
+      ],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "054b6af6ba2ce5f5139a370d41f492b85bb4be1a303284390d291e7bb8efe5f0",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-107101",
+      "title": "CVE-2026-107101: Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+      "summary": "Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and CVE-2026-13403. Affected product: Trellix HX Console by Trellix. Required action: Ap",
+      "source": "CISA KEV",
+      "category": "emergency",
+      "date": "2026-12-30T00:00:00+00:00",
+      "cve_ids": [
+        "CVE-2026-107101"
+      ],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "d79c735b925c05daf78a852768bac419483f72baa295a8456bb52257ce2a9040",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-94182",
+      "title": "CVE-2026-94182: PaperCut NG/MF Weak Authentication Vulnerability",
+      "summary": "PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality. Affected product: PaperCut NG/MF by PaperCut. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 2",
+      "source": "CISA KEV",
+      "category": "emergency",
+      "date": "2026-12-30T00:00:00+00:00",
+      "cve_ids": [
+        "CVE-2026-94182"
+      ],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "528ef931f42ec81ecf20dc7ef89c64acb616761732d13e502c73d7d7b77701f6",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-160616",
+      "title": "CVE-2026-160616: PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+      "summary": "PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings. Affected product: PaperCut NG/MF by PaperCut. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Up",
+      "source": "CISA KEV",
+      "category": "emergency",
+      "date": "2026-12-30T00:00:00+00:00",
+      "cve_ids": [
+        "CVE-2026-160616"
+      ],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "0c20a295cd966416a62872acaa8ef62423816ba73c8660330b81d469d4e4cb5c",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-160618",
+      "title": "CVE-2026-160618: PaperCut MF External Control of File Name or Path Vulnerability",
+      "summary": "PaperCut MF contains an external control of file name or path vulnerability that can allow a privileged attacker to write attacker-controlled content to locations writable by the Application Server account. Affected product: NG/MF by PaperCut. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on ",
+      "source": "CISA KEV",
+      "category": "emergency",
+      "date": "2026-12-30T00:00:00+00:00",
+      "cve_ids": [
+        "CVE-2026-160618"
+      ],
+      "cvss": null,
+      "related_links": []
+    },
+    {
+      "id": "8b5674a84b62c4c2003ea5fa357a0b081ef90d8fdea18b1a800655803b4f5b34",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog#CVE-2026-160619",
+      "title": "CVE-2026-160619: PaperCut MF Deserialization of Untrusted Data Vulnerability",
+      "summary": "PaperCut MF contains a deserialization of untrusted data vulnerability that can allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges. Affected product: MF by PaperCut. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based ",
+      "source": "CISA KEV",
+      "category": "emergency",
+      "date": "2026-12-30T00:00:00+00:00",
+      "cve_ids": [
+        "CVE-2026-160619"
+      ],
+      "cvss": null,
+      "related_links": []
+    },
+    {
       "id": "3aadb5200eb75fa90c5479755f35730427c5f492e3f0a2645fbd0c363c20ba57",
       "url": "https://github.com/advisories/GHSA-w3fr-4c3g-xhw3",
       "title": "GHSA: Vite+: Untrusted repository code execution —  `detectPackageMetadata()` unconditionally requires a repository-controlled `.pnp.cjs`",
@@ -444,258 +710,6 @@
         "CVE-2026-161288"
       ],
       "cvss": 7.4,
-      "related_links": []
-    },
-    {
-      "id": "41d60cb5f32b618b28905891398000ee83208bcb99ed53ebd6d16de05cc90a58",
-      "url": "https://github.com/advisories/GHSA-hvfg-x766-5wj9",
-      "title": "GHSA: Forge: ASN.1 quadratic parsing time via BIT STRING decoding",
-      "summary": "### Summary\n`asn1.fromDer()` bounded its speculative decode of BIT STRING contents by the bytes left in the enclosing structure instead of by the BIT STRING's own length. A BIT STRING whose contents start an indefinite length SEQUENCE made the decoder read all of the following elements before giving up, so a sequence of such BIT STRINGs took quadratic time: an 80 KB input blocks the event loop for",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T23:34:48Z",
-      "cve_ids": [
-        "CVE-2026-161291"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "871b454941b3026306476f674e93a527987fef9b434cb41928cf75d9a07b4b91",
-      "url": "https://github.com/advisories/GHSA-6pgf-8pq2-6hv6",
-      "title": "GHSA: Forge: Denial of service via unbounded PBE iteration counts in PKCS#12 and encrypted private keys",
-      "summary": "### Summary\n`pkcs12.pkcs12FromAsn1()` and `pki.decryptPrivateKeyInfo()` ran key derivation with the iteration count found in the data, with no upper bound. Key derivation is synchronous, so a crafted PKCS#12 file or encrypted private key of a few hundred bytes blocks the process for hours, and a PKCS#12 MAC count too long for a JavaScript number never finishes. Fixed in node-forge 1.4.5, which add",
-      "source": "GitHub Advisory",
-      "category": "cloud",
-      "date": "2026-12-29T23:34:25Z",
-      "cve_ids": [
-        "CVE-2026-161292"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "7f5c5c2c0a8b11cba463105104536d4e83f0b0ffb48dd2e0f21f6bde4f86d7ba",
-      "url": "https://github.com/advisories/GHSA-c8g7-6j84-27x3",
-      "title": "GHSA: Forge: ASN.1 OID arcs not validated as decimal numbers in asn1.oidToDer",
-      "summary": "### Summary\n`asn1.oidToDer()` read each arc of an OID string with `parseInt()`, so arcs with trailing characters, a minus sign, spaces, leading zeros or no digits were encoded as a different OID, e.g. `2.5.29.19abc` as basicConstraints (`2.5.29.19`). This can bypass OID-based decisions an application makes on the string before node-forge encodes it. The fix for GHSA-4642-5mcj-2rqw in 1.4.1 only ch",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T23:30:55Z",
-      "cve_ids": [
-        "CVE-2026-161305"
-      ],
-      "cvss": 3.7,
-      "related_links": []
-    },
-    {
-      "id": "26833e046155106281ab9a6af6f548f62fc7db43a9e7be8accc9c45be2758027",
-      "url": "https://github.com/advisories/GHSA-fmgx-xj44-xhxr",
-      "title": "GHSA: Forge: RSA public-key operations accept keys of any size",
-      "summary": "### Summary\nRSA public-key operations in node-forge (`verify()` and `encrypt()`) took time that grows with the sizes of the key's public exponent and modulus, with no limit, and the keys often come from untrusted input. `pki.verifyCertificateChain()` checks each certificate's signature with the issuer key from the supplied chain before it decides whether the chain is trusted, so one certificate wi",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T23:30:19Z",
-      "cve_ids": [
-        "CVE-2026-161304"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "cdac3a5f0d415c6d96574939111e8c2126a6e033a1e14043e92877a65dad911b",
-      "url": "https://github.com/advisories/GHSA-2j99-9xr9-8qvj",
-      "title": "GHSA: Forge: Incomplete PKCS#7 padding validation in RC2 decryption",
-      "summary": "### Summary\nRC2 decryption (`forge.rc2`) accepted malformed PKCS#7 padding: only a count larger than the output was rejected, so a zero count, counts larger than a block and mismatched padding bytes were accepted, and up to 255 bytes of plaintext could be silently removed. This affects encrypted private keys and PKCS#12 files that use RC2. The fix for GHSA-2vgq-wchc-25w7 in 1.4.1 covered AES and D",
-      "source": "GitHub Advisory",
-      "category": "cloud",
-      "date": "2026-12-29T23:29:42Z",
-      "cve_ids": [
-        "CVE-2026-161308"
-      ],
-      "cvss": 3.7,
-      "related_links": []
-    },
-    {
-      "id": "300e6bed48bec7bd495b7fb4606e65c0376a717342ef0e781516a9beee60a5a4",
-      "url": "https://github.com/advisories/GHSA-fqv4-87wh-p5jg",
-      "title": "GHSA: blink-server: Agent-authenticated OTLP requests reach the Node.js Brotli decoder (CVE-2026-111497)",
-      "summary": "### Summary\n\nThis advisory covers blink-server's exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not blink-server. blink-server is affected for two reasons: its Docker images bundle a vulnerable Node.js version, and it passes data controlled by agents to that decoder.\n\nAgent-controlled data reaches the decoder ",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T23:26:50Z",
-      "cve_ids": [],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "087425f2d3f14f6d30e1d98cf39aabe1c21c6c0d6d053a16eb7cb3dd9d636d79",
-      "url": "https://github.com/advisories/GHSA-jc59-wq3q-r794",
-      "title": "GHSA: @coder/xum and mux have nauthenticated request bodies and server responses reach the Node.js Brotli decoder (CVE-2026-111497)",
-      "summary": "### Summary\n\nThis advisory covers Xum's (formerly Mux) exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not Xum. Xum is affected for two reasons: the `ghcr.io/coder/mux` Docker image and the desktop app bundle an affected Node.js, and Xum passes data from the network to that decoder on two paths.\n\n**Request bodi",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T23:23:51Z",
-      "cve_ids": [],
-      "cvss": 8.1,
-      "related_links": []
-    },
-    {
-      "id": "358a808e5a126dc00bf2dac459d9de1d4f47197ba96546a699c0644926cc43f6",
-      "url": "https://github.com/advisories/GHSA-gcvg-jpfh-4xm8",
-      "title": "GHSA: code-server has unauthenticated remote code execution through the bundled Node.js Brotli decoder (CVE-2026-111497)",
-      "summary": "### Summary\n\nThis advisory covers code-server's exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not code-server. code-server is affected for two reasons: its standalone releases and Docker images bundle a vulnerable Node.js version, and its request handling lets unauthenticated requests reach that decoder.\n\ncod",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-29T23:22:19Z",
-      "cve_ids": [],
-      "cvss": 8.1,
-      "related_links": []
-    },
-    {
-      "id": "a45f041688f9bbe68485d1ae88e63eb749d84c9ee84ca3d160a6ef1144539c6b",
-      "url": "https://github.com/advisories/GHSA-ch2x-r546-f75q",
-      "title": "GHSA: Forge: Denial of service in RSA key generation with an even public exponent or an invalid key size",
-      "summary": "### Summary\n`pki.rsa.generateKeyPair()` did not validate the public exponent `e`. With an even exponent, key generation never finishes and blocks the calling thread at 100% CPU; other invalid exponents (negative, 1, non-integer, strings) loop the same way or return unusable key pairs. Small or non-integer key sizes (`bits`) also loop forever. Fixed in node-forge 1.4.5.\n\n### Details\n`pki.rsa.genera",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T23:19:58Z",
-      "cve_ids": [
-        "CVE-2026-161306"
-      ],
-      "cvss": 2.9,
-      "related_links": []
-    },
-    {
-      "id": "4364ee051abc48fdac39a1b4c87f139a4050e7457e9172802a20b009ddcd65d7",
-      "url": "https://github.com/advisories/GHSA-xmcr-vgrj-vxj8",
-      "title": "GHSA: UAParser.js: Polynomial ReDoS (Regular-Expression Denial-of-Service) in Naver and Archos detection",
-      "summary": "The regular expression patterns used to recognize the `Naver` InApp browser and `Archos` devices can take a very long time to process certain specially crafted User-Agent strings, which can keep a server busy for a long time. \n\nOnly server-side use of UAParser.js is affected, and the impact is availability only. When UAParser.js runs in a browser, an attacker can only slow down their own page.\n\nTh",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T23:15:30Z",
-      "cve_ids": [
-        "CVE-2026-162117"
-      ],
-      "cvss": 5.3,
-      "related_links": []
-    },
-    {
-      "id": "c62b8dfc52d2e13f941bd0f6ea4004007d7f39b17c3ba93af7fd8dcf676143e8",
-      "url": "https://github.com/advisories/GHSA-82cr-xv6r-xmmx",
-      "title": "GHSA: HTML Minifier: Cross-site scripting via decoded CSS escapes in minified `style` elements",
-      "summary": "### Summary\n\nWith `minifyCSS` enabled (including the comprehensive preset and the CLI’s `--zero` mode), CSS escapes in strings and `url()` values are decoded by Lightning CSS and the result is written back into `style` elements unchecked. CSS that spells `</style>` only through escapes (e.g., `\\3c /style>`) ends the element early after minification, letting following text be parsed as markup. In i",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T23:10:45Z",
-      "cve_ids": [
-        "CVE-2026-162115"
-      ],
-      "cvss": 4.7,
-      "related_links": []
-    },
-    {
-      "id": "6e01ba8030aba23dc66ff48c52d6c3752c3ce925b6fecbf8e7c442707ec7cb50",
-      "url": "https://github.com/advisories/GHSA-6946-mq52-g438",
-      "title": "GHSA: Uproot: Code Injection via TStreamerInfo Metadata",
-      "summary": "Uproot dynamically generates Python class source from ROOT TStreamerInfo records and compiles it at runtime. Some file-controlled streamer metadata fields are interpolated into generated Python source without safe quoting, such as `repr()` / `!r`.\n\nAn attacker who can provide a crafted ROOT file can place Python expression-breaking content into streamer metadata, such as a crafted element name. Wh",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-29T20:59:43Z",
-      "cve_ids": [
-        "CVE-2026-9147"
-      ],
-      "cvss": 7.8,
-      "related_links": []
-    },
-    {
-      "id": "e621820a17fa15c6cee62c946ba5912552f2ecda64cf4d0fa9947c1596263d0f",
-      "url": "https://seclists.org/fulldisclosure/2026/Dec/89",
-      "title": "Linux Kernel All Supported Versions -- Device Core `waiting_for_supplier`/`state_synced`/`coredump` Sysfs Removal Self-Deadlocks Against Each Attribute's Own `device_lock()`-Taking Callback",
-      "summary": "Posted by Daniel Owens via Fulldisclosure on Dec 29The Linux kernel -- versions 6.1.0&lt;=6.1.196, 6.6.0&lt;=6.6.166, 6.12.0&lt;=6.12.123, 6.18.0&lt;=6.18.71, 7.3.0&lt;=7.3.11, and 7.4.0 -- device model core defines three sysfs attributes, `waiting_for_supplier`, `state_synced`, and `coredump`, whose `show()` and/or `store()` callback takes the owning device&apos;s `device_lock()` while a concurre",
-      "source": "Full Disclosure",
-      "category": "infrastructure",
-      "date": "2026-12-29T20:53:05+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "9947ddb61e1d1d731fd956773e6e4a9eab6bb0a7982960787cc238bbd0955d53",
-      "url": "https://seclists.org/fulldisclosure/2026/Dec/88",
-      "title": "0day Rubbish batch 22 - 6 advisories (2 unauthenticated) in closed-source products",
-      "summary": "Posted by disclosure via Fulldisclosure on Dec 29Hello, We are publishing a batch of six advisories in closed-source products. Each ships a full root-cause analysis and a working proof of concept. Summary: 1. Oracle Enterprise Manager Ops Center - CVSS 9.8 unauthenticated JSP write into the runtime webroot through the OCDoctor ECUpload handler, root command execution https://0day-rubbish.com/blog/",
-      "source": "Full Disclosure",
-      "category": "emergency",
-      "date": "2026-12-29T20:51:38+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "2417bf03d372a69ba9efe1f9a94f72eaf392103078c62182220070f47f95d7bf",
-      "url": "https://seclists.org/fulldisclosure/2026/Dec/87",
-      "title": "Unauthenticated launch chains in diagnostic imaging media handed to patients: four packaging kits (GCVE-128-2026-0002, -0003, -0004)",
-      "summary": "Posted by Alessandro Bertoldi BCS via Fulldisclosure on Dec 29Unauthenticated launch chains in diagnostic imaging media handed to patients: four packaging kits =================================================================== Identifiers: - GCVE-128-2026-0002: EBIT SUITESTENSA MPS - GCVE-128-2026-0003: Exprivia MedStation Express - GCVE-128-2026-0004: Penta Sistemi, patient media kit - Fourth ki",
-      "source": "Full Disclosure",
-      "category": "emergency",
-      "date": "2026-12-29T20:51:31+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "4366badecf792280f1365e62063acba13fb74351a6b8b5adee54a492a2844ce7",
-      "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-      "title": "PaperCut patches seven flaws exploited in zero-day attacks",
-      "summary": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers. [...]",
-      "source": "Bleeping Computer",
-      "category": "emergency",
-      "date": "2026-12-29T20:36:45+00:00",
-      "cve_ids": [],
-      "cvss": null,
-      "related_links": []
-    },
-    {
-      "id": "5a3259a64fd41cd3e2641331620266a966ad553b5ce9a6809778e55da315ca1d",
-      "url": "https://github.com/advisories/GHSA-c6fm-453r-fqww",
-      "title": "GHSA: LibreNMS: Stored XSS in device SLAs list view via IP SLA tag/owner",
-      "summary": "### Summary\n\nThe device SLAs list view (includes/html/pages/device/slas.inc.php) renders the SNMP-sourced IP SLA `tag` and `owner` values without HTML escaping. Anyone who can set an IP SLA tag/owner on a monitored device can inject HTML/JavaScript that runs in the browser of any LibreNMS user (including admins) who opens that device's SLAs tab. Commit 6782af94 (PR #19660) escaped these fields in ",
-      "source": "GitHub Advisory",
-      "category": "emergency",
-      "date": "2026-12-29T20:30:07Z",
-      "cve_ids": [
-        "CVE-2026-161964"
-      ],
-      "cvss": 4.4,
-      "related_links": []
-    },
-    {
-      "id": "4ed52591be45570b54035fc93bca60cee23a216a2f479e2e063a888cfd24bab0",
-      "url": "https://github.com/advisories/GHSA-qxp6-2fh7-hvwj",
-      "title": "GHSA: node-tar: extract() from a gzip stream that fails partway throws from codecStream's 'data' handler and exits the process",
-      "summary": "### Summary\n\nIn `codecStream`, the zlib `'data'` handler pushes into the output `ReadableStream` controller without checking whether it's already finished. When the input of a gzip archive errors partway (an upload cut short and reset, or an origin that resets mid-download), the error path closes the output and destroys the zlib stream, but zlib can still emit one more `'data'` event. `output.enqu",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T20:14:48Z",
-      "cve_ids": [
-        "CVE-2026-162048"
-      ],
-      "cvss": 7.5,
-      "related_links": []
-    },
-    {
-      "id": "45a949a37786da00efc045c88955af170db425dcec868e7c605d50337d59f09d",
-      "url": "https://github.com/advisories/GHSA-q6pp-gp3x-fc7h",
-      "title": "GHSA: node-tar: ReadEntry.arrayBuffer() returns the whole zlib output buffer or shared Buffer pool behind a small entry, disclosing other process memory",
-      "summary": "## Summary\n\nIn tar 8.x, `ReadEntry.arrayBuffer()` (and `bytes()`) can return the whole memory block behind the input chunk instead of a copy of the entry body. For gzip, brotli and zstd archives that's zlib's 64 KiB output buffer. For a small `Buffer` input it's Node's shared Buffer pool. A 3-byte entry comes back as a 65,536-byte `ArrayBuffer` holding whatever else the process had in that memory,",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T20:03:27Z",
-      "cve_ids": [
-        "CVE-2026-162092"
-      ],
-      "cvss": 7.1,
       "related_links": []
     }
   ]
