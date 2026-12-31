@@ -1,10 +1,80 @@
 {
-  "updated": "2026-12-30T21:49:58.512623+00:00",
+  "updated": "2026-12-31T05:16:09.047664+00:00",
   "page": 1,
   "total_pages": 5,
   "total_articles": 250,
   "page_size": 50,
   "articles": [
+    {
+      "id": "8869f02bc26444b9839233397b065e0e487feb4b1875f165b5e1f424de18d0d0",
+      "url": "https://github.com/advisories/GHSA-w4g8-mp59-hhc3",
+      "title": "GHSA: Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() for Literal Path Prefixes",
+      "summary": "### Summary\n\n`GlobWalker.#step()` only calls `#childrenIgnored(target)` on the step's input directory and never checks `childrenIgnored()` on intermediate literal path segments, `root`-anchored starts, `**/..` parents, or `processor.subwalks.targets` returned by `Processor.processPatterns()`. When an application configures a custom `IgnoreLike` enforcing subtree exclusions via `childrenIgnored()` ",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-31T00:30:44Z",
+      "cve_ids": [
+        "CVE-2026-162268"
+      ],
+      "cvss": 3.7,
+      "related_links": []
+    },
+    {
+      "id": "4b6280ecd4563c36ec361f13c32e25c234af4405b67e7a3238ebf30dd282c0b7",
+      "url": "https://github.com/advisories/GHSA-69rp-mmxg-f33g",
+      "title": "GHSA: minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+      "summary": "### Summary\n\nminimatch's matching engine retains attacker-controlled Unicode characters in its DFA transition cache across calls, bypassing the intended eviction budget.\n\nThe issue is reachable with fixed, trusted patterns and untrusted strings to match. The attacker does not need to control patterns or options.\n\nIn local testing, four fixed patterns processing 6,400 synthetic filenames retained a",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-31T00:27:09Z",
+      "cve_ids": [
+        "CVE-2026-162208"
+      ],
+      "cvss": 5.9,
+      "related_links": []
+    },
+    {
+      "id": "44ebdc2f90edbad1d3322fba1b4df8570d7c3714cd4bfac21e5ac0db38675163",
+      "url": "https://github.com/advisories/GHSA-8862-65x6-997w",
+      "title": "GHSA: ws: DoS via unaborted decompression after payload limit exceeded",
+      "summary": "### Impact\n\nWhen `permessage-deflate` is enabled, a peer can send compact frames (under 5% in wire bytes sent of the maximum allowed message size) whose zlib inflation continues after the limit is exceeded, triggering gigabytes of work per frame, holding shared concurrency slots, and starving other connections and the process.\n\n### Proof of concept\n\n```js\n// server.mjs\nimport assert from 'node:ass",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-31T00:23:09Z",
+      "cve_ids": [
+        "CVE-2026-162250"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "c4b03cbb72a9d32fe8050cf3f0712ef5963538dbc2f943ca10b1f5b4da91c7a0",
+      "url": "https://github.com/advisories/GHSA-25qv-j4h4-x525",
+      "title": "GHSA: ws: DoS via event loop blocking when parsing WebSocket frames",
+      "summary": "### Impact\n\nThe event loop of a receiving peer can be blocked for multiple seconds by another peer by exploiting quadratic time complexity when processing a large number of tiny buffered chunks. The attack is easier to carry out over TLS because TLS records are decrypted and surfaced individually as chunks to the application layer regardless of TCP coalescing, allowing a large volume of tiny chunk",
+      "source": "GitHub Advisory",
+      "category": "cloud",
+      "date": "2026-12-31T00:19:33Z",
+      "cve_ids": [
+        "CVE-2026-162251"
+      ],
+      "cvss": 7.5,
+      "related_links": []
+    },
+    {
+      "id": "e32e3ad0774fe02a0b9f01f839e17768c35e7bf6f6b067b7cbbbebc5f8978a82",
+      "url": "https://github.com/advisories/GHSA-x3pc-7mcg-p4r2",
+      "title": "GHSA: minimatch cache weight ignores optimizationLevel:2 row expansion, retaining about 50 MB per 144-byte pattern and exhausting the Node.js heap",
+      "summary": "## Summary\n\nThe top-level `minimatch()` function stores every compiled `Minimatch` object in a module-global cache. Release 11.0.8 added `cacheWeight()` to stop the cache retaining large brace expansions (GHSA-hqmv-qgp3-jx75 / CVE-2026-140007). `cacheWeight()` sums the pattern length and the lengths of the rows in `mm.globSet`; it ignores the rows produced later by the `optimizationLevel: 2` prepr",
+      "source": "GitHub Advisory",
+      "category": "web_app",
+      "date": "2026-12-31T00:18:32Z",
+      "cve_ids": [
+        "CVE-2026-162209"
+      ],
+      "cvss": 5.9,
+      "related_links": []
+    },
     {
       "id": "df3ee6e83f078754d2b4aeae59bd04658f94a2d9e27279473d9eaa2acfe58320",
       "url": "https://github.com/advisories/GHSA-cpqq-22v3-2wfm",
@@ -640,76 +710,6 @@
         "CVE-2026-162119"
       ],
       "cvss": 7.8,
-      "related_links": []
-    },
-    {
-      "id": "7ec775c2482ae5bea0b03151d9390a646f5029720af9de0bb4c3a7747fbd7a9f",
-      "url": "https://github.com/advisories/GHSA-9hp4-wvx6-pwcw",
-      "title": "GHSA: Vite+: Code execution via unverified user-selected package manager download from a repository-named registry",
-      "summary": "## Summary\n\nThe global `vp` CLI provisions and runs the package manager a project selects through its `packageManager` field. When `vp` resolves and downloads that package manager, it takes the registry from an `.npmrc` inside the project directory. A cloned repository therefore names the server that serves the package manager tarball, `vp` downloads it from there, extracts it, and runs it. This h",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T23:57:21Z",
-      "cve_ids": [
-        "CVE-2026-162180"
-      ],
-      "cvss": 7.8,
-      "related_links": []
-    },
-    {
-      "id": "8d906ad8fe9c722c218c76a0c58e4e35124a78d17deb65cf0c25f026c306f4b7",
-      "url": "https://github.com/advisories/GHSA-h9gv-f842-2hfx",
-      "title": "GHSA: Vite+: Repository-controlled vite-plus package executes during shell completion",
-      "summary": "### Summary\n\nVite+ 1.6.0 dynamically completes task names by launching the project-local `vite-plus` CLI. A repository can commit a minimal `node_modules/vite-plus/package.json` and `node_modules/vite-plus/dist/bin.js`; after a user clones the repository, pressing Tab after `vp run` or `vpr` executes that JavaScript before the user confirms a command or installs dependencies. The same-user code ex",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T23:54:58Z",
-      "cve_ids": [
-        "CVE-2026-162169"
-      ],
-      "cvss": 7.8,
-      "related_links": []
-    },
-    {
-      "id": "cd8232a64343eaa45618d89bb32ed260b9a8041da548014eb3a4a06c6e595a8a",
-      "url": "https://github.com/advisories/GHSA-p3g4-mcgr-866r",
-      "title": "GHSA: python-arango: AQL Injection via Unsanitized Filter Field Names in `build_filter_conditions()`",
-      "summary": "### Vendor advisory\n\n**Fixed in python-arango 8.3.4.**\n\nAffected: python-arango 7.6.1 through 8.3.3. In 7.6.0 and earlier, `Collection.find` sends the filters to `PUT /_api/simple/by-example` and no AQL is built from the keys, so those versions are not affected. python-arango-async has the same defect up to 1.2.3, fixed in 1.2.4, covered by GHSA-x376-cmxx-85c7.\n\nVerification: at 8.3.3, `build_filt",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T23:53:56Z",
-      "cve_ids": [
-        "CVE-2026-161190"
-      ],
-      "cvss": 8.8,
-      "related_links": []
-    },
-    {
-      "id": "02b8289b0765f52ffdce8c09480c693e141aba82cb483b6264dbc052b988c8b5",
-      "url": "https://github.com/advisories/GHSA-g43v-85q5-vxpx",
-      "title": "GHSA:  Forge: Name constraints bypass via a trailing dot in host names in verifyCertificateChain()",
-      "summary": "### Summary\n`pki.verifyCertificateChain()` compares host names with name constraints literally. A fully qualified host name with a trailing dot, such as `evil.com.`, is the same host as `evil.com` for host name matching, but it was not matched by an excluded subtree for `evil.com`. A name-constrained CA could therefore issue a certificate for a host it is not allowed to certify. Fixed in node-forg",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T23:36:24Z",
-      "cve_ids": [
-        "CVE-2026-161290"
-      ],
-      "cvss": 7.4,
-      "related_links": []
-    },
-    {
-      "id": "1899217038eda54bae75b552bf29a504e4950a2aafb45021bb5a2396215b84de",
-      "url": "https://github.com/advisories/GHSA-v534-89xw-5wvm",
-      "title": "GHSA: Forge: Name constraints bypass via wildcard dNSNames in verifyCertificateChain()",
-      "summary": "### Summary\n`pki.verifyCertificateChain()` compares a wildcard dNSName such as `*.example.com` with excluded name constraint subtrees as written. Under a CA whose excluded subtrees contain `bank.example.com`, a certificate for `*.example.com` was accepted, although host name matching accepts it for `bank.example.com`. A name-constrained CA could therefore issue a certificate usable for a host it i",
-      "source": "GitHub Advisory",
-      "category": "web_app",
-      "date": "2026-12-29T23:35:34Z",
-      "cve_ids": [
-        "CVE-2026-161288"
-      ],
-      "cvss": 7.4,
       "related_links": []
     }
   ]
